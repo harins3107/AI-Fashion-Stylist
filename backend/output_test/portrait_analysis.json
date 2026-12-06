@@ -1,0 +1,55 @@
+{
+  "face_detected": true,
+  "num_faces": 1,
+  "multiple_faces_warning": false,
+  "warning": null,
+  "face_shape": {
+    "category": "diamond",
+    "confidence": 0.95,
+    "scores": {
+      "oval": 2.3,
+      "round": 0.0,
+      "square": 0.8,
+      "heart": 0.6,
+      "oblong": 0.0,
+      "diamond": 2.526
+    },
+    "ratios_used": {
+      "width_height_ratio": 0.7709,
+      "forehead_to_jaw": 1.0956,
+      "cheekbone_to_jaw": 1.2482,
+      "forehead_to_cheekbone": 0.8778
+    },
+    "note": "Geometric estimate from facial landmarks \u2014 not a definitive face-shape diagnosis."
+  },
+  "measurements": {
+    "face_width": 0.7709,
+    "face_height": 1.0,
+    "forehead_width": 0.6767,
+    "cheekbone_width": 0.7709,
+    "jaw_width": 0.6176,
+    "chin_jaw_proportion": 0.23,
+    "width_height_ratio": 0.7709,
+    "forehead_to_jaw": 1.0956,
+    "cheekbone_to_jaw": 1.2482,
+    "forehead_to_cheekbone": 0.8778,
+    "normalization": {
+      "unit": "fraction_of_face_height",
+      "face_height_px": 245.55,
+      "note": "Lengths are relative to face height in the image (face_height = 1.0), not centimetres."
+    }
+  },
+  "quality": {
+    "blur_variance": 716.8,
+    "width": 820,
+    "height": 1024,
+    "reject": false,
+    "message": null,
+    "notes": []
+  },
+  "quality_notes": [],
+  "error": null,
+  "annotated_image_path": "backend\\output_test\\portrait_annotated.jpg",
+  "json_path": "backend\\output_test\\portrait_analysis.json",
+  "disclaimer": "AI-assisted visual estimate of facial proportions in the image \u2014 not a definitive measurement or medical assessment."
+}

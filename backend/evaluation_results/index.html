@@ -1,0 +1,3058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Style Assistant — 180-Sample Held-Out Test Set Viewer</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card-bg: #161b22;
+            --border: #30363d;
+            --text: #e6edf3;
+            --text-dim: #8b949e;
+            --accent: #58a6ff;
+            --green: #238636;
+            --green-bg: #1a4427;
+            --red: #f85149;
+            --red-bg: #490202;
+            --yellow: #d29922;
+            --radius: 8px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding: 24px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header {
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        h1 { font-size: 1.8rem; font-weight: 600; color: #fff; margin-bottom: 6px; }
+        p.subtitle { color: var(--text-dim); font-size: 0.95rem; }
+        .notice-banner {
+            background: #1f2a38;
+            border: 1px solid #388bfd;
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+        }
+        .notice-banner strong { color: #58a6ff; }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .metric-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            text-align: center;
+        }
+        .metric-card .val {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 4px 0;
+        }
+        .metric-card .label {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .metric-card.success .val { color: #3fb950; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            color: #fff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+        th, td {
+            padding: 8px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background: #21262d;
+            color: var(--text-dim);
+            font-weight: 600;
+        }
+        .cm-table th, .cm-table td { text-align: center; }
+        .cm-correct { background: var(--green-bg); color: #7ee787; font-weight: 700; }
+        .cm-error { background: var(--red-bg); color: #ffa198; font-weight: 700; }
+        .cm-zero { color: #484f58; }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-success { background: var(--green-bg); color: #7ee787; border: 1px solid #238636; }
+        .badge-danger { background: var(--red-bg); color: #ffa198; border: 1px solid #f85149; }
+        .badge-source { background: #21262d; color: #8b949e; border: 1px solid #30363d; font-family: monospace; }
+        .shape-tag {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .tag-oval { background: #1c3553; color: #58a6ff; }
+        .tag-round { background: #322b17; color: #e3b341; }
+        .tag-square { background: #282136; color: #bc8cff; }
+        .tag-heart { background: #3c1e28; color: #f778ba; }
+        .tag-oblong { background: #173531; color: #39c5cf; }
+        .tag-diamond { background: #352917; color: #f0883e; }
+        .conf-bar-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .conf-bar {
+            height: 6px;
+            background: #238636;
+            border-radius: 3px;
+        }
+        .conf-text { font-size: 0.75rem; color: var(--text-dim); min-width: 40px; }
+        .table-row-error { background: rgba(248, 81, 73, 0.08); }
+        .code-block {
+            background: #0d1117;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #79c0ff;
+            margin: 6px 0;
+        }
+        .card-warning {
+            border-left: 3px solid #d29922;
+            background: #1c1c1a;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+        }
+        .search-box {
+            padding: 8px 14px;
+            background: #0d1117;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: #fff;
+            width: 280px;
+            margin-bottom: 14px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI-Style Assistant — Held-Out Test Set (180 Samples)</h1>
+            <p class="subtitle">Complete transparent verification of the 180-sample test split evaluated against <code>backend/models/face_shape_mlp.pt</code></p>
+        </header>
+
+        <div class="notice-banner">
+            <strong>Dataset Transparency Notice:</strong> The 180 test samples are <strong>Synthetic Anthropometric Feature Vectors</strong> derived from standardized statistical distributions of facial ratio benchmarks (sampling width-to-height ratio <code>r</code>, forehead-to-cheekbone <code>fc</code>, cheekbone-to-jaw <code>cj</code>, and forehead-to-jaw <code>fj</code>). <em>No raw photograph image files or synthetic portrait thumbnails were fabricated or represented as real images.</em>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card success">
+                <div class="label">Held-Out Test Accuracy</div>
+                <div class="val">98.33%</div>
+                <div class="label">177 / 180 Samples Correct</div>
+            </div>
+            <div class="metric-card">
+                <div class="label">Macro-F1 Score</div>
+                <div class="val">0.9833</div>
+                <div class="label">Balanced 6 Classes</div>
+            </div>
+            <div class="metric-card">
+                <div class="label">Class Balance</div>
+                <div class="val">30 / Class</div>
+                <div class="label">Oval, Round, Square, Heart, Oblong, Diamond</div>
+            </div>
+            <div class="metric-card">
+                <div class="label">Target Threshold</div>
+                <div class="val">&gt; 80.0%</div>
+                <div class="label">Status: Exceeded (98.33%)</div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title">Confusion Matrix (180 Held-Out Samples)</div>
+                <table class="cm-table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Pred Oval</th><th>Pred Round</th><th>Pred Square</th><th>Pred Heart</th><th>Pred Oblong</th><th>Pred Diamond</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th>True Oval</th><td class="cm-correct">29</td><td class="cm-zero">0</td><td class="cm-zero">0</td><td class="cm-error">1</td><td class="cm-zero">0</td><td class="cm-zero">0</td></tr><tr><th>True Round</th><td class="cm-zero">0</td><td class="cm-correct">29</td><td class="cm-error">1</td><td class="cm-zero">0</td><td class="cm-zero">0</td><td class="cm-zero">0</td></tr><tr><th>True Square</th><td class="cm-zero">0</td><td class="cm-error">1</td><td class="cm-correct">29</td><td class="cm-zero">0</td><td class="cm-zero">0</td><td class="cm-zero">0</td></tr><tr><th>True Heart</th><td class="cm-zero">0</td><td class="cm-zero">0</td><td class="cm-zero">0</td><td class="cm-correct">30</td><td class="cm-zero">0</td><td class="cm-zero">0</td></tr><tr><th>True Oblong</th><td class="cm-zero">0</td><td class="cm-zero">0</td><td class="cm-zero">0</td><td class="cm-zero">0</td><td class="cm-correct">30</td><td class="cm-zero">0</td></tr><tr><th>True Diamond</th><td class="cm-zero">0</td><td class="cm-zero">0</td><td class="cm-zero">0</td><td class="cm-zero">0</td><td class="cm-zero">0</td><td class="cm-correct">30</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Per-Class Summary</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1-Score</th>
+                            <th>Test Support</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+        <tr>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td>100.0%</td>
+            <td>96.7%</td>
+            <td>0.9831</td>
+            <td>30</td>
+        </tr>
+        
+        <tr>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td>96.7%</td>
+            <td>96.7%</td>
+            <td>0.9667</td>
+            <td>30</td>
+        </tr>
+        
+        <tr>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td>96.7%</td>
+            <td>96.7%</td>
+            <td>0.9667</td>
+            <td>30</td>
+        </tr>
+        
+        <tr>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td>96.8%</td>
+            <td>100.0%</td>
+            <td>0.9836</td>
+            <td>30</td>
+        </tr>
+        
+        <tr>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td>100.0%</td>
+            <td>100.0%</td>
+            <td>1.0000</td>
+            <td>30</td>
+        </tr>
+        
+        <tr>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td>100.0%</td>
+            <td>100.0%</td>
+            <td>1.0000</td>
+            <td>30</td>
+        </tr>
+        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Detailed Analysis of Misclassified Cases (3 Samples out of 180)</div>
+            
+        <div class="card card-warning">
+            <h4>Sample: TEST_SAMPLE_093</h4>
+            <p><strong>Ground Truth:</strong> <span class="shape-tag tag-round">ROUND</span> &nbsp;→&nbsp; 
+               <strong>Predicted:</strong> <span class="shape-tag tag-square">SQUARE</span> &nbsp; 
+               (Confidence: 74.2%)</p>
+            <p class="code-block">Ratios: width/height=0.9775, forehead/cheek=0.9762, cheek/jaw=1.0619, forehead/jaw=0.9796</p>
+            <p class="small text-muted">Analysis: Proportions sit along the statistical overlap boundary between round and square.</p>
+        </div>
+        
+        <div class="card card-warning">
+            <h4>Sample: TEST_SAMPLE_094</h4>
+            <p><strong>Ground Truth:</strong> <span class="shape-tag tag-oval">OVAL</span> &nbsp;→&nbsp; 
+               <strong>Predicted:</strong> <span class="shape-tag tag-heart">HEART</span> &nbsp; 
+               (Confidence: 92.0%)</p>
+            <p class="code-block">Ratios: width/height=0.7604, forehead/cheek=0.9381, cheek/jaw=1.3641, forehead/jaw=1.316</p>
+            <p class="small text-muted">Analysis: Proportions sit along the statistical overlap boundary between oval and heart.</p>
+        </div>
+        
+        <div class="card card-warning">
+            <h4>Sample: TEST_SAMPLE_163</h4>
+            <p><strong>Ground Truth:</strong> <span class="shape-tag tag-square">SQUARE</span> &nbsp;→&nbsp; 
+               <strong>Predicted:</strong> <span class="shape-tag tag-round">ROUND</span> &nbsp; 
+               (Confidence: 70.6%)</p>
+            <p class="code-block">Ratios: width/height=0.9522, forehead/cheek=0.9301, cheek/jaw=1.1013, forehead/jaw=1.0338</p>
+            <p class="small text-muted">Analysis: Proportions sit along the statistical overlap boundary between square and round.</p>
+        </div>
+        
+        </div>
+
+        <div class="card">
+            <div class="card-title" style="display:flex; justify-content:space-between; align-items:center;">
+                <span>All 180 Held-Out Test Samples</span>
+                <input type="text" id="filterInput" class="search-box" placeholder="Filter by class, id, or result..." onkeyup="filterTable()">
+            </div>
+            <table id="samplesTable">
+                <thead>
+                    <tr>
+                        <th>Sample ID</th>
+                        <th>Type</th>
+                        <th>Feature Ratios</th>
+                        <th>Ground Truth</th>
+                        <th>Predicted</th>
+                        <th>Result</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+        <tr class="">
+            <td><strong>TEST_SAMPLE_001</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.749, fc=0.925, cj=1.478, fj=1.363</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.3%;"></div>
+                    <span class="conf-text">99.3%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_002</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.915, fc=0.953, cj=1.025, fj=1.034</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.6%;"></div>
+                    <span class="conf-text">98.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_003</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.773, fc=0.992, cj=1.457, fj=1.393</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 100.0%;"></div>
+                    <span class="conf-text">100.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_004</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.734, fc=0.646, cj=1.471, fj=1.068</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_005</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.844, fc=0.792, cj=1.572, fj=0.949</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_006</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.613, fc=0.943, cj=1.150, fj=1.053</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_007</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.760, fc=0.803, cj=1.550, fj=1.124</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 78.3%;"></div>
+                    <span class="conf-text">78.3%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_008</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.910, fc=0.994, cj=1.103, fj=1.003</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 94.3%;"></div>
+                    <span class="conf-text">94.3%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_009</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.783, fc=0.972, cj=1.403, fj=1.325</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.4%;"></div>
+                    <span class="conf-text">99.4%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_010</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.902, fc=0.852, cj=1.202, fj=1.000</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 96.5%;"></div>
+                    <span class="conf-text">96.5%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_011</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.621, fc=0.930, cj=1.129, fj=1.109</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.7%;"></div>
+                    <span class="conf-text">99.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_012</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.953, fc=0.922, cj=1.215, fj=1.058</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.3%;"></div>
+                    <span class="conf-text">99.3%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_013</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.769, fc=0.812, cj=1.299, fj=1.217</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.9%;"></div>
+                    <span class="conf-text">98.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_014</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.986, fc=0.993, cj=1.190, fj=1.048</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.3%;"></div>
+                    <span class="conf-text">99.3%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_015</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.744, fc=0.721, cj=1.585, fj=1.067</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_016</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.719, fc=0.655, cj=1.543, fj=1.015</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 100.0%;"></div>
+                    <span class="conf-text">100.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_017</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.764, fc=0.901, cj=1.423, fj=1.124</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.4%;"></div>
+                    <span class="conf-text">98.4%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_018</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.827, fc=0.806, cj=1.437, fj=1.058</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 93.3%;"></div>
+                    <span class="conf-text">93.3%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_019</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.945, fc=0.932, cj=1.151, fj=0.979</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 96.1%;"></div>
+                    <span class="conf-text">96.1%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_020</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.763, fc=0.774, cj=1.541, fj=0.975</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_021</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.942, fc=0.998, cj=1.259, fj=0.999</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.2%;"></div>
+                    <span class="conf-text">99.2%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_022</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.732, fc=0.878, cj=1.185, fj=1.129</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 67.2%;"></div>
+                    <span class="conf-text">67.2%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_023</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.588, fc=0.951, cj=1.178, fj=1.067</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_024</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.558, fc=0.964, cj=1.144, fj=1.052</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 100.0%;"></div>
+                    <span class="conf-text">100.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_025</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.781, fc=0.864, cj=1.393, fj=1.181</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.5%;"></div>
+                    <span class="conf-text">98.5%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_026</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.985, fc=0.899, cj=1.167, fj=0.953</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.7%;"></div>
+                    <span class="conf-text">99.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_027</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.912, fc=0.968, cj=1.071, fj=0.990</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 97.0%;"></div>
+                    <span class="conf-text">97.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_028</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.719, fc=0.993, cj=1.565, fj=1.321</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_029</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.698, fc=0.948, cj=1.393, fj=1.175</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 82.5%;"></div>
+                    <span class="conf-text">82.5%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_030</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.658, fc=0.909, cj=1.095, fj=1.041</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.7%;"></div>
+                    <span class="conf-text">98.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_031</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.968, fc=0.986, cj=1.129, fj=1.022</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 90.8%;"></div>
+                    <span class="conf-text">90.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_032</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.898, fc=0.989, cj=1.081, fj=1.019</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 97.2%;"></div>
+                    <span class="conf-text">97.2%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_033</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.793, fc=0.739, cj=1.570, fj=0.952</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_034</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.802, fc=0.673, cj=1.520, fj=1.028</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_035</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.779, fc=0.756, cj=1.593, fj=0.966</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_036</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.783, fc=1.010, cj=1.489, fj=1.246</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.7%;"></div>
+                    <span class="conf-text">99.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_037</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.905, fc=0.997, cj=1.062, fj=1.051</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 97.7%;"></div>
+                    <span class="conf-text">97.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_038</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.939, fc=1.028, cj=1.011, fj=0.982</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.6%;"></div>
+                    <span class="conf-text">99.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_039</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.731, fc=0.911, cj=1.450, fj=1.139</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 97.7%;"></div>
+                    <span class="conf-text">97.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_040</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.947, fc=0.930, cj=1.246, fj=1.042</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.3%;"></div>
+                    <span class="conf-text">99.3%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_041</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.852, fc=0.971, cj=1.409, fj=1.281</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.2%;"></div>
+                    <span class="conf-text">99.2%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_042</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.592, fc=0.926, cj=1.228, fj=1.079</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_043</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.903, fc=0.936, cj=1.048, fj=0.977</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 97.8%;"></div>
+                    <span class="conf-text">97.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_044</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.756, fc=0.754, cj=1.577, fj=1.030</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_045</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.918, fc=0.962, cj=1.239, fj=1.049</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 97.7%;"></div>
+                    <span class="conf-text">97.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_046</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.758, fc=0.832, cj=1.341, fj=1.182</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.1%;"></div>
+                    <span class="conf-text">99.1%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_047</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.803, fc=1.019, cj=1.440, fj=1.283</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_048</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.863, fc=0.987, cj=1.099, fj=1.015</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 96.4%;"></div>
+                    <span class="conf-text">96.4%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_049</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.782, fc=0.835, cj=1.349, fj=1.204</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.8%;"></div>
+                    <span class="conf-text">98.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_050</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.877, fc=0.997, cj=1.377, fj=1.286</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.5%;"></div>
+                    <span class="conf-text">99.5%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_051</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.934, fc=0.891, cj=1.182, fj=0.989</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.7%;"></div>
+                    <span class="conf-text">98.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_052</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.707, fc=0.940, cj=1.419, fj=1.177</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 87.4%;"></div>
+                    <span class="conf-text">87.4%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_053</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.576, fc=0.957, cj=1.244, fj=0.971</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_054</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.804, fc=0.736, cj=1.512, fj=1.024</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.7%;"></div>
+                    <span class="conf-text">99.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_055</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.982, fc=0.943, cj=1.207, fj=0.983</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.7%;"></div>
+                    <span class="conf-text">99.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_056</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.736, fc=0.875, cj=1.410, fj=1.223</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.6%;"></div>
+                    <span class="conf-text">98.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_057</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.706, fc=0.796, cj=1.485, fj=1.055</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 96.2%;"></div>
+                    <span class="conf-text">96.2%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_058</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.778, fc=0.968, cj=1.321, fj=1.152</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 87.4%;"></div>
+                    <span class="conf-text">87.4%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_059</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.783, fc=0.964, cj=1.455, fj=1.318</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.6%;"></div>
+                    <span class="conf-text">99.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_060</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.903, fc=0.986, cj=1.035, fj=0.991</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.1%;"></div>
+                    <span class="conf-text">99.1%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_061</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.775, fc=0.875, cj=1.419, fj=1.256</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 96.0%;"></div>
+                    <span class="conf-text">96.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_062</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.761, fc=0.956, cj=1.490, fj=1.298</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.3%;"></div>
+                    <span class="conf-text">99.3%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_063</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.779, fc=0.696, cj=1.545, fj=0.991</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 100.0%;"></div>
+                    <span class="conf-text">100.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_064</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.770, fc=0.830, cj=1.435, fj=1.171</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 97.8%;"></div>
+                    <span class="conf-text">97.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_065</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.770, fc=0.684, cj=1.493, fj=0.968</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_066</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.929, fc=1.002, cj=1.077, fj=1.001</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 96.6%;"></div>
+                    <span class="conf-text">96.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_067</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.633, fc=0.925, cj=1.181, fj=1.013</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_068</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.982, fc=0.983, cj=1.162, fj=0.986</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.0%;"></div>
+                    <span class="conf-text">99.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_069</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.982, fc=0.970, cj=1.151, fj=0.916</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.6%;"></div>
+                    <span class="conf-text">98.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_070</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.920, fc=0.909, cj=1.178, fj=1.029</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 96.8%;"></div>
+                    <span class="conf-text">96.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_071</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.630, fc=0.906, cj=1.105, fj=1.056</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.6%;"></div>
+                    <span class="conf-text">99.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_072</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.625, fc=0.938, cj=1.171, fj=1.046</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_073</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.785, fc=0.846, cj=1.384, fj=1.156</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.7%;"></div>
+                    <span class="conf-text">98.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_074</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.602, fc=0.888, cj=1.145, fj=1.023</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_075</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.573, fc=0.961, cj=1.182, fj=0.981</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 100.0%;"></div>
+                    <span class="conf-text">100.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_076</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.615, fc=0.998, cj=1.208, fj=1.018</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_077</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.660, fc=0.907, cj=1.153, fj=1.054</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.3%;"></div>
+                    <span class="conf-text">99.3%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_078</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.957, fc=0.953, cj=1.196, fj=1.037</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.1%;"></div>
+                    <span class="conf-text">99.1%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_079</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.961, fc=0.910, cj=1.203, fj=0.993</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.6%;"></div>
+                    <span class="conf-text">99.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_080</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.758, fc=0.988, cj=1.388, fj=1.296</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.0%;"></div>
+                    <span class="conf-text">99.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_081</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.907, fc=0.982, cj=1.067, fj=1.007</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 97.9%;"></div>
+                    <span class="conf-text">97.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_082</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.823, fc=0.811, cj=1.513, fj=1.001</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.1%;"></div>
+                    <span class="conf-text">99.1%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_083</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.917, fc=0.992, cj=1.109, fj=0.968</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 88.6%;"></div>
+                    <span class="conf-text">88.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_084</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.784, fc=0.934, cj=1.376, fj=1.230</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 56.0%;"></div>
+                    <span class="conf-text">56.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_085</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.755, fc=0.896, cj=1.493, fj=1.189</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 95.1%;"></div>
+                    <span class="conf-text">95.1%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_086</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.736, fc=0.765, cj=1.580, fj=1.052</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.7%;"></div>
+                    <span class="conf-text">99.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_087</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.663, fc=0.899, cj=1.162, fj=1.077</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.0%;"></div>
+                    <span class="conf-text">99.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_088</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.705, fc=0.965, cj=1.471, fj=1.347</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.6%;"></div>
+                    <span class="conf-text">99.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_089</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.972, fc=0.886, cj=1.203, fj=1.019</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.7%;"></div>
+                    <span class="conf-text">99.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_090</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.596, fc=0.883, cj=1.154, fj=1.080</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_091</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.749, fc=1.033, cj=1.388, fj=1.374</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_092</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.811, fc=0.989, cj=1.490, fj=1.556</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 100.0%;"></div>
+                    <span class="conf-text">100.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="table-row-error">
+            <td><strong>TEST_SAMPLE_093</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.978, fc=0.976, cj=1.062, fj=0.980</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-danger">INCORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 74.2%;"></div>
+                    <span class="conf-text">74.2%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="table-row-error">
+            <td><strong>TEST_SAMPLE_094</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.760, fc=0.938, cj=1.364, fj=1.316</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-danger">INCORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 92.0%;"></div>
+                    <span class="conf-text">92.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_095</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.802, fc=1.005, cj=1.418, fj=1.355</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_096</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.615, fc=0.840, cj=1.132, fj=1.125</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.3%;"></div>
+                    <span class="conf-text">99.3%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_097</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.794, fc=0.917, cj=1.466, fj=1.304</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 96.7%;"></div>
+                    <span class="conf-text">96.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_098</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.756, fc=0.958, cj=1.427, fj=1.370</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.7%;"></div>
+                    <span class="conf-text">99.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_099</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.818, fc=0.758, cj=1.484, fj=1.050</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.1%;"></div>
+                    <span class="conf-text">99.1%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_100</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.946, fc=0.895, cj=1.115, fj=1.066</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 90.1%;"></div>
+                    <span class="conf-text">90.1%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_101</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.638, fc=0.954, cj=1.120, fj=1.017</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.7%;"></div>
+                    <span class="conf-text">99.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_102</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.920, fc=0.972, cj=1.090, fj=1.018</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 93.0%;"></div>
+                    <span class="conf-text">93.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_103</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.906, fc=0.949, cj=1.111, fj=0.974</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 80.6%;"></div>
+                    <span class="conf-text">80.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_104</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.807, fc=0.968, cj=1.440, fj=1.364</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_105</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.746, fc=0.902, cj=1.352, fj=1.157</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.6%;"></div>
+                    <span class="conf-text">98.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_106</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.887, fc=0.980, cj=1.010, fj=1.018</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.4%;"></div>
+                    <span class="conf-text">99.4%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_107</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.814, fc=0.895, cj=1.454, fj=1.284</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 77.9%;"></div>
+                    <span class="conf-text">77.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_108</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.856, fc=0.987, cj=1.080, fj=1.034</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 97.2%;"></div>
+                    <span class="conf-text">97.2%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_109</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.778, fc=1.048, cj=1.535, fj=1.316</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 100.0%;"></div>
+                    <span class="conf-text">100.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_110</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.575, fc=0.914, cj=1.139, fj=1.017</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 100.0%;"></div>
+                    <span class="conf-text">100.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_111</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.899, fc=0.991, cj=1.152, fj=1.122</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 54.7%;"></div>
+                    <span class="conf-text">54.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_112</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.625, fc=0.948, cj=1.115, fj=1.039</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_113</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.919, fc=0.995, cj=1.102, fj=1.083</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 81.7%;"></div>
+                    <span class="conf-text">81.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_114</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.609, fc=0.947, cj=1.088, fj=1.024</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_115</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.765, fc=0.680, cj=1.497, fj=1.005</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_116</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.965, fc=1.007, cj=1.049, fj=0.973</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 96.2%;"></div>
+                    <span class="conf-text">96.2%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_117</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.867, fc=1.014, cj=1.060, fj=1.000</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.8%;"></div>
+                    <span class="conf-text">98.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_118</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.820, fc=0.961, cj=1.498, fj=1.309</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_119</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.858, fc=0.960, cj=1.397, fj=1.409</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_120</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.739, fc=0.983, cj=1.405, fj=1.335</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.5%;"></div>
+                    <span class="conf-text">99.5%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_121</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.763, fc=0.757, cj=1.544, fj=1.033</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.7%;"></div>
+                    <span class="conf-text">99.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_122</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.721, fc=0.752, cj=1.592, fj=0.944</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 100.0%;"></div>
+                    <span class="conf-text">100.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_123</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.610, fc=0.902, cj=1.191, fj=1.019</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_124</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=1.027, fc=0.918, cj=1.208, fj=1.085</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_125</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=1.027, fc=0.957, cj=1.145, fj=1.018</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.7%;"></div>
+                    <span class="conf-text">99.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_126</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.737, fc=0.823, cj=1.341, fj=1.126</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 97.5%;"></div>
+                    <span class="conf-text">97.5%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_127</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.686, fc=0.848, cj=1.415, fj=1.170</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 97.7%;"></div>
+                    <span class="conf-text">97.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_128</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.733, fc=0.833, cj=1.486, fj=1.062</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 79.7%;"></div>
+                    <span class="conf-text">79.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_129</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.630, fc=1.008, cj=1.098, fj=0.989</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.7%;"></div>
+                    <span class="conf-text">99.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_130</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.881, fc=1.006, cj=1.071, fj=1.006</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.4%;"></div>
+                    <span class="conf-text">98.4%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_131</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.990, fc=0.952, cj=1.245, fj=1.083</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.6%;"></div>
+                    <span class="conf-text">99.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_132</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.963, fc=0.861, cj=1.133, fj=1.014</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.4%;"></div>
+                    <span class="conf-text">98.4%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_133</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.864, fc=0.960, cj=1.036, fj=1.041</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.5%;"></div>
+                    <span class="conf-text">98.5%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_134</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.878, fc=0.943, cj=1.040, fj=0.996</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.5%;"></div>
+                    <span class="conf-text">98.5%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_135</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.817, fc=0.958, cj=1.453, fj=1.282</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.2%;"></div>
+                    <span class="conf-text">99.2%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_136</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.812, fc=0.686, cj=1.523, fj=1.048</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_137</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.796, fc=0.946, cj=1.544, fj=1.362</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_138</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.743, fc=0.858, cj=1.378, fj=1.153</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.1%;"></div>
+                    <span class="conf-text">99.1%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_139</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.906, fc=0.995, cj=1.105, fj=1.044</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 92.4%;"></div>
+                    <span class="conf-text">92.4%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_140</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.612, fc=0.945, cj=1.176, fj=1.012</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_141</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.761, fc=0.854, cj=1.509, fj=1.212</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 95.2%;"></div>
+                    <span class="conf-text">95.2%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_142</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.632, fc=0.998, cj=1.134, fj=1.026</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_143</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.796, fc=0.864, cj=1.258, fj=1.130</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 97.0%;"></div>
+                    <span class="conf-text">97.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_144</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.756, fc=0.998, cj=1.433, fj=1.278</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.4%;"></div>
+                    <span class="conf-text">99.4%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_145</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.820, fc=0.732, cj=1.427, fj=1.012</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.4%;"></div>
+                    <span class="conf-text">99.4%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_146</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.815, fc=0.760, cj=1.544, fj=0.972</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_147</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.776, fc=0.909, cj=1.455, fj=1.270</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 66.3%;"></div>
+                    <span class="conf-text">66.3%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_148</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.931, fc=0.976, cj=1.165, fj=1.070</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 92.6%;"></div>
+                    <span class="conf-text">92.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_149</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.953, fc=0.946, cj=1.240, fj=0.987</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.6%;"></div>
+                    <span class="conf-text">99.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_150</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.832, fc=0.751, cj=1.572, fj=1.024</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_151</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.801, fc=0.751, cj=1.519, fj=0.986</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_152</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.951, fc=0.941, cj=1.190, fj=0.938</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.1%;"></div>
+                    <span class="conf-text">99.1%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_153</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.592, fc=0.889, cj=1.206, fj=1.027</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_154</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.712, fc=0.856, cj=1.380, fj=1.182</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.9%;"></div>
+                    <span class="conf-text">98.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_155</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.927, fc=1.016, cj=0.989, fj=1.010</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.7%;"></div>
+                    <span class="conf-text">99.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_156</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.619, fc=0.982, cj=1.198, fj=1.066</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_157</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.908, fc=0.969, cj=1.073, fj=0.991</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 97.0%;"></div>
+                    <span class="conf-text">97.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_158</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.756, fc=0.842, cj=1.284, fj=1.190</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.0%;"></div>
+                    <span class="conf-text">99.0%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_159</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.948, fc=1.001, cj=1.074, fj=1.032</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 92.6%;"></div>
+                    <span class="conf-text">92.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_160</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.753, fc=0.894, cj=1.469, fj=1.154</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 97.9%;"></div>
+                    <span class="conf-text">97.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_161</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.779, fc=0.986, cj=1.132, fj=1.037</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 61.1%;"></div>
+                    <span class="conf-text">61.1%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_162</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.756, fc=0.723, cj=1.509, fj=0.974</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="table-row-error">
+            <td><strong>TEST_SAMPLE_163</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.952, fc=0.930, cj=1.101, fj=1.034</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-danger">INCORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 70.6%;"></div>
+                    <span class="conf-text">70.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_164</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.718, fc=0.863, cj=1.359, fj=1.140</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.4%;"></div>
+                    <span class="conf-text">98.4%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_165</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.788, fc=0.716, cj=1.534, fj=1.072</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.7%;"></div>
+                    <span class="conf-text">99.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_166</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.912, fc=0.952, cj=1.212, fj=1.037</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 96.9%;"></div>
+                    <span class="conf-text">96.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_167</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.579, fc=1.018, cj=1.154, fj=1.067</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_168</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.774, fc=1.010, cj=1.345, fj=1.399</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_169</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.790, fc=1.022, cj=1.469, fj=1.321</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_170</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.779, fc=0.846, cj=1.316, fj=1.204</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.9%;"></div>
+                    <span class="conf-text">98.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_171</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.737, fc=0.871, cj=1.351, fj=1.184</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.1%;"></div>
+                    <span class="conf-text">99.1%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_172</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.999, fc=1.028, cj=1.152, fj=0.965</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.6%;"></div>
+                    <span class="conf-text">98.6%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_173</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.586, fc=0.908, cj=1.180, fj=1.051</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.9%;"></div>
+                    <span class="conf-text">99.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_174</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.886, fc=0.961, cj=1.090, fj=0.995</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 95.9%;"></div>
+                    <span class="conf-text">95.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_175</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.756, fc=0.780, cj=1.426, fj=0.961</code></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="shape-tag tag-diamond">DIAMOND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.3%;"></div>
+                    <span class="conf-text">99.3%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_176</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.896, fc=0.993, cj=0.997, fj=0.966</code></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="shape-tag tag-square">SQUARE</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.7%;"></div>
+                    <span class="conf-text">99.7%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_177</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.597, fc=0.962, cj=1.228, fj=1.058</code></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="shape-tag tag-oblong">OBLONG</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.8%;"></div>
+                    <span class="conf-text">99.8%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_178</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.727, fc=1.011, cj=1.400, fj=1.275</code></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="shape-tag tag-heart">HEART</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 99.1%;"></div>
+                    <span class="conf-text">99.1%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_179</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.784, fc=0.844, cj=1.464, fj=1.110</code></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="shape-tag tag-oval">OVAL</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 83.2%;"></div>
+                    <span class="conf-text">83.2%</span>
+                </div>
+            </td>
+        </tr>
+        
+        <tr class="">
+            <td><strong>TEST_SAMPLE_180</strong></td>
+            <td><span class="badge badge-source">Feature Vector</span></td>
+            <td><code>r=0.960, fc=0.974, cj=1.184, fj=1.016</code></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="shape-tag tag-round">ROUND</span></td>
+            <td><span class="badge badge-success">CORRECT</span></td>
+            <td>
+                <div class="conf-bar-wrapper">
+                    <div class="conf-bar" style="width: 98.9%;"></div>
+                    <span class="conf-text">98.9%</span>
+                </div>
+            </td>
+        </tr>
+        
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function filterTable() {
+            const input = document.getElementById('filterInput').value.toLowerCase();
+            const rows = document.querySelectorAll('#samplesTable tbody tr');
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(input) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

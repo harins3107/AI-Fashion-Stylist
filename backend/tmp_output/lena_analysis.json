@@ -1,0 +1,55 @@
+{
+  "face_detected": true,
+  "num_faces": 1,
+  "multiple_faces_warning": false,
+  "warning": null,
+  "face_shape": {
+    "category": "oval",
+    "confidence": 0.95,
+    "scores": {
+      "oval": 2.3,
+      "round": 0.5,
+      "square": 0.8,
+      "heart": 0.6,
+      "oblong": 0.0,
+      "diamond": 2.005
+    },
+    "ratios_used": {
+      "width_height_ratio": 0.7591,
+      "forehead_to_jaw": 1.0652,
+      "cheekbone_to_jaw": 1.2495,
+      "forehead_to_cheekbone": 0.8525
+    },
+    "note": "Geometric estimate from facial landmarks \u2014 not a definitive face-shape diagnosis."
+  },
+  "measurements": {
+    "face_width": 0.7591,
+    "face_height": 1.0,
+    "forehead_width": 0.6472,
+    "cheekbone_width": 0.7591,
+    "jaw_width": 0.6076,
+    "chin_jaw_proportion": 0.2676,
+    "width_height_ratio": 0.7591,
+    "forehead_to_jaw": 1.0652,
+    "cheekbone_to_jaw": 1.2495,
+    "forehead_to_cheekbone": 0.8525,
+    "normalization": {
+      "unit": "fraction_of_face_height",
+      "face_height_px": 174.92,
+      "note": "Lengths are relative to face height in the image (face_height = 1.0), not centimetres."
+    }
+  },
+  "quality": {
+    "blur_variance": 387.14,
+    "width": 512,
+    "height": 512,
+    "reject": false,
+    "message": null,
+    "notes": []
+  },
+  "quality_notes": [],
+  "error": null,
+  "annotated_image_path": "backend\\tmp_output\\lena_annotated.jpg",
+  "json_path": "backend\\tmp_output\\lena_analysis.json",
+  "disclaimer": "AI-assisted visual estimate of facial proportions in the image \u2014 not a definitive measurement or medical assessment."
+}

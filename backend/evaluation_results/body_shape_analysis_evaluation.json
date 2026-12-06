@@ -1,0 +1,78 @@
+{
+  "image_benchmarks": {
+    "sample_fullbody": {
+      "person_detected": true,
+      "num_keypoints_visible": 16,
+      "mean_keypoint_confidence": 0.8956,
+      "min_keypoint_confidence": 0.2799,
+      "pose_confidence": 0.9192,
+      "legacy_category": "shoulder_dominant",
+      "silhouette_category": "inverted_triangle",
+      "confidence": 0.782,
+      "shoulder_hip_ratio_skeletal": 1.693,
+      "shoulder_hip_ratio_calibrated": 1.3023,
+      "waist_hip_ratio": 1.1027,
+      "torso_leg_ratio": 0.6204,
+      "waist_detection_method": "silhouette_gradient_edge_detection",
+      "framing_notes": []
+    },
+    "standing_sample": {
+      "person_detected": true,
+      "num_keypoints_visible": 17,
+      "mean_keypoint_confidence": 0.9512,
+      "min_keypoint_confidence": 0.4064,
+      "pose_confidence": 0.9331,
+      "legacy_category": "balanced",
+      "silhouette_category": "rectangle",
+      "confidence": 0.949,
+      "shoulder_hip_ratio_skeletal": 1.4128,
+      "shoulder_hip_ratio_calibrated": 1.0867,
+      "waist_hip_ratio": 0.9358,
+      "torso_leg_ratio": 0.6966,
+      "waist_detection_method": "silhouette_gradient_edge_detection",
+      "framing_notes": []
+    }
+  },
+  "calibration_audit": {
+    "factor": 1.3,
+    "anatomical_basis": "COCO keypoints 11 & 12 mark the greater trochanter/femoral head joints inside the pelvic girdle. Visual hip silhouette extends laterally past the iliac crest and subcutaneous soft tissue by 25-35%, requiring a 1.30x scale factor to prevent systematic false inverted_triangle/shoulder_dominant classifications."
+  },
+  "robustness_tests": [
+    {
+      "condition": "cropped_lower_legs_20pct",
+      "person_detected": true,
+      "silhouette": "inverted_triangle",
+      "framing_notes": [],
+      "handling": "Graceful fallback: estimates leg length from visible knees/hips with crop warning."
+    },
+    {
+      "condition": "aspect_ratio_stretch_0.85x",
+      "person_detected": true,
+      "calibrated_ratio": 1.2921,
+      "silhouette": "inverted_triangle",
+      "confidence": 0.768
+    },
+    {
+      "condition": "aspect_ratio_stretch_1.15x",
+      "person_detected": true,
+      "calibrated_ratio": 1.3278,
+      "silhouette": "inverted_triangle",
+      "confidence": 0.82
+    }
+  ],
+  "silhouette_taxonomy_validation": {},
+  "rgb_2d_vs_3d_limitations": {
+    "reliably_inferable_from_2d_rgb": [
+      "Relative vertical proportions: torso-to-leg length ratio (torso_leg_ratio)",
+      "Relative frontal horizontal proportions: biacromial shoulder to visual pelvic width (shoulder_hip_ratio)",
+      "Torso taper / waist indentation ratio: bi-iliac to minimum waist width (waist_hip_ratio)",
+      "Fashion silhouette classification: Hourglass, Pear, Inverted Triangle, Rectangle, Apple",
+      "Postural frontal symmetry: shoulder tilt angle, pelvic level alignment, head canting"
+    ],
+    "unreliable_or_impossible_from_single_2d_rgb": [
+      "Absolute circumference in centimeters or inches: waist/bust/hip girth requires 360-degree cylindrical contour or sagittal anterior-posterior depth",
+      "Absolute height/weight in metric units without calibrated physical reference marker or depth sensor (focal length ambiguity)",
+      "Body composition, visceral fat, or volumetric distribution hidden behind loose clothing, draping fabric, or shapewear"
+    ]
+  }
+}

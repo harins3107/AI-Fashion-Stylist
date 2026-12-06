@@ -1,0 +1,11 @@
+﻿.\.venv\Scripts\python.exe : ..........
+At line:1 char:1
++ .\.venv\Scripts\python.exe -m unittest backend.test_color_recommendat ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (..........:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 10 tests in 0.869s
+
+OK

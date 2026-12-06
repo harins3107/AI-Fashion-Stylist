@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.DS_Store
+
+# Large / generated artifacts
+backend/models/*.pt
+backend/models/*.task
+backend/output/**/*.jpg
+backend/output/**/*.png
+backend/output/**/*.json
+yolo*.pt
+
+# Environment & credentials
+.env
+.env.*
+!.env.example

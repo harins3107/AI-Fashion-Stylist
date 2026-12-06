@@ -1,0 +1,5 @@
+sample_id,test_name,error_category,expected_code,actual_code,error_message,handled_safely,runtime_ms
+FAIL_CASE_001,Corrupt Base64 Data Payload,Input Decoding & Corrupted Data,INVALID_PERSON_IMAGE,INVALID_PERSON_IMAGE,Invalid or unreadable image format.,True,1.0
+FAIL_CASE_002,Extreme Low-Resolution Garment (32x32px),Resolution Below Minimum Threshold,INVALID_GARMENT_IMAGE,INVALID_GARMENT_IMAGE,Image dimensions too small (32x32). Minimum size is 64x64.,True,10.2
+FAIL_CASE_003,Empty Person Image Input,Missing Required Parameter,INVALID_PERSON_IMAGE,INVALID_PERSON_IMAGE,No image provided.,True,0.0
+FAIL_CASE_004,Extreme Aspect Ratio Anomaly (800x12px),Resolution Below Minimum Threshold,INVALID_PERSON_IMAGE,INVALID_PERSON_IMAGE,Image dimensions too small (800x12). Minimum size is 64x64.,True,0.0

@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF7F1;
+  --color-ivory-light: #FDFBF7;
+  --color-ivory-warm: #F4EFE6;
+  --color-lavender: #D9D0FA;
+  --color-lavender-light: #ECE7FD;
+  --color-lavender-dark: #6C5AA7;
+  --color-burgundy: #842D40;
+  --color-burgundy-hover: #963449;
+  --color-burgundy-dark: #5C1D2A;
+  --color-rose: #E9B9C1;
+  --color-rose-light: #F5D7DC;
+  --color-ink: #211D22;
+  --color-ink-light: #3D3740;
+  --color-sage: #C8D9C1;
+  --color-sage-light: #E4ECE0;
+  --color-muted-border: #E6E0D4;
+  --color-muted-text: #766E79;
+  --color-muted-surface: #F3ECE1;
+
+  --font-serif: "Playfair Display", "DM Serif Display", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --bg-primary: #FAF7F1;
+  --bg-card: #FFFFFF;
+  --text-primary: #211D22;
+  --text-secondary: #766E79;
+  --border-color: #E6E0D4;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbars for a luxury look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D9D0FA;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #842D40;
+}

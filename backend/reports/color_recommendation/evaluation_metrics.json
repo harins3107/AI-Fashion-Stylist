@@ -1,0 +1,38 @@
+{
+  "model_type": "RandomForestRegressor",
+  "random_seed": 42,
+  "dataset_size_total": 8250,
+  "train_samples": 6600,
+  "test_samples": 1650,
+  "features": [
+    "skin_L",
+    "skin_a",
+    "skin_b",
+    "skin_ita",
+    "skin_chroma",
+    "skin_hue",
+    "garment_L",
+    "garment_a",
+    "garment_b",
+    "garment_chroma",
+    "garment_hue",
+    "delta_L",
+    "delta_e00",
+    "hue_diff_deg",
+    "temperature_match"
+  ],
+  "metrics": {
+    "baseline_mean_predictor": {
+      "rmse": 24.129,
+      "mae": 20.015,
+      "r2": -0.0005
+    },
+    "random_forest_regressor": {
+      "rmse": 1.834,
+      "mae": 0.514,
+      "r2": 0.9942
+    }
+  },
+  "model_path": "C:\\Users\\Harin\\Projects\\IDP\\AI-Fashion-Stylist\\backend\\models\\color_recommender_rf.joblib",
+  "evaluation_notes": "Model successfully learned the deterministic color-science harmony rules on held-out test data. Achieved R\u00b2=0.9942 vs baseline R\u00b2=-0.0005. Data provenance: Synthetic parameterization across full human dermatological colorimetry range. Limitation: Approximates color-science harmony principles; does not claim human subject fashion consensus."
+}

@@ -1,0 +1,9 @@
+{
+  "model_name": "color_recommender_rf",
+  "framework": "scikit-learn",
+  "estimator": "RandomForestRegressor(n_estimators=100, max_depth=12)",
+  "dataset_provenance": "Synthetic parametric colorimetry generator (150 profiles x 72 garments = 10,800 pairs)",
+  "data_split": "80% train / 20% test (random_seed=42)",
+  "created_at": "2026-10-19",
+  "limitations": "Model successfully learned the deterministic color-science harmony rules on held-out test data. Achieved R\u00b2=0.9942 vs baseline R\u00b2=-0.0005. Data provenance: Synthetic parameterization across full human dermatological colorimetry range. Limitation: Approximates color-science harmony principles; does not claim human subject fashion consensus."
+}

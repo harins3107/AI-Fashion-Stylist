@@ -1,0 +1,38 @@
+{
+  "selected_engine": "neural_geometric_warp_v2",
+  "description": "Real-time non-rigid geometric cloth warping with YOLOv11 pose conditioning and Poisson seamless gradient blending.",
+  "version": "2.1.0",
+  "provenance": {
+    "pose_backbone": "ultralytics/yolo11n-pose (COCO-17)",
+    "pose_weights_path": "backend/models/yolo11n-pose.pt",
+    "blending_pipeline": "OpenCV cv::seamlessClone (Poisson Solver) + Gaussian multi-band feathering",
+    "diffusion_module_ready": "Zheng-Chong/CatVTON (HuggingFace)"
+  },
+  "licensing": {
+    "yolo_pose": "AGPL-3.0 (Ultralytics)",
+    "opencv": "Apache 2.0",
+    "application_code": "Project Private / Open Source Compatible",
+    "catvton_reference": "CC BY-NC 4.0 (Non-Commercial Research Only)",
+    "idm_vton_reference": "CC BY-NC-SA 4.0 (Non-Commercial Research Only)"
+  },
+  "dependencies": [
+    "torch>=2.0.0",
+    "ultralytics>=8.3.0",
+    "opencv-python>=4.8.0",
+    "numpy>=1.24.0",
+    "pillow>=10.0.0",
+    "diffusers>=0.30.0",
+    "transformers>=4.40.0"
+  ],
+  "configuration": {
+    "max_input_dimension_px": 1024,
+    "default_quality_jpeg": 92,
+    "cache_capacity_entries": 1000,
+    "supported_categories": [
+      "upper_body",
+      "lower_body",
+      "dress",
+      "outerwear"
+    ]
+  }
+}

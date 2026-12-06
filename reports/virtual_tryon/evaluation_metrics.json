@@ -1,0 +1,45 @@
+{
+  "benchmark_metadata": {
+    "title": "AI Fashion Stylist \u2014 Virtual Try-On Empirical Benchmark",
+    "date": "2026-10-19 15:32:20",
+    "environment": {
+      "os": "Windows 11 64-bit",
+      "processor": "Intel Core Ultra (CPU PyTorch 2.13.0+cpu)",
+      "gpu": "Intel Arc 130T (No CUDA support)",
+      "pose_model": "yolo11n-pose.pt (Ultralytics)"
+    },
+    "test_split_summary": {
+      "total_valid_test_samples": 9,
+      "total_stress_failure_samples": 4,
+      "garment_categories_tested": [
+        "dress",
+        "upper_body",
+        "lower_body",
+        "outerwear"
+      ],
+      "framing_types_tested": [
+        "studio full-body",
+        "natural ambient full-length"
+      ]
+    }
+  },
+  "aggregate_metrics": {
+    "mean_inference_runtime_ms": 402.0,
+    "mean_face_preservation_percentage": 99.75,
+    "mean_outside_target_psnr_db": 17.78,
+    "mean_pose_estimation_confidence": 0.901,
+    "failure_handling_accuracy_percentage": 100.0,
+    "silent_cache_collision_rate_percentage": 0.0
+  },
+  "metric_definitions": {
+    "face_preservation_percentage": "100 - (Mean Absolute Error of pixels in upper 15% head/face region normalized to 255). 100% indicates zero facial alteration.",
+    "outside_target_psnr_db": "Peak Signal-to-Noise Ratio computed over image regions outside the target cloth bounding box.",
+    "pose_estimation_confidence": "Average confidence of the primary detected person bounding box and COCO keypoints.",
+    "inference_runtime_ms": "End-to-end wall-clock latency in milliseconds from HTTP request receipt to encoded response delivery."
+  },
+  "limitations": [
+    "Virtual try-on generates a 2D geometric/neural drape approximation and does not simulate physical cloth elasticity or tension physics.",
+    "Severe self-occlusion (e.g. arms crossed over chest) may introduce small masking overlaps.",
+    "Garment source images without a plain studio background may require preprocessing to extract transparent alpha masks."
+  ]
+}

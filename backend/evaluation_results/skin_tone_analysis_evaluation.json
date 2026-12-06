@@ -1,0 +1,150 @@
+{
+  "baseline_evaluations": {
+    "portrait_frontal": {
+      "success": true,
+      "cielab": {
+        "L": 70.59,
+        "a": 17.0,
+        "b": 25.0
+      },
+      "ita_deg": 39.47,
+      "category": "Intermediate",
+      "undertone": "Warm (Golden/Yellow)",
+      "representative_hex": "#d9a080",
+      "lighting_suitable": true,
+      "confidence": 0.891,
+      "notes": []
+    },
+    "lena_angled": {
+      "success": true,
+      "cielab": {
+        "L": 63.53,
+        "a": 38.0,
+        "b": 18.0
+      },
+      "ita_deg": 36.93,
+      "category": "Intermediate",
+      "undertone": "Cool (Rosy/Red)",
+      "representative_hex": "#e17e7c",
+      "lighting_suitable": true,
+      "confidence": 0.887,
+      "notes": []
+    }
+  },
+  "ita_scale_reference": [
+    {
+      "category": "Very Light",
+      "ita_range": "ITA > 55\u00b0",
+      "phototype_typical": "Type I - II"
+    },
+    {
+      "category": "Light",
+      "ita_range": "41\u00b0 < ITA \u2264 55\u00b0",
+      "phototype_typical": "Type II - III"
+    },
+    {
+      "category": "Intermediate",
+      "ita_range": "28\u00b0 < ITA \u2264 41\u00b0",
+      "phototype_typical": "Type III - IV"
+    },
+    {
+      "category": "Tan",
+      "ita_range": "10\u00b0 < ITA \u2264 28\u00b0",
+      "phototype_typical": "Type IV - V"
+    },
+    {
+      "category": "Brown",
+      "ita_range": "-30\u00b0 < ITA \u2264 10\u00b0",
+      "phototype_typical": "Type V - VI"
+    },
+    {
+      "category": "Dark",
+      "ita_range": "ITA \u2264 -30\u00b0",
+      "phototype_typical": "Type VI"
+    }
+  ],
+  "illumination_sensitivity_benchmark": [
+    {
+      "condition": "Standard Illumination",
+      "cielab": {
+        "L": 70.59,
+        "a": 17.0,
+        "b": 25.0
+      },
+      "ita_deg": 39.47,
+      "category": "Intermediate",
+      "undertone": "Warm (Golden/Yellow)",
+      "hex": "#d9a080",
+      "lighting_suitable": true,
+      "confidence": 0.891,
+      "quality_notes": []
+    },
+    {
+      "condition": "Dim Lighting (0.6x)",
+      "cielab": {
+        "L": 43.92,
+        "a": 11.0,
+        "b": 16.0
+      },
+      "ita_deg": -20.8,
+      "category": "Brown",
+      "undertone": "Warm (Golden/Yellow)",
+      "hex": "#82614e",
+      "lighting_suitable": true,
+      "confidence": 0.872,
+      "quality_notes": []
+    },
+    {
+      "condition": "Bright/Washout (1.5x)",
+      "cielab": {
+        "L": 86.67,
+        "a": 10.0,
+        "b": 32.0
+      },
+      "ita_deg": 48.89,
+      "category": "Light",
+      "undertone": "Warm (Golden/Yellow)",
+      "hex": "#ffd19d",
+      "lighting_suitable": false,
+      "confidence": 0.4,
+      "quality_notes": [
+        "High specular reflection or harsh direct lighting detected."
+      ]
+    },
+    {
+      "condition": "Warm Tungsten (3500K)",
+      "cielab": {
+        "L": 74.51,
+        "a": 30.0,
+        "b": 46.0
+      },
+      "ita_deg": 28.05,
+      "category": "Intermediate",
+      "undertone": "Warm (Golden/Yellow)",
+      "hex": "#ffa064",
+      "lighting_suitable": true,
+      "confidence": 0.893,
+      "quality_notes": []
+    },
+    {
+      "condition": "Cool Daylight (8500K)",
+      "cielab": {
+        "L": 67.84,
+        "a": 8.0,
+        "b": 7.0
+      },
+      "ita_deg": 68.58,
+      "category": "Very Light",
+      "undertone": "Cool (Rosy/Red)",
+      "hex": "#b9a099",
+      "lighting_suitable": true,
+      "confidence": 0.89,
+      "quality_notes": []
+    }
+  ],
+  "ethical_and_scientific_principles": {
+    "surface_reflectance_definition": "Measures photographic pixel colour in CIELAB space and derives Individual Typology Angle (ITA\u00b0). Reflects current ambient lighting, camera sensor calibration, and surface reflectance, NOT an immutable genetic trait.",
+    "undertone_distinction": "Separates measured objective lightness/chroma (L*, a*, b*) from inferred stylistic undertone (Warm/Neutral/Cool) with explicit uncertainty warnings.",
+    "anti_bias_safeguards": "No racial classification, medical diagnoses, or demographic stereotypes. Includes clear disclaimers across API and UI."
+  }
+}

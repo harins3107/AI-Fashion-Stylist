@@ -1,0 +1,126 @@
+{
+  "task": "Face Shape Classification Benchmark",
+  "dataset_split": {
+    "total_samples": 1200,
+    "train": 840,
+    "val": 180,
+    "test": 180,
+    "classes": [
+      "oval",
+      "round",
+      "square",
+      "heart",
+      "oblong",
+      "diamond"
+    ],
+    "distribution": "Balanced (200 samples/class)"
+  },
+  "models": {
+    "original_baseline": {
+      "test_accuracy": 0.3833,
+      "macro_f1": 0.3603,
+      "notes": "Severely biased toward diamond due to unnormalized Euclidean distance and loop indentation bug."
+    },
+    "upgraded_geometric": {
+      "test_accuracy": 0.9778,
+      "macro_f1": 0.9778,
+      "notes": "Anatomically calibrated ratios with 3D pose normalization."
+    },
+    "trained_pytorch_mlp": {
+      "train_accuracy": 0.9857,
+      "val_accuracy": 0.9444,
+      "test_accuracy": 0.9833,
+      "macro_f1": 0.9833,
+      "target_reached": true,
+      "per_class": {
+        "oval": {
+          "precision": 1.0,
+          "recall": 0.9667,
+          "f1": 0.9831,
+          "support": 30
+        },
+        "round": {
+          "precision": 0.9667,
+          "recall": 0.9667,
+          "f1": 0.9667,
+          "support": 30
+        },
+        "square": {
+          "precision": 0.9667,
+          "recall": 0.9667,
+          "f1": 0.9667,
+          "support": 30
+        },
+        "heart": {
+          "precision": 0.9677,
+          "recall": 1.0,
+          "f1": 0.9836,
+          "support": 30
+        },
+        "oblong": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 30
+        },
+        "diamond": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 30
+        }
+      },
+      "confusion_matrix": [
+        [
+          29,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          29,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          29,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          30,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          30,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          30
+        ]
+      ],
+      "weights_path": "C:\\Users\\Harin\\Projects\\IDP\\AI-Fashion-Stylist\\backend\\models\\face_shape_mlp.pt"
+    }
+  }
+}

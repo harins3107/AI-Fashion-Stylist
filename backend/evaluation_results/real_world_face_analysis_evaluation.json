@@ -1,0 +1,473 @@
+{
+  "baseline_faces": {
+    "portrait_frontal": {
+      "face_detected": true,
+      "category": "oval",
+      "confidence": 0.95,
+      "head_pose": {
+        "pitch_deg": 3.9,
+        "yaw_deg": 1.8,
+        "roll_deg": 0.9,
+        "frontal": true
+      },
+      "scores": {
+        "oval": 0.698,
+        "round": 0.029,
+        "square": 0.021,
+        "heart": 0.152,
+        "oblong": 0.031,
+        "diamond": 0.069
+      },
+      "ratios_used": {
+        "width_height_ratio": 0.7713,
+        "forehead_to_jaw": 1.249,
+        "cheekbone_to_jaw": 1.4229,
+        "forehead_to_cheekbone": 0.8778
+      },
+      "skin_ita": 39.47,
+      "skin_category": "Intermediate",
+      "undertone": "Warm (Golden/Yellow)"
+    },
+    "lena_angled": {
+      "face_detected": true,
+      "category": "oval",
+      "confidence": 0.95,
+      "head_pose": {
+        "pitch_deg": 11.8,
+        "yaw_deg": 20.1,
+        "roll_deg": -3.5,
+        "frontal": false
+      },
+      "scores": {
+        "oval": 0.684,
+        "round": 0.022,
+        "square": 0.02,
+        "heart": 0.152,
+        "oblong": 0.024,
+        "diamond": 0.098
+      },
+      "ratios_used": {
+        "width_height_ratio": 0.7832,
+        "forehead_to_jaw": 1.2356,
+        "cheekbone_to_jaw": 1.4507,
+        "forehead_to_cheekbone": 0.8517
+      },
+      "skin_ita": 36.93,
+      "skin_category": "Intermediate",
+      "undertone": "Cool (Rosy/Red)"
+    }
+  },
+  "pose_perturbation_tests": [
+    {
+      "type": "roll",
+      "angle_deg": -30,
+      "face_detected": true,
+      "detected_roll": -29.2,
+      "category": "oval",
+      "confidence": 0.901,
+      "category_maintained": true,
+      "ratio_drifts": {
+        "width_height_ratio": 0.0644,
+        "forehead_to_jaw": 0.0161,
+        "cheekbone_to_jaw": 0.0104,
+        "forehead_to_cheekbone": 0.0176
+      }
+    },
+    {
+      "type": "roll",
+      "angle_deg": -20,
+      "face_detected": true,
+      "detected_roll": -18.7,
+      "category": "oval",
+      "confidence": 0.95,
+      "category_maintained": true,
+      "ratio_drifts": {
+        "width_height_ratio": 0.0443,
+        "forehead_to_jaw": 0.0264,
+        "cheekbone_to_jaw": 0.0068,
+        "forehead_to_cheekbone": 0.0144
+      }
+    },
+    {
+      "type": "roll",
+      "angle_deg": -10,
+      "face_detected": true,
+      "detected_roll": -9.1,
+      "category": "oval",
+      "confidence": 0.95,
+      "category_maintained": true,
+      "ratio_drifts": {
+        "width_height_ratio": 0.0075,
+        "forehead_to_jaw": 0.0084,
+        "cheekbone_to_jaw": 0.0057,
+        "forehead_to_cheekbone": 0.0023
+      }
+    },
+    {
+      "type": "roll",
+      "angle_deg": 10,
+      "face_detected": true,
+      "detected_roll": 11.0,
+      "category": "oval",
+      "confidence": 0.95,
+      "category_maintained": true,
+      "ratio_drifts": {
+        "width_height_ratio": 0.0085,
+        "forehead_to_jaw": 0.0021,
+        "cheekbone_to_jaw": 0.0206,
+        "forehead_to_cheekbone": 0.0111
+      }
+    },
+    {
+      "type": "roll",
+      "angle_deg": 20,
+      "face_detected": true,
+      "detected_roll": 21.0,
+      "category": "oval",
+      "confidence": 0.95,
+      "category_maintained": true,
+      "ratio_drifts": {
+        "width_height_ratio": 0.0179,
+        "forehead_to_jaw": 0.0024,
+        "cheekbone_to_jaw": 0.0066,
+        "forehead_to_cheekbone": 0.0023
+      }
+    },
+    {
+      "type": "roll",
+      "angle_deg": 30,
+      "face_detected": true,
+      "detected_roll": 31.4,
+      "category": "oval",
+      "confidence": 0.517,
+      "category_maintained": true,
+      "ratio_drifts": {
+        "width_height_ratio": 0.0945,
+        "forehead_to_jaw": 0.0197,
+        "cheekbone_to_jaw": 0.0057,
+        "forehead_to_cheekbone": 0.0173
+      }
+    },
+    {
+      "type": "yaw",
+      "angle_deg": -30,
+      "face_detected": true,
+      "detected_yaw": 3.1,
+      "category": "oval",
+      "confidence": 0.95,
+      "category_maintained": true,
+      "ratio_drifts": {
+        "width_height_ratio": 0.0456,
+        "forehead_to_jaw": 0.0379,
+        "cheekbone_to_jaw": 0.0096,
+        "forehead_to_cheekbone": 0.0209
+      }
+    },
+    {
+      "type": "yaw",
+      "angle_deg": -20,
+      "face_detected": true,
+      "detected_yaw": 2.4,
+      "category": "oval",
+      "confidence": 0.95,
+      "category_maintained": true,
+      "ratio_drifts": {
+        "width_height_ratio": 0.0181,
+        "forehead_to_jaw": 0.0198,
+        "cheekbone_to_jaw": 0.0028,
+        "forehead_to_cheekbone": 0.0123
+      }
+    },
+    {
+      "type": "yaw",
+      "angle_deg": -10,
+      "face_detected": true,
+      "detected_yaw": 2.1,
+      "category": "oval",
+      "confidence": 0.95,
+      "category_maintained": true,
+      "ratio_drifts": {
+        "width_height_ratio": 0.001,
+        "forehead_to_jaw": 0.015,
+        "cheekbone_to_jaw": 0.0103,
+        "forehead_to_cheekbone": 0.0043
+      }
+    },
+    {
+      "type": "yaw",
+      "angle_deg": 10,
+      "face_detected": true,
+      "detected_yaw": 1.9,
+      "category": "oval",
+      "confidence": 0.95,
+      "category_maintained": true,
+      "ratio_drifts": {
+        "width_height_ratio": 0.0113,
+        "forehead_to_jaw": 0.0009,
+        "cheekbone_to_jaw": 0.0015,
+        "forehead_to_cheekbone": 0.0002
+      }
+    },
+    {
+      "type": "yaw",
+      "angle_deg": 20,
+      "face_detected": true,
+      "detected_yaw": 0.7,
+      "category": "oval",
+      "confidence": 0.95,
+      "category_maintained": true,
+      "ratio_drifts": {
+        "width_height_ratio": 0.0129,
+        "forehead_to_jaw": 0.0178,
+        "cheekbone_to_jaw": 0.001,
+        "forehead_to_cheekbone": 0.0119
+      }
+    },
+    {
+      "type": "yaw",
+      "angle_deg": 30,
+      "face_detected": true,
+      "detected_yaw": 0.1,
+      "category": "oval",
+      "confidence": 0.95,
+      "category_maintained": true,
+      "ratio_drifts": {
+        "width_height_ratio": 0.0403,
+        "forehead_to_jaw": 0.0474,
+        "cheekbone_to_jaw": 0.0233,
+        "forehead_to_cheekbone": 0.0192
+      }
+    },
+    {
+      "type": "pitch",
+      "angle_deg": -20,
+      "face_detected": true,
+      "detected_pitch": 3.0,
+      "category": "heart",
+      "confidence": 0.695,
+      "category_maintained": false,
+      "ratio_drifts": {
+        "width_height_ratio": 0.1088,
+        "forehead_to_jaw": 0.0162,
+        "cheekbone_to_jaw": 0.0017,
+        "forehead_to_cheekbone": 0.0124
+      }
+    },
+    {
+      "type": "pitch",
+      "angle_deg": -10,
+      "face_detected": true,
+      "detected_pitch": 5.1,
+      "category": "oval",
+      "confidence": 0.95,
+      "category_maintained": true,
+      "ratio_drifts": {
+        "width_height_ratio": 0.0489,
+        "forehead_to_jaw": 0.0295,
+        "cheekbone_to_jaw": 0.0171,
+        "forehead_to_cheekbone": 0.0103
+      }
+    },
+    {
+      "type": "pitch",
+      "angle_deg": 10,
+      "face_detected": true,
+      "detected_pitch": 5.4,
+      "category": "oval",
+      "confidence": 0.95,
+      "category_maintained": true,
+      "ratio_drifts": {
+        "width_height_ratio": 0.0013,
+        "forehead_to_jaw": 0.0033,
+        "cheekbone_to_jaw": 0.006,
+        "forehead_to_cheekbone": 0.0015
+      }
+    },
+    {
+      "type": "pitch",
+      "angle_deg": 20,
+      "face_detected": true,
+      "detected_pitch": 5.4,
+      "category": "oval",
+      "confidence": 0.705,
+      "category_maintained": true,
+      "ratio_drifts": {
+        "width_height_ratio": 0.0012,
+        "forehead_to_jaw": 0.0369,
+        "cheekbone_to_jaw": 0.0277,
+        "forehead_to_cheekbone": 0.0087
+      }
+    }
+  ],
+  "lighting_perturbation_tests": [
+    {
+      "condition": "underexposed_mild",
+      "face_detected": true,
+      "category": "oval",
+      "confidence": 0.95,
+      "quality_flags": {
+        "blur_variance": 723.7,
+        "width": 820,
+        "height": 1024,
+        "reject": false,
+        "message": null,
+        "notes": []
+      },
+      "skin_ita": 20.46,
+      "skin_quality": true
+    },
+    {
+      "condition": "underexposed_severe",
+      "face_detected": true,
+      "category": "oval",
+      "confidence": 0.95,
+      "quality_flags": {
+        "blur_variance": 688.18,
+        "width": 820,
+        "height": 1024,
+        "reject": false,
+        "message": null,
+        "notes": []
+      },
+      "skin_ita": -1.6,
+      "skin_quality": true
+    },
+    {
+      "condition": "overexposed_mild",
+      "face_detected": true,
+      "category": "oval",
+      "confidence": 0.95,
+      "quality_flags": {
+        "blur_variance": 701.49,
+        "width": 820,
+        "height": 1024,
+        "reject": false,
+        "message": null,
+        "notes": []
+      },
+      "skin_ita": 54.12,
+      "skin_quality": true
+    },
+    {
+      "condition": "overexposed_severe",
+      "face_detected": true,
+      "category": "oval",
+      "confidence": 0.95,
+      "quality_flags": {
+        "blur_variance": 694.07,
+        "width": 820,
+        "height": 1024,
+        "reject": false,
+        "message": null,
+        "notes": []
+      },
+      "skin_ita": 63.96,
+      "skin_quality": true
+    },
+    {
+      "condition": "warm_color_temp",
+      "face_detected": true,
+      "category": "oval",
+      "confidence": 0.95,
+      "quality_flags": {
+        "blur_variance": 754.55,
+        "width": 820,
+        "height": 1024,
+        "reject": false,
+        "message": null,
+        "notes": []
+      },
+      "skin_ita": 29.68,
+      "skin_quality": true
+    },
+    {
+      "condition": "cool_color_temp",
+      "face_detected": true,
+      "category": "oval",
+      "confidence": 0.95,
+      "quality_flags": {
+        "blur_variance": 659.18,
+        "width": 820,
+        "height": 1024,
+        "reject": false,
+        "message": null,
+        "notes": []
+      },
+      "skin_ita": 74.01,
+      "skin_quality": true
+    },
+    {
+      "condition": "gaussian_blur_k7",
+      "face_detected": false,
+      "category": null,
+      "confidence": null,
+      "quality_flags": {
+        "blur_variance": 7.41,
+        "width": 820,
+        "height": 1024,
+        "reject": true,
+        "message": "Image is too blurry for reliable face analysis. Hold steady and use better lighting.",
+        "notes": [
+          "excessive blur (laplacian_var=7.4)"
+        ]
+      },
+      "skin_ita": null,
+      "skin_quality": null
+    }
+  ],
+  "occlusion_perturbation_tests": [
+    {
+      "forehead_occlusion_fraction": 0.15,
+      "face_detected": true,
+      "category": "oval",
+      "confidence": 0.95,
+      "ratios": {
+        "width_height_ratio": 0.8401,
+        "forehead_to_jaw": 1.1264,
+        "cheekbone_to_jaw": 1.3298,
+        "forehead_to_cheekbone": 0.8471
+      }
+    },
+    {
+      "forehead_occlusion_fraction": 0.25,
+      "face_detected": false,
+      "category": null,
+      "confidence": null,
+      "ratios": null
+    },
+    {
+      "forehead_occlusion_fraction": 0.35,
+      "face_detected": false,
+      "category": null,
+      "confidence": null,
+      "ratios": null
+    }
+  ],
+  "landmark_stability_summary": {},
+  "failure_modes": [
+    {
+      "condition": "Severe Out-of-Plane Yaw (|yaw| > 25\u00b0)",
+      "mechanism": "Single-camera perspective foreshortens lateral landmarks; far zygion (cheekbone) becomes partially occluded by nasal bridge, shrinking perceived face width.",
+      "mitigation_implemented": "3D head pose extraction calculates yaw_deg and flags non-frontal view ('frontal': False) when |yaw| > 15\u00b0, reducing confidence and warning user.",
+      "operational_recommendation": "Instruct user to maintain frontal gaze within \u00b115\u00b0 of optical axis."
+    },
+    {
+      "condition": "High Vertical Pitch (Tilt up/down > 20\u00b0)",
+      "mechanism": "Forehead-to-chin vertical distance is compressed; lower chin perspective distorts jaw-to-cheekbone ratios, misclassifying oval faces as round or oblong.",
+      "mitigation_implemented": "Pose matrix Euler angles compute pitch_deg; system flags non-frontal pitch and downweights narrow vertical classifications.",
+      "operational_recommendation": "Instruct user to keep camera at eye level."
+    },
+    {
+      "condition": "Forehead Occlusion / Heavy Bangs",
+      "mechanism": "Top forehead landmark (trichion 10) lands on lower edge of hair bangs, artificially shortening total facial height and expanding width/height ratio.",
+      "mitigation_implemented": "Forehead width computed across frontal crest landmarks (54, 284, 103, 332) rather than solely top point; quality flags detect low contrast near trichion.",
+      "operational_recommendation": "Advise users to tuck hair behind ears and expose hairline for highest geometric accuracy."
+    },
+    {
+      "condition": "Extreme Low Light / High Specular Glare",
+      "mechanism": "Laplacian blur variance drops below 40.0; skin masking suffers clipped saturation or deep shadow drop-off.",
+      "mitigation_implemented": "Built-in blur check, luminance thresholding, and lighting suitability quality flags.",
+      "operational_recommendation": "Diffuse daylight or soft front-facing LED illumination."
+    }
+  ]
+}

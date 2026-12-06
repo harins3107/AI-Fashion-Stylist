@@ -1,0 +1,1 @@
+"""Shopping providers package."""

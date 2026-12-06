@@ -1,0 +1,4156 @@
+{
+  "dataset_metadata": {
+    "total_samples": 180,
+    "samples_per_class": 30,
+    "num_classes": 6,
+    "classes": [
+      "oval",
+      "round",
+      "square",
+      "heart",
+      "oblong",
+      "diamond"
+    ],
+    "source_type": "Synthetic Anthropometric Feature Vectors (Normal distributions calibrated on facial anthropometry)",
+    "data_format": "Feature vectors [width_height_ratio, forehead_to_cheekbone, cheekbone_to_jaw, forehead_to_jaw]",
+    "image_files_available": false,
+    "note": "This held-out test split consists of standardized numerical feature vectors rather than raw photograph image files.",
+    "random_seed": 42,
+    "model_weights": "C:\\Users\\Harin\\Projects\\IDP\\AI-Fashion-Stylist\\backend\\models\\face_shape_mlp.pt"
+  },
+  "overall_metrics": {
+    "total_samples": 180,
+    "test_accuracy": 0.9833,
+    "num_correct": 177,
+    "num_incorrect": 3,
+    "macro_f1": 0.9833
+  },
+  "per_class_metrics": {
+    "oval": {
+      "precision": 1.0,
+      "recall": 0.9667,
+      "f1": 0.9831,
+      "support": 30
+    },
+    "round": {
+      "precision": 0.9667,
+      "recall": 0.9667,
+      "f1": 0.9667,
+      "support": 30
+    },
+    "square": {
+      "precision": 0.9667,
+      "recall": 0.9667,
+      "f1": 0.9667,
+      "support": 30
+    },
+    "heart": {
+      "precision": 0.9677,
+      "recall": 1.0,
+      "f1": 0.9836,
+      "support": 30
+    },
+    "oblong": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 30
+    },
+    "diamond": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 30
+    }
+  },
+  "confusion_matrix": {
+    "classes": [
+      "oval",
+      "round",
+      "square",
+      "heart",
+      "oblong",
+      "diamond"
+    ],
+    "matrix": [
+      [
+        29,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        29,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        29,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        30,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        30
+      ]
+    ]
+  },
+  "misclassified_samples": [
+    {
+      "sample_id": "TEST_SAMPLE_093",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9775,
+        "forehead_to_cheekbone": 0.9762,
+        "cheekbone_to_jaw": 1.0619,
+        "forehead_to_jaw": 0.9796
+      },
+      "ground_truth": "round",
+      "prediction": "square",
+      "is_correct": false,
+      "confidence": 0.7424,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.2565,
+        "square": 0.7424,
+        "heart": 0.0003,
+        "oblong": 0.0003,
+        "diamond": 0.0005
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_094",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7604,
+        "forehead_to_cheekbone": 0.9381,
+        "cheekbone_to_jaw": 1.3641,
+        "forehead_to_jaw": 1.316
+      },
+      "ground_truth": "oval",
+      "prediction": "heart",
+      "is_correct": false,
+      "confidence": 0.9198,
+      "class_probabilities": {
+        "oval": 0.0749,
+        "round": 0.0014,
+        "square": 0.0011,
+        "heart": 0.9198,
+        "oblong": 0.0022,
+        "diamond": 0.0006
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_163",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9522,
+        "forehead_to_cheekbone": 0.9301,
+        "cheekbone_to_jaw": 1.1013,
+        "forehead_to_jaw": 1.0338
+      },
+      "ground_truth": "square",
+      "prediction": "round",
+      "is_correct": false,
+      "confidence": 0.706,
+      "class_probabilities": {
+        "oval": 0.0007,
+        "round": 0.706,
+        "square": 0.2883,
+        "heart": 0.0016,
+        "oblong": 0.001,
+        "diamond": 0.0023
+      }
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "TEST_SAMPLE_001",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7486,
+        "forehead_to_cheekbone": 0.9248,
+        "cheekbone_to_jaw": 1.4782,
+        "forehead_to_jaw": 1.3633
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9927,
+      "class_probabilities": {
+        "oval": 0.0065,
+        "round": 0.0002,
+        "square": 0.0002,
+        "heart": 0.9927,
+        "oblong": 0.0002,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_002",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9151,
+        "forehead_to_cheekbone": 0.9529,
+        "cheekbone_to_jaw": 1.0252,
+        "forehead_to_jaw": 1.0338
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9857,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.0137,
+        "square": 0.9857,
+        "heart": 0.0002,
+        "oblong": 0.0003,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_003",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7726,
+        "forehead_to_cheekbone": 0.9924,
+        "cheekbone_to_jaw": 1.4566,
+        "forehead_to_jaw": 1.3931
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9996,
+      "class_probabilities": {
+        "oval": 0.0003,
+        "round": 0.0001,
+        "square": 0.0,
+        "heart": 0.9996,
+        "oblong": 0.0,
+        "diamond": 0.0
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_004",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.734,
+        "forehead_to_cheekbone": 0.6464,
+        "cheekbone_to_jaw": 1.4714,
+        "forehead_to_jaw": 1.0678
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9986,
+      "class_probabilities": {
+        "oval": 0.0009,
+        "round": 0.0001,
+        "square": 0.0002,
+        "heart": 0.0,
+        "oblong": 0.0001,
+        "diamond": 0.9986
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_005",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8439,
+        "forehead_to_cheekbone": 0.7921,
+        "cheekbone_to_jaw": 1.5717,
+        "forehead_to_jaw": 0.9492
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9979,
+      "class_probabilities": {
+        "oval": 0.0003,
+        "round": 0.0012,
+        "square": 0.0002,
+        "heart": 0.0,
+        "oblong": 0.0003,
+        "diamond": 0.9979
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_006",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6128,
+        "forehead_to_cheekbone": 0.9431,
+        "cheekbone_to_jaw": 1.1503,
+        "forehead_to_jaw": 1.0534
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9986,
+      "class_probabilities": {
+        "oval": 0.0003,
+        "round": 0.0002,
+        "square": 0.0005,
+        "heart": 0.0001,
+        "oblong": 0.9986,
+        "diamond": 0.0003
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_007",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7605,
+        "forehead_to_cheekbone": 0.803,
+        "cheekbone_to_jaw": 1.5498,
+        "forehead_to_jaw": 1.1238
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.7826,
+      "class_probabilities": {
+        "oval": 0.2089,
+        "round": 0.0012,
+        "square": 0.0033,
+        "heart": 0.0025,
+        "oblong": 0.0015,
+        "diamond": 0.7826
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_008",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9101,
+        "forehead_to_cheekbone": 0.994,
+        "cheekbone_to_jaw": 1.1034,
+        "forehead_to_jaw": 1.0029
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9428,
+      "class_probabilities": {
+        "oval": 0.0004,
+        "round": 0.0545,
+        "square": 0.9428,
+        "heart": 0.0006,
+        "oblong": 0.001,
+        "diamond": 0.0007
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_009",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7829,
+        "forehead_to_cheekbone": 0.9715,
+        "cheekbone_to_jaw": 1.4029,
+        "forehead_to_jaw": 1.3246
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9942,
+      "class_probabilities": {
+        "oval": 0.0046,
+        "round": 0.0005,
+        "square": 0.0003,
+        "heart": 0.9942,
+        "oblong": 0.0003,
+        "diamond": 0.0002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_010",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9021,
+        "forehead_to_cheekbone": 0.852,
+        "cheekbone_to_jaw": 1.202,
+        "forehead_to_jaw": 0.9999
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9652,
+      "class_probabilities": {
+        "oval": 0.002,
+        "round": 0.9652,
+        "square": 0.0183,
+        "heart": 0.0016,
+        "oblong": 0.001,
+        "diamond": 0.0119
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_011",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6212,
+        "forehead_to_cheekbone": 0.9303,
+        "cheekbone_to_jaw": 1.1287,
+        "forehead_to_jaw": 1.1092
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9969,
+      "class_probabilities": {
+        "oval": 0.0007,
+        "round": 0.0003,
+        "square": 0.0014,
+        "heart": 0.0003,
+        "oblong": 0.9969,
+        "diamond": 0.0004
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_012",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9532,
+        "forehead_to_cheekbone": 0.9219,
+        "cheekbone_to_jaw": 1.2148,
+        "forehead_to_jaw": 1.0582
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9927,
+      "class_probabilities": {
+        "oval": 0.0003,
+        "round": 0.9927,
+        "square": 0.0036,
+        "heart": 0.0014,
+        "oblong": 0.0002,
+        "diamond": 0.0018
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_013",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7692,
+        "forehead_to_cheekbone": 0.8116,
+        "cheekbone_to_jaw": 1.2991,
+        "forehead_to_jaw": 1.2172
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9891,
+      "class_probabilities": {
+        "oval": 0.9891,
+        "round": 0.0003,
+        "square": 0.0005,
+        "heart": 0.0058,
+        "oblong": 0.0012,
+        "diamond": 0.0031
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_014",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9857,
+        "forehead_to_cheekbone": 0.9932,
+        "cheekbone_to_jaw": 1.1898,
+        "forehead_to_jaw": 1.0484
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9931,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.9931,
+        "square": 0.0053,
+        "heart": 0.0006,
+        "oblong": 0.0001,
+        "diamond": 0.0008
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_015",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.744,
+        "forehead_to_cheekbone": 0.7214,
+        "cheekbone_to_jaw": 1.5848,
+        "forehead_to_jaw": 1.0671
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9986,
+      "class_probabilities": {
+        "oval": 0.001,
+        "round": 0.0001,
+        "square": 0.0002,
+        "heart": 0.0,
+        "oblong": 0.0001,
+        "diamond": 0.9986
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_016",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7192,
+        "forehead_to_cheekbone": 0.6548,
+        "cheekbone_to_jaw": 1.5433,
+        "forehead_to_jaw": 1.0153
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9997,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0,
+        "square": 0.0,
+        "heart": 0.0,
+        "oblong": 0.0,
+        "diamond": 0.9997
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_017",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7636,
+        "forehead_to_cheekbone": 0.9006,
+        "cheekbone_to_jaw": 1.4227,
+        "forehead_to_jaw": 1.1238
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9842,
+      "class_probabilities": {
+        "oval": 0.9842,
+        "round": 0.0004,
+        "square": 0.0006,
+        "heart": 0.0099,
+        "oblong": 0.0015,
+        "diamond": 0.0035
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_018",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8272,
+        "forehead_to_cheekbone": 0.8058,
+        "cheekbone_to_jaw": 1.4367,
+        "forehead_to_jaw": 1.0582
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9328,
+      "class_probabilities": {
+        "oval": 0.0465,
+        "round": 0.0118,
+        "square": 0.0039,
+        "heart": 0.0017,
+        "oblong": 0.0033,
+        "diamond": 0.9328
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_019",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9448,
+        "forehead_to_cheekbone": 0.9319,
+        "cheekbone_to_jaw": 1.1509,
+        "forehead_to_jaw": 0.9794
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9614,
+      "class_probabilities": {
+        "oval": 0.0003,
+        "round": 0.9614,
+        "square": 0.0351,
+        "heart": 0.0008,
+        "oblong": 0.0005,
+        "diamond": 0.002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_020",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7633,
+        "forehead_to_cheekbone": 0.7738,
+        "cheekbone_to_jaw": 1.5409,
+        "forehead_to_jaw": 0.9751
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9981,
+      "class_probabilities": {
+        "oval": 0.0009,
+        "round": 0.0004,
+        "square": 0.0002,
+        "heart": 0.0,
+        "oblong": 0.0004,
+        "diamond": 0.9981
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_021",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9422,
+        "forehead_to_cheekbone": 0.9981,
+        "cheekbone_to_jaw": 1.259,
+        "forehead_to_jaw": 0.9991
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9922,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.9922,
+        "square": 0.004,
+        "heart": 0.0012,
+        "oblong": 0.0003,
+        "diamond": 0.0021
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_022",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7322,
+        "forehead_to_cheekbone": 0.8776,
+        "cheekbone_to_jaw": 1.1855,
+        "forehead_to_jaw": 1.1288
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.6715,
+      "class_probabilities": {
+        "oval": 0.6715,
+        "round": 0.0107,
+        "square": 0.0258,
+        "heart": 0.025,
+        "oblong": 0.2592,
+        "diamond": 0.0078
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_023",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.588,
+        "forehead_to_cheekbone": 0.9508,
+        "cheekbone_to_jaw": 1.1778,
+        "forehead_to_jaw": 1.0673
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.999,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0001,
+        "square": 0.0003,
+        "heart": 0.0001,
+        "oblong": 0.999,
+        "diamond": 0.0002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_024",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.5581,
+        "forehead_to_cheekbone": 0.9637,
+        "cheekbone_to_jaw": 1.1438,
+        "forehead_to_jaw": 1.0522
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9997,
+      "class_probabilities": {
+        "oval": 0.0,
+        "round": 0.0,
+        "square": 0.0001,
+        "heart": 0.0,
+        "oblong": 0.9997,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_025",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7807,
+        "forehead_to_cheekbone": 0.864,
+        "cheekbone_to_jaw": 1.3934,
+        "forehead_to_jaw": 1.1806
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9853,
+      "class_probabilities": {
+        "oval": 0.9853,
+        "round": 0.0003,
+        "square": 0.0005,
+        "heart": 0.0099,
+        "oblong": 0.0011,
+        "diamond": 0.0029
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_026",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9845,
+        "forehead_to_cheekbone": 0.8991,
+        "cheekbone_to_jaw": 1.1671,
+        "forehead_to_jaw": 0.9533
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9965,
+      "class_probabilities": {
+        "oval": 0.0,
+        "round": 0.9965,
+        "square": 0.0027,
+        "heart": 0.0002,
+        "oblong": 0.0,
+        "diamond": 0.0006
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_027",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9123,
+        "forehead_to_cheekbone": 0.9683,
+        "cheekbone_to_jaw": 1.0708,
+        "forehead_to_jaw": 0.9897
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9705,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0282,
+        "square": 0.9705,
+        "heart": 0.0003,
+        "oblong": 0.0005,
+        "diamond": 0.0003
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_028",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7194,
+        "forehead_to_cheekbone": 0.9929,
+        "cheekbone_to_jaw": 1.5653,
+        "forehead_to_jaw": 1.3211
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9993,
+      "class_probabilities": {
+        "oval": 0.0005,
+        "round": 0.0001,
+        "square": 0.0001,
+        "heart": 0.9993,
+        "oblong": 0.0,
+        "diamond": 0.0
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_029",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6975,
+        "forehead_to_cheekbone": 0.9479,
+        "cheekbone_to_jaw": 1.3927,
+        "forehead_to_jaw": 1.1752
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.8247,
+      "class_probabilities": {
+        "oval": 0.8247,
+        "round": 0.0036,
+        "square": 0.0018,
+        "heart": 0.1461,
+        "oblong": 0.0212,
+        "diamond": 0.0025
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_030",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6577,
+        "forehead_to_cheekbone": 0.909,
+        "cheekbone_to_jaw": 1.0955,
+        "forehead_to_jaw": 1.0411
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9874,
+      "class_probabilities": {
+        "oval": 0.0008,
+        "round": 0.0011,
+        "square": 0.0092,
+        "heart": 0.0004,
+        "oblong": 0.9874,
+        "diamond": 0.0011
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_031",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.968,
+        "forehead_to_cheekbone": 0.9859,
+        "cheekbone_to_jaw": 1.1292,
+        "forehead_to_jaw": 1.0225
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9077,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.9077,
+        "square": 0.0895,
+        "heart": 0.0009,
+        "oblong": 0.0004,
+        "diamond": 0.0013
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_032",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8978,
+        "forehead_to_cheekbone": 0.9886,
+        "cheekbone_to_jaw": 1.0808,
+        "forehead_to_jaw": 1.0194
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9718,
+      "class_probabilities": {
+        "oval": 0.0003,
+        "round": 0.0264,
+        "square": 0.9718,
+        "heart": 0.0004,
+        "oblong": 0.0007,
+        "diamond": 0.0004
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_033",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.793,
+        "forehead_to_cheekbone": 0.7387,
+        "cheekbone_to_jaw": 1.5704,
+        "forehead_to_jaw": 0.9521
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9994,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0002,
+        "square": 0.0001,
+        "heart": 0.0,
+        "oblong": 0.0001,
+        "diamond": 0.9994
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_034",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8018,
+        "forehead_to_cheekbone": 0.6731,
+        "cheekbone_to_jaw": 1.5195,
+        "forehead_to_jaw": 1.0279
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9993,
+      "class_probabilities": {
+        "oval": 0.0003,
+        "round": 0.0001,
+        "square": 0.0002,
+        "heart": 0.0,
+        "oblong": 0.0001,
+        "diamond": 0.9993
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_035",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7792,
+        "forehead_to_cheekbone": 0.7557,
+        "cheekbone_to_jaw": 1.5932,
+        "forehead_to_jaw": 0.9662
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9993,
+      "class_probabilities": {
+        "oval": 0.0003,
+        "round": 0.0002,
+        "square": 0.0001,
+        "heart": 0.0,
+        "oblong": 0.0001,
+        "diamond": 0.9993
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_036",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.783,
+        "forehead_to_cheekbone": 1.0097,
+        "cheekbone_to_jaw": 1.4889,
+        "forehead_to_jaw": 1.2457
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9972,
+      "class_probabilities": {
+        "oval": 0.002,
+        "round": 0.0003,
+        "square": 0.0001,
+        "heart": 0.9972,
+        "oblong": 0.0002,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_037",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9049,
+        "forehead_to_cheekbone": 0.9965,
+        "cheekbone_to_jaw": 1.0617,
+        "forehead_to_jaw": 1.0509
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9769,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0217,
+        "square": 0.9769,
+        "heart": 0.0004,
+        "oblong": 0.0005,
+        "diamond": 0.0003
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_038",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9386,
+        "forehead_to_cheekbone": 1.0285,
+        "cheekbone_to_jaw": 1.0106,
+        "forehead_to_jaw": 0.9822
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9956,
+      "class_probabilities": {
+        "oval": 0.0,
+        "round": 0.0043,
+        "square": 0.9956,
+        "heart": 0.0,
+        "oblong": 0.0,
+        "diamond": 0.0
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_039",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7308,
+        "forehead_to_cheekbone": 0.9115,
+        "cheekbone_to_jaw": 1.4495,
+        "forehead_to_jaw": 1.139
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9768,
+      "class_probabilities": {
+        "oval": 0.9768,
+        "round": 0.0004,
+        "square": 0.0008,
+        "heart": 0.0158,
+        "oblong": 0.0025,
+        "diamond": 0.0037
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_040",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9471,
+        "forehead_to_cheekbone": 0.93,
+        "cheekbone_to_jaw": 1.2464,
+        "forehead_to_jaw": 1.0422
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.993,
+      "class_probabilities": {
+        "oval": 0.0003,
+        "round": 0.993,
+        "square": 0.0025,
+        "heart": 0.0016,
+        "oblong": 0.0003,
+        "diamond": 0.0023
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_041",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8524,
+        "forehead_to_cheekbone": 0.9713,
+        "cheekbone_to_jaw": 1.4091,
+        "forehead_to_jaw": 1.2809
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9925,
+      "class_probabilities": {
+        "oval": 0.0051,
+        "round": 0.0016,
+        "square": 0.0002,
+        "heart": 0.9925,
+        "oblong": 0.0003,
+        "diamond": 0.0003
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_042",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.5921,
+        "forehead_to_cheekbone": 0.9265,
+        "cheekbone_to_jaw": 1.228,
+        "forehead_to_jaw": 1.0785
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9979,
+      "class_probabilities": {
+        "oval": 0.0007,
+        "round": 0.0002,
+        "square": 0.0005,
+        "heart": 0.0003,
+        "oblong": 0.9979,
+        "diamond": 0.0004
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_043",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9033,
+        "forehead_to_cheekbone": 0.9363,
+        "cheekbone_to_jaw": 1.0476,
+        "forehead_to_jaw": 0.9774
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9782,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.0208,
+        "square": 0.9782,
+        "heart": 0.0002,
+        "oblong": 0.0004,
+        "diamond": 0.0002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_044",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7557,
+        "forehead_to_cheekbone": 0.7545,
+        "cheekbone_to_jaw": 1.5775,
+        "forehead_to_jaw": 1.0304
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9983,
+      "class_probabilities": {
+        "oval": 0.001,
+        "round": 0.0002,
+        "square": 0.0002,
+        "heart": 0.0,
+        "oblong": 0.0002,
+        "diamond": 0.9983
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_045",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9181,
+        "forehead_to_cheekbone": 0.9615,
+        "cheekbone_to_jaw": 1.2393,
+        "forehead_to_jaw": 1.0488
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9773,
+      "class_probabilities": {
+        "oval": 0.003,
+        "round": 0.9773,
+        "square": 0.0098,
+        "heart": 0.0047,
+        "oblong": 0.0009,
+        "diamond": 0.0044
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_046",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.758,
+        "forehead_to_cheekbone": 0.8316,
+        "cheekbone_to_jaw": 1.3409,
+        "forehead_to_jaw": 1.1824
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.991,
+      "class_probabilities": {
+        "oval": 0.991,
+        "round": 0.0002,
+        "square": 0.0004,
+        "heart": 0.0044,
+        "oblong": 0.0009,
+        "diamond": 0.003
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_047",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8028,
+        "forehead_to_cheekbone": 1.0187,
+        "cheekbone_to_jaw": 1.4401,
+        "forehead_to_jaw": 1.2833
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9984,
+      "class_probabilities": {
+        "oval": 0.0009,
+        "round": 0.0004,
+        "square": 0.0001,
+        "heart": 0.9984,
+        "oblong": 0.0001,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_048",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8629,
+        "forehead_to_cheekbone": 0.9872,
+        "cheekbone_to_jaw": 1.099,
+        "forehead_to_jaw": 1.015
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9636,
+      "class_probabilities": {
+        "oval": 0.0009,
+        "round": 0.0319,
+        "square": 0.9636,
+        "heart": 0.0007,
+        "oblong": 0.0021,
+        "diamond": 0.0007
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_049",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7817,
+        "forehead_to_cheekbone": 0.8348,
+        "cheekbone_to_jaw": 1.3485,
+        "forehead_to_jaw": 1.2045
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9883,
+      "class_probabilities": {
+        "oval": 0.9883,
+        "round": 0.0002,
+        "square": 0.0005,
+        "heart": 0.0074,
+        "oblong": 0.0011,
+        "diamond": 0.0026
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_050",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8771,
+        "forehead_to_cheekbone": 0.9973,
+        "cheekbone_to_jaw": 1.3773,
+        "forehead_to_jaw": 1.2861
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9954,
+      "class_probabilities": {
+        "oval": 0.0018,
+        "round": 0.0021,
+        "square": 0.0002,
+        "heart": 0.9954,
+        "oblong": 0.0002,
+        "diamond": 0.0003
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_051",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.934,
+        "forehead_to_cheekbone": 0.891,
+        "cheekbone_to_jaw": 1.1817,
+        "forehead_to_jaw": 0.9892
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9865,
+      "class_probabilities": {
+        "oval": 0.0003,
+        "round": 0.9865,
+        "square": 0.0096,
+        "heart": 0.0007,
+        "oblong": 0.0003,
+        "diamond": 0.0025
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_052",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7066,
+        "forehead_to_cheekbone": 0.9398,
+        "cheekbone_to_jaw": 1.4193,
+        "forehead_to_jaw": 1.1772
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.8743,
+      "class_probabilities": {
+        "oval": 0.8743,
+        "round": 0.0014,
+        "square": 0.0014,
+        "heart": 0.112,
+        "oblong": 0.0089,
+        "diamond": 0.002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_053",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.5761,
+        "forehead_to_cheekbone": 0.957,
+        "cheekbone_to_jaw": 1.244,
+        "forehead_to_jaw": 0.9713
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9994,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.0001,
+        "square": 0.0001,
+        "heart": 0.0,
+        "oblong": 0.9994,
+        "diamond": 0.0002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_054",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8038,
+        "forehead_to_cheekbone": 0.7364,
+        "cheekbone_to_jaw": 1.5121,
+        "forehead_to_jaw": 1.0236
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9974,
+      "class_probabilities": {
+        "oval": 0.0013,
+        "round": 0.0005,
+        "square": 0.0005,
+        "heart": 0.0,
+        "oblong": 0.0003,
+        "diamond": 0.9974
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_055",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9823,
+        "forehead_to_cheekbone": 0.943,
+        "cheekbone_to_jaw": 1.2069,
+        "forehead_to_jaw": 0.9832
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9972,
+      "class_probabilities": {
+        "oval": 0.0,
+        "round": 0.9972,
+        "square": 0.0017,
+        "heart": 0.0003,
+        "oblong": 0.0001,
+        "diamond": 0.0007
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_056",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7362,
+        "forehead_to_cheekbone": 0.8754,
+        "cheekbone_to_jaw": 1.4103,
+        "forehead_to_jaw": 1.2233
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9863,
+      "class_probabilities": {
+        "oval": 0.9863,
+        "round": 0.0001,
+        "square": 0.0004,
+        "heart": 0.0105,
+        "oblong": 0.0008,
+        "diamond": 0.0019
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_057",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7063,
+        "forehead_to_cheekbone": 0.7957,
+        "cheekbone_to_jaw": 1.4846,
+        "forehead_to_jaw": 1.0549
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9623,
+      "class_probabilities": {
+        "oval": 0.0326,
+        "round": 0.0009,
+        "square": 0.0015,
+        "heart": 0.0004,
+        "oblong": 0.0024,
+        "diamond": 0.9623
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_058",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7776,
+        "forehead_to_cheekbone": 0.9676,
+        "cheekbone_to_jaw": 1.3206,
+        "forehead_to_jaw": 1.1517
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.8739,
+      "class_probabilities": {
+        "oval": 0.8739,
+        "round": 0.0084,
+        "square": 0.0022,
+        "heart": 0.1031,
+        "oblong": 0.0102,
+        "diamond": 0.0022
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_059",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7829,
+        "forehead_to_cheekbone": 0.9635,
+        "cheekbone_to_jaw": 1.4546,
+        "forehead_to_jaw": 1.3177
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9955,
+      "class_probabilities": {
+        "oval": 0.0037,
+        "round": 0.0003,
+        "square": 0.0002,
+        "heart": 0.9955,
+        "oblong": 0.0002,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_060",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9035,
+        "forehead_to_cheekbone": 0.9859,
+        "cheekbone_to_jaw": 1.0353,
+        "forehead_to_jaw": 0.9905
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9909,
+      "class_probabilities": {
+        "oval": 0.0,
+        "round": 0.0088,
+        "square": 0.9909,
+        "heart": 0.0001,
+        "oblong": 0.0002,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_061",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7749,
+        "forehead_to_cheekbone": 0.8745,
+        "cheekbone_to_jaw": 1.4189,
+        "forehead_to_jaw": 1.2562
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9597,
+      "class_probabilities": {
+        "oval": 0.9597,
+        "round": 0.0004,
+        "square": 0.0007,
+        "heart": 0.036,
+        "oblong": 0.0011,
+        "diamond": 0.0022
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_062",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7607,
+        "forehead_to_cheekbone": 0.9555,
+        "cheekbone_to_jaw": 1.4895,
+        "forehead_to_jaw": 1.2985
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9927,
+      "class_probabilities": {
+        "oval": 0.0064,
+        "round": 0.0003,
+        "square": 0.0002,
+        "heart": 0.9927,
+        "oblong": 0.0003,
+        "diamond": 0.0002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_063",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7786,
+        "forehead_to_cheekbone": 0.6962,
+        "cheekbone_to_jaw": 1.5452,
+        "forehead_to_jaw": 0.9911
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9995,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0001,
+        "square": 0.0001,
+        "heart": 0.0,
+        "oblong": 0.0001,
+        "diamond": 0.9995
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_064",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7698,
+        "forehead_to_cheekbone": 0.83,
+        "cheekbone_to_jaw": 1.4354,
+        "forehead_to_jaw": 1.1708
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9784,
+      "class_probabilities": {
+        "oval": 0.9784,
+        "round": 0.0003,
+        "square": 0.0009,
+        "heart": 0.0062,
+        "oblong": 0.001,
+        "diamond": 0.0133
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_065",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7703,
+        "forehead_to_cheekbone": 0.6844,
+        "cheekbone_to_jaw": 1.4927,
+        "forehead_to_jaw": 0.968
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9994,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0001,
+        "square": 0.0001,
+        "heart": 0.0,
+        "oblong": 0.0001,
+        "diamond": 0.9994
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_066",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9286,
+        "forehead_to_cheekbone": 1.0015,
+        "cheekbone_to_jaw": 1.0775,
+        "forehead_to_jaw": 1.0006
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9662,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.0327,
+        "square": 0.9662,
+        "heart": 0.0003,
+        "oblong": 0.0004,
+        "diamond": 0.0003
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_067",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6327,
+        "forehead_to_cheekbone": 0.9249,
+        "cheekbone_to_jaw": 1.1809,
+        "forehead_to_jaw": 1.0131
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9977,
+      "class_probabilities": {
+        "oval": 0.0005,
+        "round": 0.0003,
+        "square": 0.0008,
+        "heart": 0.0002,
+        "oblong": 0.9977,
+        "diamond": 0.0005
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_068",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9815,
+        "forehead_to_cheekbone": 0.9829,
+        "cheekbone_to_jaw": 1.1618,
+        "forehead_to_jaw": 0.9864
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9902,
+      "class_probabilities": {
+        "oval": 0.0,
+        "round": 0.9902,
+        "square": 0.0088,
+        "heart": 0.0003,
+        "oblong": 0.0001,
+        "diamond": 0.0006
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_069",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9817,
+        "forehead_to_cheekbone": 0.9704,
+        "cheekbone_to_jaw": 1.1512,
+        "forehead_to_jaw": 0.9164
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9859,
+      "class_probabilities": {
+        "oval": 0.0,
+        "round": 0.9859,
+        "square": 0.0132,
+        "heart": 0.0002,
+        "oblong": 0.0001,
+        "diamond": 0.0006
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_070",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9198,
+        "forehead_to_cheekbone": 0.9093,
+        "cheekbone_to_jaw": 1.1783,
+        "forehead_to_jaw": 1.0294
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9678,
+      "class_probabilities": {
+        "oval": 0.0019,
+        "round": 0.9678,
+        "square": 0.0226,
+        "heart": 0.0023,
+        "oblong": 0.0009,
+        "diamond": 0.0046
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_071",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6303,
+        "forehead_to_cheekbone": 0.9062,
+        "cheekbone_to_jaw": 1.105,
+        "forehead_to_jaw": 1.0563
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9955,
+      "class_probabilities": {
+        "oval": 0.0005,
+        "round": 0.0005,
+        "square": 0.0028,
+        "heart": 0.0002,
+        "oblong": 0.9955,
+        "diamond": 0.0005
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_072",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6245,
+        "forehead_to_cheekbone": 0.9381,
+        "cheekbone_to_jaw": 1.1708,
+        "forehead_to_jaw": 1.0457
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9981,
+      "class_probabilities": {
+        "oval": 0.0005,
+        "round": 0.0002,
+        "square": 0.0007,
+        "heart": 0.0002,
+        "oblong": 0.9981,
+        "diamond": 0.0004
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_073",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7849,
+        "forehead_to_cheekbone": 0.8458,
+        "cheekbone_to_jaw": 1.3843,
+        "forehead_to_jaw": 1.1561
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9866,
+      "class_probabilities": {
+        "oval": 0.9866,
+        "round": 0.0003,
+        "square": 0.0006,
+        "heart": 0.0062,
+        "oblong": 0.0011,
+        "diamond": 0.0051
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_074",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6021,
+        "forehead_to_cheekbone": 0.8883,
+        "cheekbone_to_jaw": 1.1452,
+        "forehead_to_jaw": 1.0233
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9984,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0002,
+        "square": 0.0006,
+        "heart": 0.0001,
+        "oblong": 0.9984,
+        "diamond": 0.0004
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_075",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.5732,
+        "forehead_to_cheekbone": 0.9605,
+        "cheekbone_to_jaw": 1.1817,
+        "forehead_to_jaw": 0.9813
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9997,
+      "class_probabilities": {
+        "oval": 0.0,
+        "round": 0.0,
+        "square": 0.0001,
+        "heart": 0.0,
+        "oblong": 0.9997,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_076",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6152,
+        "forehead_to_cheekbone": 0.9979,
+        "cheekbone_to_jaw": 1.2084,
+        "forehead_to_jaw": 1.018
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9986,
+      "class_probabilities": {
+        "oval": 0.0003,
+        "round": 0.0002,
+        "square": 0.0005,
+        "heart": 0.0001,
+        "oblong": 0.9986,
+        "diamond": 0.0003
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_077",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6597,
+        "forehead_to_cheekbone": 0.9067,
+        "cheekbone_to_jaw": 1.1525,
+        "forehead_to_jaw": 1.0541
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9926,
+      "class_probabilities": {
+        "oval": 0.0019,
+        "round": 0.0008,
+        "square": 0.0029,
+        "heart": 0.0007,
+        "oblong": 0.9926,
+        "diamond": 0.001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_078",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9574,
+        "forehead_to_cheekbone": 0.9532,
+        "cheekbone_to_jaw": 1.1961,
+        "forehead_to_jaw": 1.0369
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9912,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.9912,
+        "square": 0.0061,
+        "heart": 0.0009,
+        "oblong": 0.0002,
+        "diamond": 0.0014
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_079",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9613,
+        "forehead_to_cheekbone": 0.9099,
+        "cheekbone_to_jaw": 1.203,
+        "forehead_to_jaw": 0.9929
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9958,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.9958,
+        "square": 0.0024,
+        "heart": 0.0004,
+        "oblong": 0.0001,
+        "diamond": 0.0012
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_080",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7578,
+        "forehead_to_cheekbone": 0.9882,
+        "cheekbone_to_jaw": 1.3879,
+        "forehead_to_jaw": 1.2963
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9902,
+      "class_probabilities": {
+        "oval": 0.0079,
+        "round": 0.0007,
+        "square": 0.0004,
+        "heart": 0.9902,
+        "oblong": 0.0005,
+        "diamond": 0.0003
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_081",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9066,
+        "forehead_to_cheekbone": 0.9815,
+        "cheekbone_to_jaw": 1.0669,
+        "forehead_to_jaw": 1.0073
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9789,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0201,
+        "square": 0.9789,
+        "heart": 0.0003,
+        "oblong": 0.0004,
+        "diamond": 0.0002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_082",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8228,
+        "forehead_to_cheekbone": 0.8109,
+        "cheekbone_to_jaw": 1.5134,
+        "forehead_to_jaw": 1.0006
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9909,
+      "class_probabilities": {
+        "oval": 0.0033,
+        "round": 0.0035,
+        "square": 0.0011,
+        "heart": 0.0002,
+        "oblong": 0.0011,
+        "diamond": 0.9909
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_083",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9175,
+        "forehead_to_cheekbone": 0.9921,
+        "cheekbone_to_jaw": 1.1094,
+        "forehead_to_jaw": 0.9679
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.8858,
+      "class_probabilities": {
+        "oval": 0.0004,
+        "round": 0.1113,
+        "square": 0.8858,
+        "heart": 0.0007,
+        "oblong": 0.001,
+        "diamond": 0.0009
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_084",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7844,
+        "forehead_to_cheekbone": 0.9342,
+        "cheekbone_to_jaw": 1.3757,
+        "forehead_to_jaw": 1.2302
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.5597,
+      "class_probabilities": {
+        "oval": 0.5597,
+        "round": 0.0035,
+        "square": 0.0016,
+        "heart": 0.4291,
+        "oblong": 0.0044,
+        "diamond": 0.0017
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_085",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7552,
+        "forehead_to_cheekbone": 0.8962,
+        "cheekbone_to_jaw": 1.4932,
+        "forehead_to_jaw": 1.1887
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9508,
+      "class_probabilities": {
+        "oval": 0.9508,
+        "round": 0.0005,
+        "square": 0.0013,
+        "heart": 0.0397,
+        "oblong": 0.0014,
+        "diamond": 0.0063
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_086",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7363,
+        "forehead_to_cheekbone": 0.7654,
+        "cheekbone_to_jaw": 1.5797,
+        "forehead_to_jaw": 1.0523
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.997,
+      "class_probabilities": {
+        "oval": 0.0022,
+        "round": 0.0002,
+        "square": 0.0003,
+        "heart": 0.0,
+        "oblong": 0.0002,
+        "diamond": 0.997
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_087",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6626,
+        "forehead_to_cheekbone": 0.8994,
+        "cheekbone_to_jaw": 1.1619,
+        "forehead_to_jaw": 1.0767
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9904,
+      "class_probabilities": {
+        "oval": 0.0035,
+        "round": 0.001,
+        "square": 0.003,
+        "heart": 0.0011,
+        "oblong": 0.9904,
+        "diamond": 0.0011
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_088",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7052,
+        "forehead_to_cheekbone": 0.9645,
+        "cheekbone_to_jaw": 1.4714,
+        "forehead_to_jaw": 1.347
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9958,
+      "class_probabilities": {
+        "oval": 0.0036,
+        "round": 0.0002,
+        "square": 0.0002,
+        "heart": 0.9958,
+        "oblong": 0.0002,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_089",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9717,
+        "forehead_to_cheekbone": 0.8857,
+        "cheekbone_to_jaw": 1.2033,
+        "forehead_to_jaw": 1.0186
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9967,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.9967,
+        "square": 0.0017,
+        "heart": 0.0004,
+        "oblong": 0.0001,
+        "diamond": 0.001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_090",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.5955,
+        "forehead_to_cheekbone": 0.8827,
+        "cheekbone_to_jaw": 1.1538,
+        "forehead_to_jaw": 1.0797
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9983,
+      "class_probabilities": {
+        "oval": 0.0004,
+        "round": 0.0002,
+        "square": 0.0006,
+        "heart": 0.0001,
+        "oblong": 0.9983,
+        "diamond": 0.0004
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_091",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7488,
+        "forehead_to_cheekbone": 1.0332,
+        "cheekbone_to_jaw": 1.3882,
+        "forehead_to_jaw": 1.3736
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9994,
+      "class_probabilities": {
+        "oval": 0.0003,
+        "round": 0.0001,
+        "square": 0.0001,
+        "heart": 0.9994,
+        "oblong": 0.0,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_092",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8107,
+        "forehead_to_cheekbone": 0.9886,
+        "cheekbone_to_jaw": 1.4905,
+        "forehead_to_jaw": 1.5556
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 1.0,
+      "class_probabilities": {
+        "oval": 0.0,
+        "round": 0.0,
+        "square": 0.0,
+        "heart": 1.0,
+        "oblong": 0.0,
+        "diamond": 0.0
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_093",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9775,
+        "forehead_to_cheekbone": 0.9762,
+        "cheekbone_to_jaw": 1.0619,
+        "forehead_to_jaw": 0.9796
+      },
+      "ground_truth": "round",
+      "prediction": "square",
+      "is_correct": false,
+      "confidence": 0.7424,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.2565,
+        "square": 0.7424,
+        "heart": 0.0003,
+        "oblong": 0.0003,
+        "diamond": 0.0005
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_094",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7604,
+        "forehead_to_cheekbone": 0.9381,
+        "cheekbone_to_jaw": 1.3641,
+        "forehead_to_jaw": 1.316
+      },
+      "ground_truth": "oval",
+      "prediction": "heart",
+      "is_correct": false,
+      "confidence": 0.9198,
+      "class_probabilities": {
+        "oval": 0.0749,
+        "round": 0.0014,
+        "square": 0.0011,
+        "heart": 0.9198,
+        "oblong": 0.0022,
+        "diamond": 0.0006
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_095",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8021,
+        "forehead_to_cheekbone": 1.005,
+        "cheekbone_to_jaw": 1.4182,
+        "forehead_to_jaw": 1.3549
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9992,
+      "class_probabilities": {
+        "oval": 0.0004,
+        "round": 0.0002,
+        "square": 0.0001,
+        "heart": 0.9992,
+        "oblong": 0.0,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_096",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6151,
+        "forehead_to_cheekbone": 0.8403,
+        "cheekbone_to_jaw": 1.1317,
+        "forehead_to_jaw": 1.1252
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9931,
+      "class_probabilities": {
+        "oval": 0.0015,
+        "round": 0.0007,
+        "square": 0.003,
+        "heart": 0.0005,
+        "oblong": 0.9931,
+        "diamond": 0.0012
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_097",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.794,
+        "forehead_to_cheekbone": 0.9174,
+        "cheekbone_to_jaw": 1.4657,
+        "forehead_to_jaw": 1.3042
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9671,
+      "class_probabilities": {
+        "oval": 0.0306,
+        "round": 0.0007,
+        "square": 0.0005,
+        "heart": 0.9671,
+        "oblong": 0.0006,
+        "diamond": 0.0005
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_098",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7557,
+        "forehead_to_cheekbone": 0.9584,
+        "cheekbone_to_jaw": 1.4271,
+        "forehead_to_jaw": 1.37
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9967,
+      "class_probabilities": {
+        "oval": 0.0027,
+        "round": 0.0002,
+        "square": 0.0002,
+        "heart": 0.9967,
+        "oblong": 0.0002,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_099",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8182,
+        "forehead_to_cheekbone": 0.7585,
+        "cheekbone_to_jaw": 1.4835,
+        "forehead_to_jaw": 1.0496
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9913,
+      "class_probabilities": {
+        "oval": 0.005,
+        "round": 0.0016,
+        "square": 0.0012,
+        "heart": 0.0002,
+        "oblong": 0.0008,
+        "diamond": 0.9913
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_100",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9455,
+        "forehead_to_cheekbone": 0.8952,
+        "cheekbone_to_jaw": 1.1153,
+        "forehead_to_jaw": 1.0664
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.901,
+      "class_probabilities": {
+        "oval": 0.0013,
+        "round": 0.901,
+        "square": 0.0911,
+        "heart": 0.0022,
+        "oblong": 0.0012,
+        "diamond": 0.0032
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_101",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6383,
+        "forehead_to_cheekbone": 0.9535,
+        "cheekbone_to_jaw": 1.1196,
+        "forehead_to_jaw": 1.017
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9968,
+      "class_probabilities": {
+        "oval": 0.0003,
+        "round": 0.0004,
+        "square": 0.002,
+        "heart": 0.0001,
+        "oblong": 0.9968,
+        "diamond": 0.0004
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_102",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9205,
+        "forehead_to_cheekbone": 0.9722,
+        "cheekbone_to_jaw": 1.0896,
+        "forehead_to_jaw": 1.0185
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9299,
+      "class_probabilities": {
+        "oval": 0.0004,
+        "round": 0.0673,
+        "square": 0.9299,
+        "heart": 0.0006,
+        "oblong": 0.001,
+        "diamond": 0.0007
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_103",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9064,
+        "forehead_to_cheekbone": 0.9492,
+        "cheekbone_to_jaw": 1.1106,
+        "forehead_to_jaw": 0.974
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.8064,
+      "class_probabilities": {
+        "oval": 0.0009,
+        "round": 0.1878,
+        "square": 0.8064,
+        "heart": 0.0012,
+        "oblong": 0.0019,
+        "diamond": 0.0019
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_104",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8072,
+        "forehead_to_cheekbone": 0.9679,
+        "cheekbone_to_jaw": 1.4402,
+        "forehead_to_jaw": 1.3639
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9985,
+      "class_probabilities": {
+        "oval": 0.001,
+        "round": 0.0002,
+        "square": 0.0001,
+        "heart": 0.9985,
+        "oblong": 0.0001,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_105",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7459,
+        "forehead_to_cheekbone": 0.9017,
+        "cheekbone_to_jaw": 1.3522,
+        "forehead_to_jaw": 1.1567
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9855,
+      "class_probabilities": {
+        "oval": 0.9855,
+        "round": 0.0006,
+        "square": 0.0004,
+        "heart": 0.0104,
+        "oblong": 0.0018,
+        "diamond": 0.0013
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_106",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8875,
+        "forehead_to_cheekbone": 0.98,
+        "cheekbone_to_jaw": 1.01,
+        "forehead_to_jaw": 1.0181
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9936,
+      "class_probabilities": {
+        "oval": 0.0,
+        "round": 0.0061,
+        "square": 0.9936,
+        "heart": 0.0001,
+        "oblong": 0.0001,
+        "diamond": 0.0
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_107",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8139,
+        "forehead_to_cheekbone": 0.8949,
+        "cheekbone_to_jaw": 1.4541,
+        "forehead_to_jaw": 1.2838
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.7792,
+      "class_probabilities": {
+        "oval": 0.2138,
+        "round": 0.0015,
+        "square": 0.0014,
+        "heart": 0.7792,
+        "oblong": 0.0017,
+        "diamond": 0.0024
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_108",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8555,
+        "forehead_to_cheekbone": 0.9874,
+        "cheekbone_to_jaw": 1.0799,
+        "forehead_to_jaw": 1.0342
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9717,
+      "class_probabilities": {
+        "oval": 0.0007,
+        "round": 0.0243,
+        "square": 0.9717,
+        "heart": 0.0006,
+        "oblong": 0.0022,
+        "diamond": 0.0005
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_109",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7779,
+        "forehead_to_cheekbone": 1.0482,
+        "cheekbone_to_jaw": 1.5348,
+        "forehead_to_jaw": 1.3163
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9999,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.0,
+        "square": 0.0,
+        "heart": 0.9999,
+        "oblong": 0.0,
+        "diamond": 0.0
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_110",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.575,
+        "forehead_to_cheekbone": 0.9145,
+        "cheekbone_to_jaw": 1.1392,
+        "forehead_to_jaw": 1.0174
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9995,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.0001,
+        "square": 0.0002,
+        "heart": 0.0,
+        "oblong": 0.9995,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_111",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.899,
+        "forehead_to_cheekbone": 0.9905,
+        "cheekbone_to_jaw": 1.1524,
+        "forehead_to_jaw": 1.1223
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.5466,
+      "class_probabilities": {
+        "oval": 0.0442,
+        "round": 0.5466,
+        "square": 0.3534,
+        "heart": 0.0356,
+        "oblong": 0.0104,
+        "diamond": 0.0098
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_112",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6252,
+        "forehead_to_cheekbone": 0.9483,
+        "cheekbone_to_jaw": 1.1154,
+        "forehead_to_jaw": 1.0387
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9978,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0002,
+        "square": 0.0013,
+        "heart": 0.0001,
+        "oblong": 0.9978,
+        "diamond": 0.0003
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_113",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9191,
+        "forehead_to_cheekbone": 0.9952,
+        "cheekbone_to_jaw": 1.1024,
+        "forehead_to_jaw": 1.0828
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.8165,
+      "class_probabilities": {
+        "oval": 0.0018,
+        "round": 0.175,
+        "square": 0.8165,
+        "heart": 0.0024,
+        "oblong": 0.0023,
+        "diamond": 0.002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_114",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6091,
+        "forehead_to_cheekbone": 0.947,
+        "cheekbone_to_jaw": 1.0878,
+        "forehead_to_jaw": 1.0244
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9983,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.0001,
+        "square": 0.0013,
+        "heart": 0.0001,
+        "oblong": 0.9983,
+        "diamond": 0.0002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_115",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7655,
+        "forehead_to_cheekbone": 0.6797,
+        "cheekbone_to_jaw": 1.4967,
+        "forehead_to_jaw": 1.0047
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9993,
+      "class_probabilities": {
+        "oval": 0.0004,
+        "round": 0.0001,
+        "square": 0.0001,
+        "heart": 0.0,
+        "oblong": 0.0001,
+        "diamond": 0.9993
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_116",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9645,
+        "forehead_to_cheekbone": 1.0069,
+        "cheekbone_to_jaw": 1.0493,
+        "forehead_to_jaw": 0.9733
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9617,
+      "class_probabilities": {
+        "oval": 0.0,
+        "round": 0.0379,
+        "square": 0.9617,
+        "heart": 0.0001,
+        "oblong": 0.0001,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_117",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8671,
+        "forehead_to_cheekbone": 1.0136,
+        "cheekbone_to_jaw": 1.06,
+        "forehead_to_jaw": 0.9997
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.988,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.0111,
+        "square": 0.988,
+        "heart": 0.0002,
+        "oblong": 0.0005,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_118",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8199,
+        "forehead_to_cheekbone": 0.9613,
+        "cheekbone_to_jaw": 1.4984,
+        "forehead_to_jaw": 1.3086
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9976,
+      "class_probabilities": {
+        "oval": 0.0019,
+        "round": 0.0002,
+        "square": 0.0001,
+        "heart": 0.9976,
+        "oblong": 0.0001,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_119",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8582,
+        "forehead_to_cheekbone": 0.9598,
+        "cheekbone_to_jaw": 1.3965,
+        "forehead_to_jaw": 1.4089
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9991,
+      "class_probabilities": {
+        "oval": 0.0005,
+        "round": 0.0002,
+        "square": 0.0001,
+        "heart": 0.9991,
+        "oblong": 0.0,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_120",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7394,
+        "forehead_to_cheekbone": 0.9834,
+        "cheekbone_to_jaw": 1.4045,
+        "forehead_to_jaw": 1.3353
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9951,
+      "class_probabilities": {
+        "oval": 0.0039,
+        "round": 0.0003,
+        "square": 0.0003,
+        "heart": 0.9951,
+        "oblong": 0.0003,
+        "diamond": 0.0002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_121",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7633,
+        "forehead_to_cheekbone": 0.7575,
+        "cheekbone_to_jaw": 1.5437,
+        "forehead_to_jaw": 1.0332
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9972,
+      "class_probabilities": {
+        "oval": 0.0018,
+        "round": 0.0003,
+        "square": 0.0004,
+        "heart": 0.0,
+        "oblong": 0.0003,
+        "diamond": 0.9972
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_122",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7206,
+        "forehead_to_cheekbone": 0.7517,
+        "cheekbone_to_jaw": 1.5924,
+        "forehead_to_jaw": 0.9436
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9996,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0001,
+        "square": 0.0,
+        "heart": 0.0,
+        "oblong": 0.0001,
+        "diamond": 0.9996
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_123",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6102,
+        "forehead_to_cheekbone": 0.9025,
+        "cheekbone_to_jaw": 1.1908,
+        "forehead_to_jaw": 1.019
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9983,
+      "class_probabilities": {
+        "oval": 0.0004,
+        "round": 0.0002,
+        "square": 0.0005,
+        "heart": 0.0001,
+        "oblong": 0.9983,
+        "diamond": 0.0005
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_124",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 1.0271,
+        "forehead_to_cheekbone": 0.9179,
+        "cheekbone_to_jaw": 1.2084,
+        "forehead_to_jaw": 1.0851
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9983,
+      "class_probabilities": {
+        "oval": 0.0,
+        "round": 0.9983,
+        "square": 0.0007,
+        "heart": 0.0005,
+        "oblong": 0.0,
+        "diamond": 0.0005
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_125",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 1.0269,
+        "forehead_to_cheekbone": 0.9568,
+        "cheekbone_to_jaw": 1.1447,
+        "forehead_to_jaw": 1.0178
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.997,
+      "class_probabilities": {
+        "oval": 0.0,
+        "round": 0.997,
+        "square": 0.0026,
+        "heart": 0.0001,
+        "oblong": 0.0,
+        "diamond": 0.0003
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_126",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7373,
+        "forehead_to_cheekbone": 0.8231,
+        "cheekbone_to_jaw": 1.3412,
+        "forehead_to_jaw": 1.1259
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9754,
+      "class_probabilities": {
+        "oval": 0.9754,
+        "round": 0.0007,
+        "square": 0.0012,
+        "heart": 0.0045,
+        "oblong": 0.0026,
+        "diamond": 0.0156
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_127",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6859,
+        "forehead_to_cheekbone": 0.8481,
+        "cheekbone_to_jaw": 1.4146,
+        "forehead_to_jaw": 1.1698
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9772,
+      "class_probabilities": {
+        "oval": 0.9772,
+        "round": 0.0004,
+        "square": 0.001,
+        "heart": 0.0062,
+        "oblong": 0.0027,
+        "diamond": 0.0125
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_128",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7329,
+        "forehead_to_cheekbone": 0.8328,
+        "cheekbone_to_jaw": 1.486,
+        "forehead_to_jaw": 1.0616
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.7968,
+      "class_probabilities": {
+        "oval": 0.1893,
+        "round": 0.0022,
+        "square": 0.0035,
+        "heart": 0.0021,
+        "oblong": 0.0061,
+        "diamond": 0.7968
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_129",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6299,
+        "forehead_to_cheekbone": 1.0081,
+        "cheekbone_to_jaw": 1.0981,
+        "forehead_to_jaw": 0.9885
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9974,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.0002,
+        "square": 0.002,
+        "heart": 0.0001,
+        "oblong": 0.9974,
+        "diamond": 0.0002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_130",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.881,
+        "forehead_to_cheekbone": 1.0062,
+        "cheekbone_to_jaw": 1.0705,
+        "forehead_to_jaw": 1.0058
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9836,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0153,
+        "square": 0.9836,
+        "heart": 0.0002,
+        "oblong": 0.0005,
+        "diamond": 0.0002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_131",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9897,
+        "forehead_to_cheekbone": 0.952,
+        "cheekbone_to_jaw": 1.2451,
+        "forehead_to_jaw": 1.0825
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9955,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.9955,
+        "square": 0.0014,
+        "heart": 0.0015,
+        "oblong": 0.0001,
+        "diamond": 0.0014
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_132",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9626,
+        "forehead_to_cheekbone": 0.861,
+        "cheekbone_to_jaw": 1.133,
+        "forehead_to_jaw": 1.0142
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9838,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.9838,
+        "square": 0.0138,
+        "heart": 0.0006,
+        "oblong": 0.0002,
+        "diamond": 0.0015
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_133",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8638,
+        "forehead_to_cheekbone": 0.9604,
+        "cheekbone_to_jaw": 1.0362,
+        "forehead_to_jaw": 1.0412
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.985,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0137,
+        "square": 0.985,
+        "heart": 0.0003,
+        "oblong": 0.0007,
+        "diamond": 0.0002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_134",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.878,
+        "forehead_to_cheekbone": 0.9434,
+        "cheekbone_to_jaw": 1.0397,
+        "forehead_to_jaw": 0.9956
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.985,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.0141,
+        "square": 0.985,
+        "heart": 0.0002,
+        "oblong": 0.0004,
+        "diamond": 0.0002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_135",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8166,
+        "forehead_to_cheekbone": 0.958,
+        "cheekbone_to_jaw": 1.453,
+        "forehead_to_jaw": 1.2819
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9915,
+      "class_probabilities": {
+        "oval": 0.007,
+        "round": 0.0007,
+        "square": 0.0002,
+        "heart": 0.9915,
+        "oblong": 0.0003,
+        "diamond": 0.0002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_136",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8119,
+        "forehead_to_cheekbone": 0.6856,
+        "cheekbone_to_jaw": 1.5227,
+        "forehead_to_jaw": 1.0479
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9989,
+      "class_probabilities": {
+        "oval": 0.0006,
+        "round": 0.0002,
+        "square": 0.0002,
+        "heart": 0.0,
+        "oblong": 0.0001,
+        "diamond": 0.9989
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_137",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7964,
+        "forehead_to_cheekbone": 0.9456,
+        "cheekbone_to_jaw": 1.5442,
+        "forehead_to_jaw": 1.3619
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.999,
+      "class_probabilities": {
+        "oval": 0.0007,
+        "round": 0.0001,
+        "square": 0.0,
+        "heart": 0.999,
+        "oblong": 0.0,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_138",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7428,
+        "forehead_to_cheekbone": 0.8581,
+        "cheekbone_to_jaw": 1.378,
+        "forehead_to_jaw": 1.1528
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9906,
+      "class_probabilities": {
+        "oval": 0.9906,
+        "round": 0.0002,
+        "square": 0.0005,
+        "heart": 0.0046,
+        "oblong": 0.001,
+        "diamond": 0.0032
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_139",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9064,
+        "forehead_to_cheekbone": 0.9951,
+        "cheekbone_to_jaw": 1.1047,
+        "forehead_to_jaw": 1.0435
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9242,
+      "class_probabilities": {
+        "oval": 0.0011,
+        "round": 0.0709,
+        "square": 0.9242,
+        "heart": 0.0011,
+        "oblong": 0.0017,
+        "diamond": 0.0011
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_140",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.612,
+        "forehead_to_cheekbone": 0.9452,
+        "cheekbone_to_jaw": 1.1761,
+        "forehead_to_jaw": 1.0122
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9989,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0002,
+        "square": 0.0004,
+        "heart": 0.0001,
+        "oblong": 0.9989,
+        "diamond": 0.0003
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_141",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7614,
+        "forehead_to_cheekbone": 0.8539,
+        "cheekbone_to_jaw": 1.5086,
+        "forehead_to_jaw": 1.2117
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9525,
+      "class_probabilities": {
+        "oval": 0.9525,
+        "round": 0.0005,
+        "square": 0.0016,
+        "heart": 0.0218,
+        "oblong": 0.0011,
+        "diamond": 0.0224
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_142",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.632,
+        "forehead_to_cheekbone": 0.9981,
+        "cheekbone_to_jaw": 1.1342,
+        "forehead_to_jaw": 1.0265
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9979,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0003,
+        "square": 0.0012,
+        "heart": 0.0001,
+        "oblong": 0.9979,
+        "diamond": 0.0002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_143",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.796,
+        "forehead_to_cheekbone": 0.8637,
+        "cheekbone_to_jaw": 1.2577,
+        "forehead_to_jaw": 1.1296
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9703,
+      "class_probabilities": {
+        "oval": 0.9703,
+        "round": 0.0063,
+        "square": 0.0021,
+        "heart": 0.013,
+        "oblong": 0.0045,
+        "diamond": 0.0038
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_144",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7557,
+        "forehead_to_cheekbone": 0.9982,
+        "cheekbone_to_jaw": 1.4325,
+        "forehead_to_jaw": 1.2783
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9944,
+      "class_probabilities": {
+        "oval": 0.0044,
+        "round": 0.0004,
+        "square": 0.0003,
+        "heart": 0.9944,
+        "oblong": 0.0003,
+        "diamond": 0.0002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_145",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8195,
+        "forehead_to_cheekbone": 0.7315,
+        "cheekbone_to_jaw": 1.4274,
+        "forehead_to_jaw": 1.012
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9935,
+      "class_probabilities": {
+        "oval": 0.003,
+        "round": 0.0018,
+        "square": 0.0009,
+        "heart": 0.0001,
+        "oblong": 0.0007,
+        "diamond": 0.9935
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_146",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8152,
+        "forehead_to_cheekbone": 0.7601,
+        "cheekbone_to_jaw": 1.5437,
+        "forehead_to_jaw": 0.9721
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9984,
+      "class_probabilities": {
+        "oval": 0.0005,
+        "round": 0.0006,
+        "square": 0.0002,
+        "heart": 0.0,
+        "oblong": 0.0003,
+        "diamond": 0.9984
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_147",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7762,
+        "forehead_to_cheekbone": 0.909,
+        "cheekbone_to_jaw": 1.4552,
+        "forehead_to_jaw": 1.27
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.6635,
+      "class_probabilities": {
+        "oval": 0.3295,
+        "round": 0.0012,
+        "square": 0.0015,
+        "heart": 0.6635,
+        "oblong": 0.0021,
+        "diamond": 0.0022
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_148",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9313,
+        "forehead_to_cheekbone": 0.9758,
+        "cheekbone_to_jaw": 1.1653,
+        "forehead_to_jaw": 1.0699
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9264,
+      "class_probabilities": {
+        "oval": 0.003,
+        "round": 0.9264,
+        "square": 0.0612,
+        "heart": 0.0045,
+        "oblong": 0.0013,
+        "diamond": 0.0035
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_149",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9533,
+        "forehead_to_cheekbone": 0.9459,
+        "cheekbone_to_jaw": 1.2403,
+        "forehead_to_jaw": 0.9873
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9955,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.9955,
+        "square": 0.0021,
+        "heart": 0.0006,
+        "oblong": 0.0001,
+        "diamond": 0.0015
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_150",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8324,
+        "forehead_to_cheekbone": 0.751,
+        "cheekbone_to_jaw": 1.5716,
+        "forehead_to_jaw": 1.024
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9982,
+      "class_probabilities": {
+        "oval": 0.0007,
+        "round": 0.0005,
+        "square": 0.0003,
+        "heart": 0.0,
+        "oblong": 0.0002,
+        "diamond": 0.9982
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_151",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8007,
+        "forehead_to_cheekbone": 0.7511,
+        "cheekbone_to_jaw": 1.5187,
+        "forehead_to_jaw": 0.9856
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.998,
+      "class_probabilities": {
+        "oval": 0.0008,
+        "round": 0.0005,
+        "square": 0.0003,
+        "heart": 0.0,
+        "oblong": 0.0003,
+        "diamond": 0.998
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_152",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9512,
+        "forehead_to_cheekbone": 0.9411,
+        "cheekbone_to_jaw": 1.1904,
+        "forehead_to_jaw": 0.9383
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9908,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.9908,
+        "square": 0.0071,
+        "heart": 0.0004,
+        "oblong": 0.0002,
+        "diamond": 0.0015
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_153",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.5916,
+        "forehead_to_cheekbone": 0.8888,
+        "cheekbone_to_jaw": 1.2058,
+        "forehead_to_jaw": 1.0266
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9984,
+      "class_probabilities": {
+        "oval": 0.0003,
+        "round": 0.0002,
+        "square": 0.0004,
+        "heart": 0.0001,
+        "oblong": 0.9984,
+        "diamond": 0.0006
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_154",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7122,
+        "forehead_to_cheekbone": 0.856,
+        "cheekbone_to_jaw": 1.3803,
+        "forehead_to_jaw": 1.1823
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9887,
+      "class_probabilities": {
+        "oval": 0.9887,
+        "round": 0.0002,
+        "square": 0.0005,
+        "heart": 0.0057,
+        "oblong": 0.0012,
+        "diamond": 0.0036
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_155",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9272,
+        "forehead_to_cheekbone": 1.0158,
+        "cheekbone_to_jaw": 0.9889,
+        "forehead_to_jaw": 1.0096
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9967,
+      "class_probabilities": {
+        "oval": 0.0,
+        "round": 0.0032,
+        "square": 0.9967,
+        "heart": 0.0,
+        "oblong": 0.0,
+        "diamond": 0.0
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_156",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.6192,
+        "forehead_to_cheekbone": 0.9823,
+        "cheekbone_to_jaw": 1.1984,
+        "forehead_to_jaw": 1.0659
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9978,
+      "class_probabilities": {
+        "oval": 0.0006,
+        "round": 0.0003,
+        "square": 0.0007,
+        "heart": 0.0003,
+        "oblong": 0.9978,
+        "diamond": 0.0003
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_157",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9078,
+        "forehead_to_cheekbone": 0.9694,
+        "cheekbone_to_jaw": 1.0735,
+        "forehead_to_jaw": 0.9911
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9705,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0281,
+        "square": 0.9705,
+        "heart": 0.0003,
+        "oblong": 0.0005,
+        "diamond": 0.0003
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_158",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7562,
+        "forehead_to_cheekbone": 0.8418,
+        "cheekbone_to_jaw": 1.2836,
+        "forehead_to_jaw": 1.1902
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9899,
+      "class_probabilities": {
+        "oval": 0.9899,
+        "round": 0.0004,
+        "square": 0.0004,
+        "heart": 0.0059,
+        "oblong": 0.0015,
+        "diamond": 0.0019
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_159",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9476,
+        "forehead_to_cheekbone": 1.0012,
+        "cheekbone_to_jaw": 1.0741,
+        "forehead_to_jaw": 1.0321
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9259,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0727,
+        "square": 0.9259,
+        "heart": 0.0004,
+        "oblong": 0.0004,
+        "diamond": 0.0004
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_160",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7534,
+        "forehead_to_cheekbone": 0.8943,
+        "cheekbone_to_jaw": 1.4687,
+        "forehead_to_jaw": 1.1541
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9787,
+      "class_probabilities": {
+        "oval": 0.9787,
+        "round": 0.0003,
+        "square": 0.0008,
+        "heart": 0.0138,
+        "oblong": 0.0012,
+        "diamond": 0.0052
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_161",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7792,
+        "forehead_to_cheekbone": 0.9855,
+        "cheekbone_to_jaw": 1.132,
+        "forehead_to_jaw": 1.0372
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.611,
+      "class_probabilities": {
+        "oval": 0.0228,
+        "round": 0.0509,
+        "square": 0.611,
+        "heart": 0.009,
+        "oblong": 0.3012,
+        "diamond": 0.0051
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_162",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7564,
+        "forehead_to_cheekbone": 0.7226,
+        "cheekbone_to_jaw": 1.5093,
+        "forehead_to_jaw": 0.9744
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.999,
+      "class_probabilities": {
+        "oval": 0.0005,
+        "round": 0.0002,
+        "square": 0.0001,
+        "heart": 0.0,
+        "oblong": 0.0002,
+        "diamond": 0.999
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_163",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9522,
+        "forehead_to_cheekbone": 0.9301,
+        "cheekbone_to_jaw": 1.1013,
+        "forehead_to_jaw": 1.0338
+      },
+      "ground_truth": "square",
+      "prediction": "round",
+      "is_correct": false,
+      "confidence": 0.706,
+      "class_probabilities": {
+        "oval": 0.0007,
+        "round": 0.706,
+        "square": 0.2883,
+        "heart": 0.0016,
+        "oblong": 0.001,
+        "diamond": 0.0023
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_164",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7175,
+        "forehead_to_cheekbone": 0.8632,
+        "cheekbone_to_jaw": 1.3594,
+        "forehead_to_jaw": 1.1399
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9843,
+      "class_probabilities": {
+        "oval": 0.9843,
+        "round": 0.0005,
+        "square": 0.0006,
+        "heart": 0.0064,
+        "oblong": 0.0029,
+        "diamond": 0.0053
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_165",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7884,
+        "forehead_to_cheekbone": 0.7163,
+        "cheekbone_to_jaw": 1.534,
+        "forehead_to_jaw": 1.0718
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9974,
+      "class_probabilities": {
+        "oval": 0.0017,
+        "round": 0.0002,
+        "square": 0.0004,
+        "heart": 0.0,
+        "oblong": 0.0002,
+        "diamond": 0.9974
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_166",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9125,
+        "forehead_to_cheekbone": 0.9524,
+        "cheekbone_to_jaw": 1.2117,
+        "forehead_to_jaw": 1.0366
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9691,
+      "class_probabilities": {
+        "oval": 0.0036,
+        "round": 0.9691,
+        "square": 0.0175,
+        "heart": 0.0039,
+        "oblong": 0.001,
+        "diamond": 0.0049
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_167",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.5787,
+        "forehead_to_cheekbone": 1.0181,
+        "cheekbone_to_jaw": 1.1537,
+        "forehead_to_jaw": 1.0671
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9993,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.0001,
+        "square": 0.0003,
+        "heart": 0.0001,
+        "oblong": 0.9993,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_168",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7744,
+        "forehead_to_cheekbone": 1.0096,
+        "cheekbone_to_jaw": 1.3454,
+        "forehead_to_jaw": 1.3991
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9989,
+      "class_probabilities": {
+        "oval": 0.0006,
+        "round": 0.0002,
+        "square": 0.0001,
+        "heart": 0.9989,
+        "oblong": 0.0001,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_169",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.79,
+        "forehead_to_cheekbone": 1.0218,
+        "cheekbone_to_jaw": 1.4687,
+        "forehead_to_jaw": 1.3214
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9994,
+      "class_probabilities": {
+        "oval": 0.0003,
+        "round": 0.0001,
+        "square": 0.0,
+        "heart": 0.9994,
+        "oblong": 0.0,
+        "diamond": 0.0001
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_170",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7788,
+        "forehead_to_cheekbone": 0.8457,
+        "cheekbone_to_jaw": 1.3157,
+        "forehead_to_jaw": 1.2041
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9888,
+      "class_probabilities": {
+        "oval": 0.9888,
+        "round": 0.0003,
+        "square": 0.0004,
+        "heart": 0.0074,
+        "oblong": 0.0012,
+        "diamond": 0.0018
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_171",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7368,
+        "forehead_to_cheekbone": 0.8705,
+        "cheekbone_to_jaw": 1.3509,
+        "forehead_to_jaw": 1.1841
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.9908,
+      "class_probabilities": {
+        "oval": 0.9908,
+        "round": 0.0002,
+        "square": 0.0003,
+        "heart": 0.006,
+        "oblong": 0.001,
+        "diamond": 0.0017
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_172",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9986,
+        "forehead_to_cheekbone": 1.0284,
+        "cheekbone_to_jaw": 1.1521,
+        "forehead_to_jaw": 0.9652
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9861,
+      "class_probabilities": {
+        "oval": 0.0,
+        "round": 0.9861,
+        "square": 0.0132,
+        "heart": 0.0002,
+        "oblong": 0.0001,
+        "diamond": 0.0004
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_173",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.5864,
+        "forehead_to_cheekbone": 0.9084,
+        "cheekbone_to_jaw": 1.1796,
+        "forehead_to_jaw": 1.0514
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.999,
+      "class_probabilities": {
+        "oval": 0.0002,
+        "round": 0.0001,
+        "square": 0.0003,
+        "heart": 0.0001,
+        "oblong": 0.999,
+        "diamond": 0.0003
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_174",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8857,
+        "forehead_to_cheekbone": 0.9606,
+        "cheekbone_to_jaw": 1.0898,
+        "forehead_to_jaw": 0.9946
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9593,
+      "class_probabilities": {
+        "oval": 0.0005,
+        "round": 0.0377,
+        "square": 0.9593,
+        "heart": 0.0005,
+        "oblong": 0.0012,
+        "diamond": 0.0006
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_175",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7556,
+        "forehead_to_cheekbone": 0.7802,
+        "cheekbone_to_jaw": 1.4262,
+        "forehead_to_jaw": 0.961
+      },
+      "ground_truth": "diamond",
+      "prediction": "diamond",
+      "is_correct": true,
+      "confidence": 0.9926,
+      "class_probabilities": {
+        "oval": 0.003,
+        "round": 0.0019,
+        "square": 0.0008,
+        "heart": 0.0002,
+        "oblong": 0.0016,
+        "diamond": 0.9926
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_176",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.8957,
+        "forehead_to_cheekbone": 0.9934,
+        "cheekbone_to_jaw": 0.9972,
+        "forehead_to_jaw": 0.9662
+      },
+      "ground_truth": "square",
+      "prediction": "square",
+      "is_correct": true,
+      "confidence": 0.9966,
+      "class_probabilities": {
+        "oval": 0.0,
+        "round": 0.0033,
+        "square": 0.9966,
+        "heart": 0.0,
+        "oblong": 0.0,
+        "diamond": 0.0
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_177",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.5974,
+        "forehead_to_cheekbone": 0.9619,
+        "cheekbone_to_jaw": 1.2275,
+        "forehead_to_jaw": 1.0576
+      },
+      "ground_truth": "oblong",
+      "prediction": "oblong",
+      "is_correct": true,
+      "confidence": 0.9984,
+      "class_probabilities": {
+        "oval": 0.0004,
+        "round": 0.0002,
+        "square": 0.0004,
+        "heart": 0.0002,
+        "oblong": 0.9984,
+        "diamond": 0.0003
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_178",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7273,
+        "forehead_to_cheekbone": 1.011,
+        "cheekbone_to_jaw": 1.3999,
+        "forehead_to_jaw": 1.2749
+      },
+      "ground_truth": "heart",
+      "prediction": "heart",
+      "is_correct": true,
+      "confidence": 0.9913,
+      "class_probabilities": {
+        "oval": 0.0069,
+        "round": 0.0006,
+        "square": 0.0005,
+        "heart": 0.9913,
+        "oblong": 0.0006,
+        "diamond": 0.0002
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_179",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.7837,
+        "forehead_to_cheekbone": 0.8436,
+        "cheekbone_to_jaw": 1.4642,
+        "forehead_to_jaw": 1.1099
+      },
+      "ground_truth": "oval",
+      "prediction": "oval",
+      "is_correct": true,
+      "confidence": 0.8315,
+      "class_probabilities": {
+        "oval": 0.8315,
+        "round": 0.0021,
+        "square": 0.0034,
+        "heart": 0.0095,
+        "oblong": 0.004,
+        "diamond": 0.1496
+      }
+    },
+    {
+      "sample_id": "TEST_SAMPLE_180",
+      "source_type": "synthetic_anthropometric_feature_vector",
+      "feature_ratios": {
+        "width_height_ratio": 0.9598,
+        "forehead_to_cheekbone": 0.9735,
+        "cheekbone_to_jaw": 1.1841,
+        "forehead_to_jaw": 1.016
+      },
+      "ground_truth": "round",
+      "prediction": "round",
+      "is_correct": true,
+      "confidence": 0.9894,
+      "class_probabilities": {
+        "oval": 0.0001,
+        "round": 0.9894,
+        "square": 0.0085,
+        "heart": 0.0006,
+        "oblong": 0.0002,
+        "diamond": 0.0012
+      }
+    }
+  ]
+}
