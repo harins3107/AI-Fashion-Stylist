@@ -43,11 +43,12 @@ try:
 except ValueError:
     OLLAMA_VLM_MAX_IMAGE_DIM = 896
 
-SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://hwwgvonghkfubeiqcpgt.supabase.co").rstrip("/")
-SUPABASE_PUBLISHABLE_KEY = os.environ.get(
-    "SUPABASE_PUBLISHABLE_KEY",
-    "sb_publishable_Fbh2yFhER-s_scdGPuzHgQ_EWc84CPm",
-)
+from backend.shopping.env import load_project_env
+
+load_project_env()
+
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+SUPABASE_PUBLISHABLE_KEY = os.environ.get("SUPABASE_PUBLISHABLE_KEY", "").strip()
 
 # Supported wardrobe categories matching frontend types
 VALID_CATEGORIES = [
@@ -227,10 +228,16 @@ def validate_supabase_token(auth_header: str | None) -> dict[str, Any] | None:
 
     token = parts[1]
 
+    load_project_env()
+    supabase_url = os.environ.get("SUPABASE_URL", SUPABASE_URL).strip().rstrip("/")
+    supabase_key = os.environ.get("SUPABASE_PUBLISHABLE_KEY", SUPABASE_PUBLISHABLE_KEY).strip()
+    if not supabase_url or not supabase_key:
+        return None
+
     # Query Supabase Auth endpoint
-    user_endpoint = f"{SUPABASE_URL}/auth/v1/user"
+    user_endpoint = f"{supabase_url}/auth/v1/user"
     headers = {
-        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "apikey": supabase_key,
         "Authorization": f"Bearer {token}",
     }
 

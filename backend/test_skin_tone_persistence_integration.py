@@ -9,57 +9,72 @@ Verifies:
 6. Error handling: invalid or missing inputs return structured JSON and HTTP status codes.
 """
 
-import unittest
-import json
 import base64
-import urllib.request
-import urllib.error
+import json
+import os
+import unittest
 from http import HTTPStatus
 from pathlib import Path
-import psycopg2
+
+from fastapi.testclient import TestClient
+
+from backend.app import create_app
+
+try:
+    import psycopg2
+except ImportError:  # pragma: no cover - optional for DB integration tests
+    psycopg2 = None
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PORTRAIT_PATH = PROJECT_ROOT / "backend" / "test_images" / "face" / "portrait.jpg"
-
-DB_HOST = "aws-0-ap-northeast-1.pooler.supabase.com"
-DB_PORT = 6543
-DB_USER = "postgres.hwwgvonghkfubeiqcpgt"
-DB_PASS = "DareToTouch@1010"
-DB_NAME = "postgres"
 
 
 class TestSkinTonePersistenceIntegration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        # Establish connection to Supabase PostgreSQL pooler
-        cls.conn = psycopg2.connect(
-            host=DB_HOST,
-            port=DB_PORT,
-            user=DB_USER,
-            password=DB_PASS,
-            dbname=DB_NAME,
-        )
-        cls.conn.autocommit = True
-        cls.cur = cls.conn.cursor()
-
-        # Find real existing test user ID
-        cls.cur.execute("SELECT id FROM auth.users ORDER BY created_at ASC LIMIT 2;")
-        users = cls.cur.fetchall()
-        assert len(users) >= 1, "At least one user must exist in auth.users"
-        cls.user_a_id = users[0][0]
-        cls.user_b_id = users[1][0] if len(users) > 1 else "00000000-0000-0000-0000-000000000000"
-
+        cls.app = create_app()
+        cls.client = TestClient(cls.app)
+        cls.conn = None
+        cls.cur = None
+        cls.user_a_id = None
+        cls.user_b_id = None
         cls.created_record_ids = []
+
+        # Live PostgreSQL RLS tests are opt-in via RUN_LIVE_DB_TESTS=1 + DATABASE_URL
+        if os.environ.get("RUN_LIVE_DB_TESTS", "").strip() == "1" and psycopg2 is not None:
+            db_url = os.environ.get("DATABASE_URL", "").strip()
+            if db_url:
+                cls.conn = psycopg2.connect(db_url)
+                cls.conn.autocommit = True
+                cls.cur = cls.conn.cursor()
+
+                cls.cur.execute("SELECT id FROM auth.users ORDER BY created_at ASC LIMIT 2;")
+                users = cls.cur.fetchall()
+                if users:
+                    cls.user_a_id = users[0][0]
+                    cls.user_b_id = (
+                        users[1][0]
+                        if len(users) > 1
+                        else "00000000-0000-0000-0000-000000000000"
+                    )
 
     @classmethod
     def tearDownClass(cls):
-        if cls.created_record_ids:
+        if cls.cur is not None and cls.created_record_ids:
             cls.cur.execute(
                 "DELETE FROM public.analysis_results WHERE id = ANY(%s::uuid[]);",
                 (cls.created_record_ids,),
             )
-        cls.cur.close()
-        cls.conn.close()
+        if cls.cur is not None:
+            cls.cur.close()
+        if cls.conn is not None:
+            cls.conn.close()
+
+    def _require_db(self):
+        if self.cur is None or self.user_a_id is None:
+            self.skipTest(
+                "Live Supabase PostgreSQL RLS test skipped (set RUN_LIVE_DB_TESTS=1 and DATABASE_URL to execute)."
+            )
 
     def test_01_skin_tone_api_computes_genuine_colorimetry(self):
         """Verify POST /api/skin-tone returns genuine CIELAB, ITA, and curated palette."""
@@ -68,16 +83,10 @@ class TestSkinTonePersistenceIntegration(unittest.TestCase):
             b64 = base64.b64encode(f.read()).decode("utf-8")
         data_url = f"data:image/jpeg;base64,{b64}"
 
-        req = urllib.request.Request(
-            "http://localhost:5000/api/skin-tone",
-            data=json.dumps({"face_image": data_url}).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-        )
-
-        with urllib.request.urlopen(req) as resp:
-            self.assertEqual(resp.status, HTTPStatus.OK)
-            self.assertIn("application/json", resp.headers.get("Content-Type", ""))
-            data = json.loads(resp.read().decode("utf-8"))
+        resp = self.client.post("/api/skin-tone", json={"face_image": data_url})
+        self.assertEqual(resp.status_code, HTTPStatus.OK)
+        self.assertIn("application/json", resp.headers.get("content-type", ""))
+        data = resp.json()
 
         self.assertTrue(data.get("ok"))
         st = data.get("skin_tone", {})
@@ -110,25 +119,16 @@ class TestSkinTonePersistenceIntegration(unittest.TestCase):
 
     def test_02_skin_tone_api_handles_bad_request_properly(self):
         """Verify invalid/empty inputs return structured JSON with HTTP 400."""
-        req = urllib.request.Request(
-            "http://localhost:5000/api/skin-tone",
-            data=json.dumps({"face_image": "not_an_image"}).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-        )
-
-        try:
-            with urllib.request.urlopen(req) as resp:
-                self.fail(f"Expected HTTP 400 Bad Request, got {resp.status}")
-        except urllib.error.HTTPError as err:
-            self.assertEqual(err.code, HTTPStatus.BAD_REQUEST)
-            content_type = err.headers.get("Content-Type", "")
-            self.assertIn("application/json", content_type)
-            err_data = json.loads(err.read().decode("utf-8"))
-            self.assertFalse(err_data.get("ok"))
-            self.assertIn("error", err_data)
+        resp = self.client.post("/api/skin-tone", json={"face_image": "not_an_image"})
+        self.assertEqual(resp.status_code, HTTPStatus.BAD_REQUEST)
+        self.assertIn("application/json", resp.headers.get("content-type", ""))
+        err_data = resp.json()
+        self.assertFalse(err_data.get("ok"))
+        self.assertIn("error", err_data)
 
     def test_03_database_check_constraint_allows_skin_and_skin_tone(self):
         """Verify PostgreSQL analysis_results_analysis_type_check permits 'skin' and 'skin_tone'."""
+        self._require_db()
         self.cur.execute(
             """
             INSERT INTO public.analysis_results (
@@ -165,6 +165,7 @@ class TestSkinTonePersistenceIntegration(unittest.TestCase):
 
     def test_04_database_rejects_invalid_analysis_types(self):
         """Verify check constraint rejects invalid analysis types like 'invalid_type'."""
+        self._require_db()
         with self.assertRaises(psycopg2.Error):
             self.cur.execute(
                 """
@@ -179,6 +180,7 @@ class TestSkinTonePersistenceIntegration(unittest.TestCase):
 
     def test_05_skin_tone_measurements_persistence_fidelity(self):
         """Verify accurate storage and retrieval of full computed colorimetry payload."""
+        self._require_db()
         sample_payload = {
             "cielab": {"L": 64.2, "a": 15.3, "b": 18.7},
             "individual_typology_angle": {
@@ -242,6 +244,7 @@ class TestSkinTonePersistenceIntegration(unittest.TestCase):
 
     def test_06_rls_security_rules_enforce_owner_access(self):
         """Verify RLS policies on public.analysis_results enforce (auth.uid() = user_id)."""
+        self._require_db()
         self.cur.execute(
             """
             SELECT polname, polcmd, pg_get_expr(polqual, polrelid), pg_get_expr(polwithcheck, polrelid)
@@ -268,6 +271,7 @@ class TestSkinTonePersistenceIntegration(unittest.TestCase):
 
     def test_07_existing_face_and_body_records_unaltered(self):
         """Verify saving skin tone records does not corrupt or overwrite face/body records."""
+        self._require_db()
         self.cur.execute(
             "SELECT count(*) FROM public.analysis_results WHERE analysis_type IN ('face', 'body', 'full');"
         )

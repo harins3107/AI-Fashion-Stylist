@@ -17,9 +17,11 @@ Tests:
 import json
 import re
 import unittest
-import urllib.request
-import urllib.error
 from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from backend.app import create_app
 
 from backend.analysis.color_recommender import (
     build_curated_palette,
@@ -133,22 +135,13 @@ class TestColorRecommendationEngine(unittest.TestCase):
                 self.assertTrue(len(avoid["reason"]) > 5)
 
     def test_07_api_returns_dynamic_palette(self):
-        """Verify /api/skin-tone endpoint returns real JSON with dynamic palette."""
-        url = "http://127.0.0.1:5000/api/skin-tone"
-        # Test sample with valid base64 image or check route reachability
-        req = urllib.request.Request(
-            url,
-            data=json.dumps({"image": "invalid-dummy"}).encode(),
-            headers={"Content-Type": "application/json"},
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=5) as resp:
-                pass
-        except urllib.error.HTTPError as e:
-            # Should return 400 with helpful JSON error, not 500 HTML
-            self.assertEqual(e.code, 400)
-            body = json.loads(e.read().decode())
-            self.assertIn("error", body)
+        """Verify /api/skin-tone endpoint returns structured JSON error on invalid input."""
+        client = TestClient(create_app())
+        resp = client.post("/api/skin-tone", json={"face_image": "invalid-dummy"})
+        self.assertEqual(resp.status_code, 400)
+        body = resp.json()
+        self.assertFalse(body.get("ok", True))
+        self.assertIn("error", body)
 
     def test_08_trained_ml_model_loads_and_predicts(self):
         """Verify RandomForest model loads from backend/models and predicts finite scores."""

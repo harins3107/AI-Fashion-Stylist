@@ -1,19 +1,41 @@
+# Python environments & caches
 .venv/
+.venv*/
+venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+.deepeval/
 .DS_Store
 
-# Large / generated artifacts
+# Node / Frontend build artifacts
+node_modules/
+frontend-v2/dist/
+*.log
+
+# Large / generated runtime artifacts & downloaded pretrained weights
 backend/models/*.pt
+!backend/models/face_shape_mlp.pt
 backend/models/*.task
-backend/output/**/*.jpg
-backend/output/**/*.png
-backend/output/**/*.json
+backend/output/
+backend/output_test/
+backend/tmp_output/
 yolo*.pt
 
-# Environment & credentials
+# ML dataset caches & local/offline experimental checkpoints
+backend/ml/datasets/cache/
+backend/ml/checkpoints/*
+!backend/ml/checkpoints/README.md
+*.parquet
+*.sqlite
+*.sqlite3
+*.npz
+
+# Environment & credentials (NEVER commit real secrets)
 .env
 .env.*
 !.env.example
+frontend-v2/.env
+frontend-v2/.env.*
+!frontend-v2/.env.example

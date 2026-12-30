@@ -9,13 +9,12 @@ Verifies:
 5. Live Ollama VLM garment image analysis with qwen3.5:4b
 """
 
-import base64
-import json
-import os
 import unittest
-import urllib.request
-import urllib.error
 from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from backend.app import create_app
 
 from backend.ai.ollama_service import (
     check_ollama_status,
@@ -130,44 +129,40 @@ class TestOllamaService(unittest.TestCase):
 
 
 class TestApiEndpoints(unittest.TestCase):
-    """Integration tests for backend HTTP endpoints on ui.py."""
+    """Integration tests for FastAPI AI endpoints."""
 
-    BASE_URL = "http://127.0.0.1:5000"
+    @classmethod
+    def setUpClass(cls):
+        cls.app = create_app()
+        cls.client = TestClient(cls.app)
 
     def test_06_endpoint_ai_status(self):
         """Verify GET /api/ai/status endpoint responds with HTTP 200 and JSON."""
-        req = urllib.request.Request(f"{self.BASE_URL}/api/ai/status")
-        with urllib.request.urlopen(req, timeout=5) as resp:
-            self.assertEqual(resp.status, 200)
-            data = json.loads(resp.read().decode())
-            self.assertTrue(data.get("ok"))
-            self.assertIn("ready", data)
-            self.assertIn("chat_model", data)
+        resp = self.client.get("/api/ai/status")
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertTrue(data.get("ok"))
+        self.assertIn("ready", data)
+        self.assertIn("chat_model", data)
 
     def test_07_endpoint_stylist_chat_unauthorized_rejection(self):
         """Verify POST /api/ai/stylist/chat returns 401 when called without a valid token."""
-        req = urllib.request.Request(
-            f"{self.BASE_URL}/api/ai/stylist/chat",
-            data=json.dumps({"messages": [{"role": "user", "content": "Hi"}]}).encode(),
-            headers={"Content-Type": "application/json"},
+        resp = self.client.post(
+            "/api/ai/stylist/chat",
+            json={"messages": [{"role": "user", "content": "Hi"}]},
         )
-        with self.assertRaises(urllib.error.HTTPError) as ctx:
-            urllib.request.urlopen(req, timeout=5)
-        self.assertEqual(ctx.exception.code, 401)
-        err_body = json.loads(ctx.exception.read().decode())
+        self.assertEqual(resp.status_code, 401)
+        err_body = resp.json()
         self.assertEqual(err_body.get("error_code"), "UNAUTHORIZED")
 
     def test_08_endpoint_analyze_garment_unauthorized_rejection(self):
         """Verify POST /api/ai/wardrobe/analyze-garment returns 401 without auth token."""
-        req = urllib.request.Request(
-            f"{self.BASE_URL}/api/ai/wardrobe/analyze-garment",
-            data=json.dumps({"image": "data:image/jpeg;base64,abc"}).encode(),
-            headers={"Content-Type": "application/json"},
+        resp = self.client.post(
+            "/api/ai/wardrobe/analyze-garment",
+            json={"image": "data:image/jpeg;base64,abc"},
         )
-        with self.assertRaises(urllib.error.HTTPError) as ctx:
-            urllib.request.urlopen(req, timeout=5)
-        self.assertEqual(ctx.exception.code, 401)
-        err_body = json.loads(ctx.exception.read().decode())
+        self.assertEqual(resp.status_code, 401)
+        err_body = resp.json()
         self.assertEqual(err_body.get("error_code"), "UNAUTHORIZED")
 
 
