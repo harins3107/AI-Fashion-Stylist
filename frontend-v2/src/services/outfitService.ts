@@ -3,6 +3,7 @@ import type { OutfitRecord } from '../types/database'
 import type { OutfitLook } from '../types/stylist'
 import type { WardrobeItem, ClothingCategory } from '../types/wardrobe'
 import { getPrivateSignedUrl } from './storageService'
+import { GARMENT_PLACEHOLDER_IMAGE } from '../data/mockData'
 
 /**
  * Maps database outfit and joined outfit_items into the OutfitLook format.
@@ -14,7 +15,7 @@ async function mapRecordToOutfitLook(record: any): Promise<OutfitLook> {
     for (const oi of record.outfit_items) {
       const w = oi.wardrobe_items
       if (w) {
-        let img = 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600'
+        let img = GARMENT_PLACEHOLDER_IMAGE
         if (w.media_assets) {
           const signed = await getPrivateSignedUrl(
             w.media_assets.bucket_name,

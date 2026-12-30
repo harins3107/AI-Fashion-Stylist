@@ -16,19 +16,56 @@ import { Button } from "../components/ui/button"
 import { Badge } from "../components/ui/badge"
 import { SectionHeading } from "../components/shared/SectionHeading"
 import { getStoredProfile } from "../services/api"
-import { INITIAL_LOOKS, INITIAL_WARDROBE_ITEMS } from "../data/mockData"
+import { useAuth } from "../context/AuthContext"
+import { getWardrobeItems } from "../services/wardrobeService"
+import { getOutfits } from "../services/outfitService"
+import { filterOutLegacyDemoLooks, filterOutLegacyDemoWardrobe } from "../data/mockData"
 import type { PersonProfile } from "../types/profile"
+import type { OutfitLook } from "../types/stylist"
 
 export const DashboardPage: React.FC = () => {
+  const { user, isAuthenticated, isConfigured } = useAuth()
   const [profile, setProfile] = useState<PersonProfile | null>(null)
-  const wardrobeCount = INITIAL_WARDROBE_ITEMS.length
-  const looksCount = INITIAL_LOOKS.length
-
+  const [wardrobeCount, setWardrobeCount] = useState<number>(() => {
+    try {
+      const stored = localStorage.getItem("ai_fashion_wardrobe_items")
+      return stored ? filterOutLegacyDemoWardrobe(JSON.parse(stored)).length : 0
+    } catch {
+      return 0
+    }
+  })
+  const [savedLooks, setSavedLooks] = useState<OutfitLook[]>(() => {
+    try {
+      const stored = localStorage.getItem("ai_fashion_saved_looks")
+      return stored ? filterOutLegacyDemoLooks(JSON.parse(stored)) : []
+    } catch {
+      return []
+    }
+  })
+  const looksCount = savedLooks.length
 
   useEffect(() => {
     const { profile: stored } = getStoredProfile()
     setProfile(stored)
   }, [])
+
+  useEffect(() => {
+    let active = true
+    async function hydrateCounts() {
+      if (!isAuthenticated || !user || !isConfigured) return
+      const [{ items, error: wErr }, { outfits, error: oErr }] = await Promise.all([
+        getWardrobeItems(user.id),
+        getOutfits(user.id),
+      ])
+      if (!active) return
+      if (!wErr) setWardrobeCount(items.length)
+      if (!oErr) setSavedLooks(outfits)
+    }
+    hydrateCounts()
+    return () => {
+      active = false
+    }
+  }, [isAuthenticated, user, isConfigured])
 
   const faceShape = profile?.face_analysis?.face_shape?.category
   const bodyProp = profile?.body_analysis?.proportion_analysis?.category
@@ -217,43 +254,71 @@ export const DashboardPage: React.FC = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {INITIAL_LOOKS.map((look) => (
-            <Card key={look.id} className="overflow-hidden border-[#E6E0D4] hover:shadow-lg transition-all group bg-white">
-              <div className="grid grid-cols-3 gap-1.5 p-3 bg-[#FAF7F1]">
-                {look.items.slice(0, 3).map((item, idx) => (
-                  <div key={idx} className="aspect-[3/4] rounded-xl overflow-hidden bg-white border border-[#E6E0D4]/80">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
+        {savedLooks.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {savedLooks.map((look) => (
+              <Card key={look.id} className="overflow-hidden border-[#E6E0D4] hover:shadow-lg transition-all group bg-white">
+                <div className="grid grid-cols-3 gap-1.5 p-3 bg-[#FAF7F1]">
+                  {look.items.slice(0, 3).map((item, idx) => (
+                    <div key={idx} className="aspect-[3/4] rounded-xl overflow-hidden bg-white border border-[#E6E0D4]/80">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                  ))}
+                </div>
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Badge variant="lavender">{look.occasion}</Badge>
+                    <span className="text-xs text-[#766E79]">• {look.season}</span>
                   </div>
-                ))}
+                  <h4 className="font-serif text-xl font-medium text-[#211D22] mb-1.5">
+                    {look.title}
+                  </h4>
+                  <p className="text-sm text-[#766E79] line-clamp-2 mb-4 leading-relaxed">
+                    {look.description}
+                  </p>
+                  <div className="flex items-center justify-between pt-3 border-t border-[#E6E0D4]/60">
+                    <span className="text-xs text-[#766E79]">{look.items.length} items styled</span>
+                    <Link to="/outfits">
+                      <Button variant="outline" size="sm">
+                        Open in Studio
+                      </Button>
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <Card className="border-dashed border-[#E6E0D4] bg-white">
+            <CardContent className="p-8 text-center space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-[#FAF7F1] border border-[#E6E0D4] flex items-center justify-center mx-auto text-[#842D40]">
+                <Bookmark className="w-5 h-5" />
               </div>
-              <CardContent className="p-6">
-                <div className="flex items-center gap-2 mb-2">
-                  <Badge variant="lavender">{look.occasion}</Badge>
-                  <span className="text-xs text-[#766E79]">• {look.season}</span>
-                </div>
-                <h4 className="font-serif text-xl font-medium text-[#211D22] mb-1.5">
-                  {look.title}
-                </h4>
-                <p className="text-sm text-[#766E79] line-clamp-2 mb-4 leading-relaxed">
-                  {look.description}
-                </p>
-                <div className="flex items-center justify-between pt-3 border-t border-[#E6E0D4]/60">
-                  <span className="text-xs text-[#766E79]">{look.items.length} items styled</span>
-                  <Link to="/outfits">
-                    <Button variant="outline" size="sm">
-                      Open in Studio
-                    </Button>
-                  </Link>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+              <h4 className="font-serif text-xl font-medium text-[#211D22]">Your Lookbook is Ready</h4>
+              <p className="text-sm text-[#766E79] max-w-md mx-auto">
+                Add your own pieces in the Digital Wardrobe and compose custom outfits in the Outfit Studio to see your saved looks here.
+              </p>
+              <div className="flex items-center justify-center gap-3 pt-2">
+                <Link to="/wardrobe">
+                  <Button variant="outline" size="sm">
+                    <Shirt className="w-4 h-4 mr-1.5" />
+                    Add Wardrobe Pieces
+                  </Button>
+                </Link>
+                <Link to="/outfits">
+                  <Button variant="burgundy" size="sm">
+                    <Palette className="w-4 h-4 mr-1.5" />
+                    Open Outfit Studio
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        )}
       </div>
 
       {/* Quick Action Dock */}

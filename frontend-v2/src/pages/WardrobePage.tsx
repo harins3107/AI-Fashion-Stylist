@@ -23,7 +23,7 @@ import { SectionHeading } from "../components/shared/SectionHeading"
 import { EmptyState } from "../components/shared/EmptyState"
 import { Modal } from "../components/ui/dialog"
 import { AiModelStatus } from "../components/shared/AiModelStatus"
-import { INITIAL_WARDROBE_ITEMS } from "../data/mockData"
+import { filterOutLegacyDemoWardrobe, GARMENT_PLACEHOLDER_IMAGE } from "../data/mockData"
 import type { ClothingCategory, WardrobeItem } from "../types/wardrobe"
 import { useAuth } from "../context/AuthContext"
 import {
@@ -55,9 +55,9 @@ export const WardrobePage: React.FC = () => {
   const [items, setItems] = useState<WardrobeItem[]>(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY)
-      return stored ? JSON.parse(stored) : INITIAL_WARDROBE_ITEMS
+      return stored ? filterOutLegacyDemoWardrobe(JSON.parse(stored)) : []
     } catch {
-      return INITIAL_WARDROBE_ITEMS
+      return []
     }
   })
 
@@ -90,7 +90,7 @@ export const WardrobePage: React.FC = () => {
     setIsLoading(true)
     const { items: dbItems, error } = await getWardrobeItems(user.id)
     setIsLoading(false)
-    if (!error && dbItems.length > 0) {
+    if (!error) {
       setItems(dbItems)
     }
   }
@@ -236,7 +236,7 @@ export const WardrobePage: React.FC = () => {
           image:
             imagePreviewUrl ||
             newItemImage.trim() ||
-            "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&auto=format&fit=crop&q=80",
+            GARMENT_PLACEHOLDER_IMAGE,
           season: ["All-Season"],
           occasions: ["Casual"],
           isFavorite: false,

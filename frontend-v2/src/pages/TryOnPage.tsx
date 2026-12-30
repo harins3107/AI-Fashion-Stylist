@@ -24,7 +24,6 @@ import { Card, CardContent, CardHeader } from "../components/ui/card"
 import { Button } from "../components/ui/button"
 import { Badge } from "../components/ui/badge"
 import { SectionHeading } from "../components/shared/SectionHeading"
-import { INITIAL_WARDROBE_ITEMS } from "../data/mockData"
 import type { WardrobeItem } from "../types/wardrobe"
 import { useAuth } from "../context/AuthContext"
 import {
@@ -63,8 +62,8 @@ export const TryOnPage: React.FC = () => {
   const [personLabel, setPersonLabel] = useState<string>("Elena — Classic Athletic")
   const personFileInputRef = useRef<HTMLInputElement>(null)
 
-  // Curated Preset Garments (FitRoom Demo Items)
-  const [wardrobeList, setWardrobeList] = useState<WardrobeItem[]>(INITIAL_WARDROBE_ITEMS)
+  // Curated Preset Garments (loaded from Try-On presets + user wardrobe)
+  const [wardrobeList, setWardrobeList] = useState<WardrobeItem[]>([])
   const [activeCategory, setActiveCategory] = useState<string>("All")
   const [searchQuery, setSearchQuery] = useState<string>("")
 

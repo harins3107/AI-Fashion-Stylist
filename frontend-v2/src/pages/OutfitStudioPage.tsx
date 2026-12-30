@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react"
+import { useNavigate } from "react-router-dom"
 import {
   Palette,
   Bookmark,
@@ -6,6 +7,7 @@ import {
   Check,
   X,
   AlertCircle,
+  Shirt,
 } from "lucide-react"
 
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card"
@@ -14,7 +16,7 @@ import { Badge } from "../components/ui/badge"
 import { SectionHeading } from "../components/shared/SectionHeading"
 import { EmptyState } from "../components/shared/EmptyState"
 import { Modal } from "../components/ui/dialog"
-import { INITIAL_LOOKS, INITIAL_WARDROBE_ITEMS } from "../data/mockData"
+import { filterOutLegacyDemoLooks, filterOutLegacyDemoWardrobe } from "../data/mockData"
 import type { ClothingCategory, WardrobeItem } from "../types/wardrobe"
 import type { OutfitLook } from "../types/stylist"
 import { useAuth } from "../context/AuthContext"
@@ -24,32 +26,29 @@ import { getOutfits, createOutfit, deleteOutfit } from "../services/outfitServic
 const STORAGE_KEY = "ai_fashion_saved_looks"
 
 export const OutfitStudioPage: React.FC = () => {
+  const navigate = useNavigate()
   const { user, isAuthenticated, isConfigured } = useAuth()
 
   const [wardrobe, setWardrobe] = useState<WardrobeItem[]>(() => {
     try {
       const stored = localStorage.getItem("ai_fashion_wardrobe_items")
-      return stored ? JSON.parse(stored) : INITIAL_WARDROBE_ITEMS
+      return stored ? filterOutLegacyDemoWardrobe(JSON.parse(stored)) : []
     } catch {
-      return INITIAL_WARDROBE_ITEMS
+      return []
     }
   })
 
   const [savedLooks, setSavedLooks] = useState<OutfitLook[]>(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY)
-      return stored ? JSON.parse(stored) : INITIAL_LOOKS
+      return stored ? filterOutLegacyDemoLooks(JSON.parse(stored)) : []
     } catch {
-      return INITIAL_LOOKS
+      return []
     }
   })
 
   // Selected items on canvas
-  const [selectedItems, setSelectedItems] = useState<WardrobeItem[]>([
-    INITIAL_WARDROBE_ITEMS[0],
-    INITIAL_WARDROBE_ITEMS[1],
-    INITIAL_WARDROBE_ITEMS[2],
-  ])
+  const [selectedItems, setSelectedItems] = useState<WardrobeItem[]>([])
 
   const [activeCategory, setActiveCategory] = useState<ClothingCategory>("All")
   const [saveModalOpen, setSaveModalOpen] = useState(false)
@@ -63,20 +62,16 @@ export const OutfitStudioPage: React.FC = () => {
   const loadSupabaseData = async () => {
     if (!isAuthenticated || !user || !isConfigured) return
 
-    const [{ items: wItems }, { outfits: dbLooks }] = await Promise.all([
+    const [{ items: wItems, error: wErr }, { outfits: dbLooks, error: oErr }] = await Promise.all([
       getWardrobeItems(user.id),
       getOutfits(user.id),
     ])
 
-    if (wItems.length > 0) {
+    if (!wErr) {
       setWardrobe(wItems)
-      // Pick first 2 items for canvas if default canvas
-      if (selectedItems.length === 0) {
-        setSelectedItems(wItems.slice(0, 2))
-      }
     }
 
-    if (dbLooks.length > 0) {
+    if (!oErr) {
       setSavedLooks(dbLooks)
     }
   }
@@ -282,41 +277,51 @@ export const OutfitStudioPage: React.FC = () => {
               </div>
             </CardHeader>
             <CardContent className="p-6">
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                {wardrobe
-                  .filter((item) => activeCategory === "All" || item.category === activeCategory)
-                  .map((item) => {
-                    const isSelected = selectedItems.some((i) => i.id === item.id)
-                    return (
-                      <div
-                        key={item.id}
-                        onClick={() => toggleSelectItem(item)}
-                        className={`group relative rounded-xl border p-2 cursor-pointer transition-all ${
-                          isSelected
-                            ? "border-[#842D40] bg-[#FAF7F1] shadow-md ring-2 ring-[#842D40]/20"
-                            : "border-[#E6E0D4] bg-white hover:border-[#842D40]/50 hover:shadow-xs"
-                        }`}
-                      >
-                        <div className="aspect-[3/4] rounded-lg overflow-hidden bg-[#FAF7F1] mb-2 relative">
-                          <img
-                            src={item.image}
-                            alt={item.name}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          />
-                          {isSelected && (
-                            <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[#842D40] text-white flex items-center justify-center shadow-sm">
-                              <Check className="w-3.5 h-3.5" />
-                            </div>
-                          )}
+              {wardrobe.length === 0 ? (
+                <EmptyState
+                  icon={Shirt}
+                  title="Your Wardrobe is Empty"
+                  description="Add your own garments in the Digital Wardrobe first to mix, match, and compose looks on this canvas."
+                  actionLabel="Add Wardrobe Pieces"
+                  onAction={() => navigate("/wardrobe")}
+                />
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                  {wardrobe
+                    .filter((item) => activeCategory === "All" || item.category === activeCategory)
+                    .map((item) => {
+                      const isSelected = selectedItems.some((i) => i.id === item.id)
+                      return (
+                        <div
+                          key={item.id}
+                          onClick={() => toggleSelectItem(item)}
+                          className={`group relative rounded-xl border p-2 cursor-pointer transition-all ${
+                            isSelected
+                              ? "border-[#842D40] bg-[#FAF7F1] shadow-md ring-2 ring-[#842D40]/20"
+                              : "border-[#E6E0D4] bg-white hover:border-[#842D40]/50 hover:shadow-xs"
+                          }`}
+                        >
+                          <div className="aspect-[3/4] rounded-lg overflow-hidden bg-[#FAF7F1] mb-2 relative">
+                            <img
+                              src={item.image}
+                              alt={item.name}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            />
+                            {isSelected && (
+                              <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[#842D40] text-white flex items-center justify-center shadow-sm">
+                                <Check className="w-3.5 h-3.5" />
+                              </div>
+                            )}
+                          </div>
+                          <h5 className="font-serif text-xs font-medium text-[#211D22] line-clamp-1">
+                            {item.name}
+                          </h5>
+                          <p className="text-[11px] text-[#766E79]">{item.category}</p>
                         </div>
-                        <h5 className="font-serif text-xs font-medium text-[#211D22] line-clamp-1">
-                          {item.name}
-                        </h5>
-                        <p className="text-[11px] text-[#766E79]">{item.category}</p>
-                      </div>
-                    )
-                  })}
-              </div>
+                      )
+                    })}
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>

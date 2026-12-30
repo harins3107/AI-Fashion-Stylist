@@ -2,12 +2,13 @@ import { supabase, isSupabaseConfigured } from '../lib/supabase'
 import type { WardrobeItemRecord } from '../types/database'
 import type { WardrobeItem, ClothingCategory } from '../types/wardrobe'
 import { getPrivateSignedUrl } from './storageService'
+import { GARMENT_PLACEHOLDER_IMAGE } from '../data/mockData'
 
 /**
  * Maps a database record to the UI WardrobeItem interface.
  */
 async function mapRecordToWardrobeItem(record: any): Promise<WardrobeItem> {
-  let imageUrl = 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600'
+  let imageUrl = GARMENT_PLACEHOLDER_IMAGE
 
   if (record.media_assets) {
     const signed = await getPrivateSignedUrl(
