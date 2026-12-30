@@ -168,15 +168,15 @@ class TestColorRecommendationEngine(unittest.TestCase):
         self.assertGreater(rf_r2, 0.90, "Random Forest R² should be high on parametric rules")
 
     def test_10_old_fixed_palette_removed_from_production(self):
-        """Verify SkinTonePage no longer references the hardcoded PALETTES dictionary."""
-        skin_tone_page_path = PROJECT_ROOT / "frontend-v2" / "src" / "pages" / "SkinTonePage.tsx"
-        content = skin_tone_page_path.read_text(encoding="utf-8")
+        """Verify AnalysisPage (unified skin-tone studio) no longer references the hardcoded PALETTES dictionary."""
+        analysis_page_path = PROJECT_ROOT / "frontend-v2" / "src" / "pages" / "AnalysisPage.tsx"
+        content = analysis_page_path.read_text(encoding="utf-8")
 
         # Confirm PALETTES dictionary definition is removed
         self.assertNotIn("const PALETTES:", content)
         self.assertNotIn("Warm Autumn & Golden Spring", content)
-        # Confirm it references skinToneResult?.palette
-        self.assertIn("skinToneResult?.palette", content)
+        # Confirm it renders dynamic palette from skin-tone analysis result
+        self.assertIn("activeSkinTone?.palette", content)
 
 
 if __name__ == "__main__":

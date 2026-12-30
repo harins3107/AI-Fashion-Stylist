@@ -12,7 +12,6 @@ import {
   Wand2,
   Settings,
   LogOut,
-  Sun,
 } from "lucide-react"
 import { cn } from "../../lib/utils"
 import { useAuth } from "../../context/AuthContext"
@@ -21,7 +20,6 @@ export const NAV_ITEMS = [
   { name: "Dashboard", path: "/", icon: LayoutDashboard },
   { name: "My Style", path: "/my-style", icon: Sparkles },
   { name: "Analysis Studio", path: "/analysis", icon: Camera },
-  { name: "Skin Tone Studio", path: "/skin-tone", icon: Sun },
   { name: "Wardrobe", path: "/wardrobe", icon: Shirt },
   { name: "AI Stylist", path: "/stylist", icon: MessageSquareHeart },
   { name: "Outfit Studio", path: "/outfits", icon: Palette },

@@ -143,15 +143,9 @@ export const MyStylePage: React.FC = () => {
               Refresh
             </Button>
             <Link to="/analysis">
-              <Button variant="outline" size="sm" className="border-[#E6E0D4] text-[#211D22] text-xs h-9 gap-1.5">
-                <Camera className="w-3.5 h-3.5" />
-                {hasFace || hasBody ? "Update Face/Body" : "Run Proportion Scan"}
-              </Button>
-            </Link>
-            <Link to="/skin-tone">
               <Button variant="burgundy" size="sm" className="text-xs h-9 gap-1.5">
-                <Sun className="w-3.5 h-3.5" />
-                {hasSkin ? "Update Skin Tone" : "Analyze Skin Tone"}
+                <Camera className="w-3.5 h-3.5" />
+                {hasFace || hasBody || hasSkin ? "Update Analysis" : "Run Analysis Scan"}
               </Button>
             </Link>
           </div>
@@ -467,7 +461,7 @@ export const MyStylePage: React.FC = () => {
                       )}
                     </div>
 
-                    <Link to="/skin-tone" className="shrink-0">
+                    <Link to="/analysis" className="shrink-0">
                       <Button variant="outline" size="sm" className="border-[#E6E0D4] text-xs h-8">
                         Re-run Studio Scan
                       </Button>
@@ -651,13 +645,13 @@ export const MyStylePage: React.FC = () => {
                       Skin Tone & Colorimetry Not Yet Analyzed
                     </h4>
                     <p className="text-xs text-[#766E79] leading-relaxed">
-                      You haven't run a visible skin-tone analysis yet. Upload a portrait in the Skin Tone Studio to calculate your objective CIELAB colorimetry and unlock your tailored seasonal fashion palette.
+                      You haven't run a visible skin-tone analysis yet. Upload a face portrait in the Analysis Studio to calculate your facial geometry, objective CIELAB colorimetry, and tailored fashion palette together.
                     </p>
                   </div>
-                  <Link to="/skin-tone">
+                  <Link to="/analysis">
                     <Button variant="burgundy" size="sm" className="text-xs gap-1.5 shadow-xs">
                       <Sparkles className="w-3.5 h-3.5" />
-                      Open Skin Tone Studio
+                      Open Analysis Studio
                     </Button>
                   </Link>
                 </div>

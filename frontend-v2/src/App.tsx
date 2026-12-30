@@ -5,7 +5,6 @@ import { AppShell } from "./components/layout/AppShell"
 import { DashboardPage } from "./pages/DashboardPage"
 import { MyStylePage } from "./pages/MyStylePage"
 import { AnalysisPage } from "./pages/AnalysisPage"
-import { SkinTonePage } from "./pages/SkinTonePage"
 import { WardrobePage } from "./pages/WardrobePage"
 import { StylistPage } from "./pages/StylistPage"
 import { OutfitStudioPage } from "./pages/OutfitStudioPage"
@@ -30,7 +29,7 @@ export const App: React.FC = () => {
             <Route index element={<DashboardPage />} />
             <Route path="my-style" element={<MyStylePage />} />
             <Route path="analysis" element={<AnalysisPage />} />
-            <Route path="skin-tone" element={<SkinTonePage />} />
+            <Route path="skin-tone" element={<Navigate to="/analysis" replace />} />
             <Route path="wardrobe" element={<WardrobePage />} />
             <Route path="stylist" element={<StylistPage />} />
             <Route path="outfits" element={<OutfitStudioPage />} />
