@@ -1,10 +1,18 @@
 import { supabase, isSupabaseConfigured } from "../lib/supabase"
-import type { ShoppingProductItem, ShoppingProviderStatus, ShoppingFilterState } from "../types/shopping"
+import type {
+  ShoppingProductItem,
+  ShoppingProviderStatus,
+  ShoppingFilterState,
+  RetailerSearchStatus,
+  ParsedShoppingFilters,
+  ShoppingSearchMetadata,
+} from "../types/shopping"
 import { createWardrobeItem } from "./wardrobeService"
 import { getUserPreferences } from "./profileService"
 import { getUserStyleProfileRecords } from "./analysisService"
 
-const API_BASE_URL = "http://localhost:5000"
+// Use Vite proxy (/api -> http://127.0.0.1:5000) or configured VITE_API_URL
+const API_BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "")
 
 export interface UserShoppingProfileContext {
   user_id?: string
@@ -21,6 +29,16 @@ export interface UserShoppingProfileContext {
   fit_preferences?: string[]
   budget_tier?: string
   wardrobe_categories?: string[]
+}
+
+export interface ShoppingSearchResult {
+  products: ShoppingProductItem[]
+  provider: ShoppingProviderStatus | null
+  retailerStatuses: RetailerSearchStatus[]
+  parsedFilters: ParsedShoppingFilters | null
+  searchMetadata: ShoppingSearchMetadata | null
+  searchDurationMs: number | null
+  error: Error | null
 }
 
 /**
@@ -57,17 +75,13 @@ export async function getShoppingConfig(): Promise<{
 }
 
 /**
- * Execute profile-aware shopping product search.
+ * Execute profile-aware multi-retailer shopping product search.
  */
 export async function searchShoppingProducts(
   filters: ShoppingFilterState,
   userContext?: UserShoppingProfileContext | null,
   authToken?: string | null
-): Promise<{
-  products: ShoppingProductItem[]
-  provider: ShoppingProviderStatus | null
-  error: Error | null
-}> {
+): Promise<ShoppingSearchResult> {
   try {
     const headers: Record<string, string> = {
       "Content-Type": "application/json",
@@ -76,10 +90,18 @@ export async function searchShoppingProducts(
       headers["Authorization"] = `Bearer ${authToken}`
     }
 
+    const selectedRetailers =
+      filters.retailers && filters.retailers.length > 0
+        ? filters.retailers
+        : filters.retailer_id && filters.retailer_id !== "all"
+        ? [filters.retailer_id]
+        : []
+
     const payload = {
       query: filters.query.trim() || undefined,
       category: filters.category.toLowerCase(),
-      retailer_id: filters.retailer_id.toLowerCase(),
+      retailer_id: selectedRetailers.length === 1 ? selectedRetailers[0] : "all",
+      retailers: selectedRetailers.length > 0 ? selectedRetailers : undefined,
       color: filters.color !== "all" ? filters.color : undefined,
       min_price: filters.min_price,
       max_price: filters.max_price,
@@ -93,30 +115,63 @@ export async function searchShoppingProducts(
     })
 
     const contentType = res.headers.get("content-type") || ""
+    const jsonData = contentType.includes("application/json")
+      ? await res.json().catch(() => null)
+      : null
 
     if (!res.ok) {
-      if (contentType.includes("application/json")) {
-        const errJson = await res.json().catch(() => null)
-        throw new Error(errJson?.error || `Search failed (HTTP ${res.status})`)
+      const msg =
+        jsonData?.error ||
+        `Shopping backend error (HTTP ${res.status}). Check server and provider status.`
+      return {
+        products: jsonData?.products || [],
+        provider: jsonData?.provider || null,
+        retailerStatuses: jsonData?.retailer_statuses || [],
+        parsedFilters: jsonData?.parsed_filters || null,
+        searchMetadata: jsonData?.search_metadata || null,
+        searchDurationMs: jsonData?.search_duration_ms ?? null,
+        error: new Error(msg),
       }
-      throw new Error(`Shopping backend error (HTTP ${res.status}). Check server status.`)
     }
 
-    if (!contentType.includes("application/json")) {
-      throw new Error(`Invalid response format from search endpoint (expected JSON, received ${contentType}).`)
+    if (!jsonData) {
+      throw new Error(
+        `Invalid response format from search endpoint (expected JSON, received ${contentType}).`
+      )
     }
 
-    const data = await res.json()
-    if (!data.ok) throw new Error(data.error || "Search returned an error")
+    if (!jsonData.ok) {
+      return {
+        products: jsonData.products || [],
+        provider: jsonData.provider || null,
+        retailerStatuses: jsonData.retailer_statuses || [],
+        parsedFilters: jsonData.parsed_filters || null,
+        searchMetadata: jsonData.search_metadata || null,
+        searchDurationMs: jsonData.search_duration_ms ?? null,
+        error: new Error(jsonData.error || "Search returned an error"),
+      }
+    }
 
     return {
-      products: data.products || [],
-      provider: data.provider || null,
+      products: jsonData.products || [],
+      provider: jsonData.provider || null,
+      retailerStatuses: jsonData.retailer_statuses || [],
+      parsedFilters: jsonData.parsed_filters || null,
+      searchMetadata: jsonData.search_metadata || null,
+      searchDurationMs: jsonData.search_duration_ms ?? null,
       error: null,
     }
   } catch (err: any) {
     console.error("Error searching shopping products:", err)
-    return { products: [], provider: null, error: err }
+    return {
+      products: [],
+      provider: null,
+      retailerStatuses: [],
+      parsedFilters: null,
+      searchMetadata: null,
+      searchDurationMs: null,
+      error: err instanceof Error ? err : new Error(String(err)),
+    }
   }
 }
 
@@ -170,14 +225,15 @@ export async function fetchUserShoppingProfileContext(
       }
     }
 
-    // Fetch user's existing wardrobe categories for coordination
     const { data: wardrobeData } = await supabase
       .from("wardrobe_items")
       .select("category")
       .eq("user_id", userId)
 
     if (wardrobeData && Array.isArray(wardrobeData)) {
-      const uniqueCats = Array.from(new Set(wardrobeData.map((w) => (w.category || "").toLowerCase()).filter(Boolean)))
+      const uniqueCats = Array.from(
+        new Set(wardrobeData.map((w) => (w.category || "").toLowerCase()).filter(Boolean))
+      )
       ctx.wardrobe_categories = uniqueCats
     }
 
@@ -198,16 +254,18 @@ export async function saveShoppingProductToWardrobe(
   try {
     const { item, error } = await createWardrobeItem(userId, {
       name: product.title,
-      category: product.category,
-      brand: product.brand,
+      category: product.category || "tops",
+      brand: product.brand || product.retailer,
       description: product.description || undefined,
-      colors: [product.color],
+      colors: product.color ? [product.color] : [],
       isFavorite: false,
       purchaseInfo: {
         price: product.price,
         formatted_price: product.formatted_price,
         retailer: product.retailer,
+        retailer_id: product.retailer_id,
         product_url: product.product_url,
+        image_url: product.image_url || undefined,
         source: "shopping_studio",
         saved_at: new Date().toISOString(),
       },
@@ -234,17 +292,18 @@ export async function saveShoppingProductToOutfit(
   }
 
   try {
-    // 1. Create a wardrobe item for the product
     const { item, error: wardrobeErr } = await createWardrobeItem(userId, {
       name: product.title,
-      category: product.category,
-      brand: product.brand,
-      colors: [product.color],
+      category: product.category || "tops",
+      brand: product.brand || product.retailer,
+      colors: product.color ? [product.color] : [],
       purchaseInfo: {
         price: product.price,
         formatted_price: product.formatted_price,
         retailer: product.retailer,
+        retailer_id: product.retailer_id,
         product_url: product.product_url,
+        image_url: product.image_url || undefined,
         source: "shopping_studio_outfit",
       },
     })
@@ -253,11 +312,10 @@ export async function saveShoppingProductToOutfit(
       throw wardrobeErr || new Error("Failed to create wardrobe item for outfit.")
     }
 
-    // 2. Link into public.outfit_items
     const { error: linkErr } = await supabase.from("outfit_items").insert({
       outfit_id: outfitId,
       wardrobe_item_id: item.id,
-      role: product.category,
+      role: product.category || "tops",
     })
 
     if (linkErr) throw linkErr

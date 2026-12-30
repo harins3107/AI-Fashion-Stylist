@@ -11,6 +11,7 @@ import { StylistPage } from "./pages/StylistPage"
 import { OutfitStudioPage } from "./pages/OutfitStudioPage"
 import { TryOnPage } from "./pages/TryOnPage"
 import { ShoppingPage } from "./pages/ShoppingPage"
+import { MatchOutfitPage } from "./pages/MatchOutfitPage"
 import { SettingsPage } from "./pages/SettingsPage"
 import { LoginPage } from "./pages/LoginPage"
 import { SignUpPage } from "./pages/SignUpPage"
@@ -35,6 +36,7 @@ export const App: React.FC = () => {
             <Route path="outfits" element={<OutfitStudioPage />} />
             <Route path="try-on" element={<TryOnPage />} />
             <Route path="shopping" element={<ShoppingPage />} />
+            <Route path="match-outfit" element={<MatchOutfitPage />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>

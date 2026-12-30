@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react"
+import { Link, useNavigate } from "react-router-dom"
 import {
   Shirt,
+  Wand2,
   Plus,
   Search,
   Heart,
@@ -47,6 +49,7 @@ const CATEGORIES: ClothingCategory[] = [
 const STORAGE_KEY = "ai_fashion_wardrobe_items"
 
 export const WardrobePage: React.FC = () => {
+  const navigate = useNavigate()
   const { user, session, isAuthenticated, isConfigured } = useAuth()
 
   const [items, setItems] = useState<WardrobeItem[]>(() => {
@@ -293,6 +296,12 @@ export const WardrobePage: React.FC = () => {
         action={
           <div className="flex items-center gap-3">
             <AiModelStatus compact />
+            <Link to="/match-outfit">
+              <Button variant="outline" size="sm">
+                <Wand2 className="w-4 h-4 mr-1.5 text-[#842D40]" />
+                Match My Outfit
+              </Button>
+            </Link>
             <Button variant="burgundy" onClick={() => setAddItemModalOpen(true)}>
               <Plus className="w-4 h-4 mr-1.5" />
               Add Garment
@@ -453,15 +462,29 @@ export const WardrobePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-[#E6E0D4]">
-              <Button
-                variant={selectedItem.isFavorite ? "lavender" : "outline"}
-                size="sm"
-                onClick={(e) => toggleFavorite(selectedItem.id, e)}
-              >
-                <Heart className={`w-4 h-4 mr-1.5 ${selectedItem.isFavorite ? "fill-current" : ""}`} />
-                {selectedItem.isFavorite ? "In Favorites" : "Add to Favorites"}
-              </Button>
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-[#E6E0D4]">
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="burgundy"
+                  size="sm"
+                  onClick={() => {
+                    const chosen = selectedItem
+                    setSelectedItem(null)
+                    navigate("/match-outfit", { state: { preselectedWardrobeItem: chosen } })
+                  }}
+                >
+                  <Wand2 className="w-3.5 h-3.5 mr-1.5" />
+                  Match This Piece
+                </Button>
+                <Button
+                  variant={selectedItem.isFavorite ? "lavender" : "outline"}
+                  size="sm"
+                  onClick={(e) => toggleFavorite(selectedItem.id, e)}
+                >
+                  <Heart className={`w-4 h-4 mr-1.5 ${selectedItem.isFavorite ? "fill-current" : ""}`} />
+                  {selectedItem.isFavorite ? "In Favorites" : "Add to Favorites"}
+                </Button>
+              </div>
               <Button
                 variant="ghost"
                 size="sm"

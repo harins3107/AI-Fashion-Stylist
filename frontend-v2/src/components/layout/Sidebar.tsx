@@ -9,6 +9,7 @@ import {
   Palette,
   Eye,
   ShoppingBag,
+  Wand2,
   Settings,
   LogOut,
   Sun,
@@ -26,6 +27,7 @@ export const NAV_ITEMS = [
   { name: "Outfit Studio", path: "/outfits", icon: Palette },
   { name: "Virtual Try-On", path: "/try-on", icon: Eye },
   { name: "Shopping", path: "/shopping", icon: ShoppingBag },
+  { name: "Match My Outfit", path: "/match-outfit", icon: Wand2 },
   { name: "Settings", path: "/settings", icon: Settings },
 ]
 
