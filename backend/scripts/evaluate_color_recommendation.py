@@ -25,25 +25,16 @@ from backend.analysis.color_recommender import (
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 REPORTS_DIR = PROJECT_ROOT / "reports" / "color_recommendation"
-BACKEND_REPORTS_DIR = PROJECT_ROOT / "backend" / "reports" / "color_recommendation"
 
 
 def run_evaluation_and_export():
     print("=== Step 1: Training & Evaluating ML Color Recommender ===")
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    BACKEND_REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
     metrics = train_and_evaluate_recommender_model(output_dir=REPORTS_DIR, random_seed=42)
     print(f"Dataset Size: {metrics['dataset_size_total']} pairs ({metrics['train_samples']} train, {metrics['test_samples']} test)")
     print(f"Baseline Mean RMSE: {metrics['metrics']['baseline_mean_predictor']['rmse']} | R²: {metrics['metrics']['baseline_mean_predictor']['r2']}")
     print(f"Random Forest RMSE: {metrics['metrics']['random_forest_regressor']['rmse']} | R²: {metrics['metrics']['random_forest_regressor']['r2']}")
-
-    # Copy files to backend/reports/color_recommendation as well
-    for filename in ["training_dataset.csv", "test_predictions.csv", "evaluation_metrics.json", "model_metadata.json"]:
-        src = REPORTS_DIR / filename
-        dst = BACKEND_REPORTS_DIR / filename
-        if src.exists():
-            dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
 
     print("\n=== Step 2: Generating Palette Examples Across Diverse Profiles ===")
     test_profiles = [
@@ -159,15 +150,14 @@ def run_evaluation_and_export():
             })
 
     # Export palette_examples.csv
-    for target_dir in [REPORTS_DIR, BACKEND_REPORTS_DIR]:
-        with open(target_dir / "palette_examples.csv", "w", newline="", encoding="utf-8") as f:
-            fieldnames = [
-                "profile_name", "skin_L", "skin_a", "skin_b", "ita_deg", "undertone",
-                "palette_label", "color_role", "color_name", "color_hex", "suitability_score", "explanation"
-            ]
-            writer = csv.DictWriter(f, fieldnames=fieldnames)
-            writer.writeheader()
-            writer.writerows(palette_rows)
+    with open(REPORTS_DIR / "palette_examples.csv", "w", newline="", encoding="utf-8") as f:
+        fieldnames = [
+            "profile_name", "skin_L", "skin_a", "skin_b", "ita_deg", "undertone",
+            "palette_label", "color_role", "color_name", "color_hex", "suitability_score", "explanation"
+        ]
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(palette_rows)
 
     print("\n=== Step 3: Writing Comprehensive COLOR_ENGINE_REPORT.md ===")
     template = """# Data-Driven Fashion Colour Recommendation Engine — Comprehensive Report
@@ -275,11 +265,10 @@ Notice that:
     )
 
 
-    for target_dir in [REPORTS_DIR, BACKEND_REPORTS_DIR]:
-        with open(target_dir / "COLOR_ENGINE_REPORT.md", "w", encoding="utf-8") as f:
-            f.write(report_content)
+    with open(REPORTS_DIR / "COLOR_ENGINE_REPORT.md", "w", encoding="utf-8") as f:
+        f.write(report_content)
 
-    print(f"\nAll artifacts successfully exported to:\n- {REPORTS_DIR}\n- {BACKEND_REPORTS_DIR}")
+    print(f"\nAll artifacts successfully exported to:\n- {REPORTS_DIR}")
 
 
 if __name__ == "__main__":

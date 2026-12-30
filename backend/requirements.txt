@@ -1,5 +1,19 @@
-# Person Scanning + Person Analysis — Stage 2+
+# AI Fashion Stylist Backend Dependencies
 # Python 3.11 recommended
+
+# Web API & Validation (FastAPI)
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+python-dotenv>=1.0.1
+
+# Official Google Gemini AI SDK
+google-genai>=2.30.1
+
+# HTTP & Async Networking
+httpx>=0.28.0
+
+# Computer Vision, Personal Analysis & Virtual Try-On
 ultralytics>=8.3.0
 opencv-python>=4.8.0
 numpy>=1.24.0
@@ -7,7 +21,3 @@ pillow>=10.0.0
 mediapipe>=0.10.14
 scikit-learn>=1.3.0
 joblib>=1.3.0
-diffusers>=0.30.0
-transformers>=4.40.0
-accelerate>=0.30.0
-huggingface_hub>=0.23.0
