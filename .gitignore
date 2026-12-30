@@ -17,6 +17,7 @@ frontend-v2/dist/
 # Large / generated runtime artifacts & downloaded pretrained weights
 backend/models/*.pt
 !backend/models/face_shape_mlp.pt
+!backend/models/aesthera_fashion_adapter.pt
 backend/models/*.task
 backend/output/
 backend/output_test/

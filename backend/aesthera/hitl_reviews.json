@@ -1,0 +1,194 @@
+{
+  "version": "aesthera_hitl_reviews_v3",
+  "description": "Human-in-the-Loop (HITL) review feedback and hard fashion test cases ingested into AESTHERAFashionAdapter v3 training to eliminate sportswear bias on business formal wear, burgundy-as-black confusion, checked-top hallucinations, and improve Indian ethnic + jewellery recognition.",
+  "reviews": [
+    {
+      "id": "hitl_01",
+      "issue": "Business formal black tailored trousers + blazer misclassified as sports/athletic wear",
+      "prompt": "women black business formal tailored blazer suit jacket minimalist office power dressing",
+      "category": "outerwear",
+      "pattern": "solid",
+      "gender": "women",
+      "usage": "formal",
+      "is_indian": false
+    },
+    {
+      "id": "hitl_02",
+      "issue": "Business formal high-waist black trousers misclassified as activewear/sports",
+      "prompt": "women black high waist tailored formal office trousers straight fit power dressing",
+      "category": "trousers",
+      "pattern": "solid",
+      "gender": "women",
+      "usage": "formal",
+      "is_indian": false
+    },
+    {
+      "id": "hitl_03",
+      "issue": "Solid black formal blouse/shirt confused with checked/plaid shirts",
+      "prompt": "women solid black formal button down office shirt silk satin minimalist blouse",
+      "category": "blouse_top",
+      "pattern": "solid",
+      "gender": "women",
+      "usage": "formal",
+      "is_indian": false
+    },
+    {
+      "id": "hitl_04",
+      "issue": "Solid burgundy formal blouse & trousers misclassified as black or casual",
+      "prompt": "women solid burgundy wine maroon formal tailored blouse shirt office wear",
+      "category": "blouse_top",
+      "pattern": "solid",
+      "gender": "women",
+      "usage": "formal",
+      "is_indian": false
+    },
+    {
+      "id": "hitl_05",
+      "issue": "Burgundy structured blazer for power dressing",
+      "prompt": "women solid burgundy wine tailored formal blazer coat office wear",
+      "category": "outerwear",
+      "pattern": "solid",
+      "gender": "women",
+      "usage": "formal",
+      "is_indian": false
+    },
+    {
+      "id": "hitl_06",
+      "issue": "Navy blue formal trousers and shirt business ensemble",
+      "prompt": "women solid navy blue tailored formal office trousers workwear pants",
+      "category": "trousers",
+      "pattern": "solid",
+      "gender": "women",
+      "usage": "formal",
+      "is_indian": false
+    },
+    {
+      "id": "hitl_07",
+      "issue": "Men's dark charcoal/black formal suit blazer and dress shirt",
+      "prompt": "men solid black charcoal formal suit blazer tailored office jacket",
+      "category": "outerwear",
+      "pattern": "solid",
+      "gender": "men",
+      "usage": "formal",
+      "is_indian": false
+    },
+    {
+      "id": "hitl_08",
+      "issue": "Men's crisp white/navy solid formal shirt",
+      "prompt": "men solid white navy blue collared formal dress shirt office wear",
+      "category": "shirt",
+      "pattern": "solid",
+      "gender": "men",
+      "usage": "formal",
+      "is_indian": false
+    },
+    {
+      "id": "hitl_09",
+      "issue": "Camel/beige festive Indian kurta set with dupatta",
+      "prompt": "women beige camel gold festive Indian kurta set salwar suit ethnic wear",
+      "category": "kurta_set",
+      "pattern": "printed_floral",
+      "gender": "women",
+      "usage": "ethnic",
+      "is_indian": true
+    },
+    {
+      "id": "hitl_10",
+      "issue": "Burgundy/maroon embroidered silk Indian saree",
+      "prompt": "women burgundy maroon silk festive traditional Indian saree with zari border",
+      "category": "saree",
+      "pattern": "printed_floral",
+      "gender": "women",
+      "usage": "ethnic",
+      "is_indian": true
+    },
+    {
+      "id": "hitl_11",
+      "issue": "Embroidered ethnic kurta/kurti tunic",
+      "prompt": "women festive embroidered Indian kurta kurti traditional wear",
+      "category": "kurta",
+      "pattern": "printed_floral",
+      "gender": "women",
+      "usage": "ethnic",
+      "is_indian": true
+    },
+    {
+      "id": "hitl_12",
+      "issue": "Indian ethnic dupatta stole",
+      "prompt": "women silk embroidered festive Indian dupatta ethnic stole",
+      "category": "dupatta",
+      "pattern": "printed_floral",
+      "gender": "women",
+      "usage": "ethnic",
+      "is_indian": true
+    },
+    {
+      "id": "hitl_13",
+      "issue": "Minimalist gold/silver formal jewellery earrings & necklace",
+      "prompt": "women minimalist gold hoop earrings delicate pendant necklace formal office jewellery",
+      "category": "jewellery",
+      "pattern": "solid",
+      "gender": "women",
+      "usage": "formal",
+      "is_indian": false
+    },
+    {
+      "id": "hitl_14",
+      "issue": "Indian festive jhumka earrings and bangles jewellery",
+      "prompt": "women Indian traditional gold jhumka earrings ethnic bridal jewellery set bangles",
+      "category": "jewellery",
+      "pattern": "solid",
+      "gender": "women",
+      "usage": "ethnic",
+      "is_indian": true
+    },
+    {
+      "id": "hitl_15",
+      "issue": "Formal pointed pumps / block heels / loafers for office",
+      "prompt": "women black burgundy brown formal pointed toe pumps loafers block heels office shoes",
+      "category": "heels_flats",
+      "pattern": "solid",
+      "gender": "women",
+      "usage": "formal",
+      "is_indian": false
+    },
+    {
+      "id": "hitl_16",
+      "issue": "Structured formal leather tote / handbag",
+      "prompt": "women structured black burgundy leather tote handbag formal office bag",
+      "category": "bag",
+      "pattern": "solid",
+      "gender": "women",
+      "usage": "formal",
+      "is_indian": false
+    },
+    {
+      "id": "hitl_17",
+      "issue": "True sportswear contrast anchor (athletic gym wear)",
+      "prompt": "athletic running gym jersey activewear sports track shorts workout clothes",
+      "category": "tshirt",
+      "pattern": "solid",
+      "gender": "unisex",
+      "usage": "sports",
+      "is_indian": false
+    },
+    {
+      "id": "hitl_18",
+      "issue": "True checked plaid shirt contrast anchor",
+      "prompt": "casual checked plaid gingham flannel cotton shirt",
+      "category": "shirt",
+      "pattern": "checked",
+      "gender": "unisex",
+      "usage": "casual",
+      "is_indian": false
+    }
+  ],
+  "colour_test_cases": [
+    {"name": "deep_burgundy", "rgb": [96, 22, 38], "expected": ["burgundy", "maroon"]},
+    {"name": "dark_wine", "rgb": [72, 18, 30], "expected": ["burgundy", "maroon", "plum"]},
+    {"name": "shadowed_burgundy_folds", "rgb_mix": [[30, 12, 16], [104, 24, 40]], "expected": ["burgundy", "maroon"]},
+    {"name": "true_jet_black", "rgb": [20, 20, 22], "expected": ["black"]},
+    {"name": "dark_navy_formal", "rgb": [26, 38, 82], "expected": ["navy"]},
+    {"name": "chocolate_brown", "rgb": [86, 52, 34], "expected": ["brown"]}
+  ]
+}

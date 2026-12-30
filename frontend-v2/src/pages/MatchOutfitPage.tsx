@@ -56,6 +56,20 @@ import {
   generateMatchRecommendations,
   submitMatchFeedback,
 } from "../services/matchingService"
+import {
+  analyzeAestheraLook,
+  getAestheraFeedbackProfile,
+  recommendAestheraOutfits,
+  resetAestheraFeedback,
+  submitAestheraFeedback,
+  type AestheraDetectedPiece,
+  type AestheraHitlSuggestion,
+  type AestheraHitlTuningProfile,
+  type AestheraLookSummary,
+  type AestheraMatchVerification,
+  type AestheraOutfitExplanation,
+  type AestheraProductMatch,
+} from "../services/aestheraService"
 import type { WardrobeItem } from "../types/wardrobe"
 import type { ShoppingProductItem } from "../types/shopping"
 import type { OutfitLook } from "../types/stylist"
@@ -86,13 +100,20 @@ const DETECTED_CATEGORY_GROUPS = [
   {
     group: "Western & Everyday Wear",
     options: [
-      { value: "top", label: "Top / Shirt / Blouse" },
+      { value: "blouse_top", label: "Blouse / Stylish Top" },
+      { value: "shirt", label: "Tailored / Formal Shirt" },
+      { value: "tshirt", label: "T-Shirt / Tee" },
+      { value: "sweater_knit", label: "Sweater / Knit Top" },
+      { value: "outerwear", label: "Blazer / Jacket / Coat" },
       { value: "dress", label: "Dress" },
-      { value: "trousers", label: "Trousers / Jeans" },
+      { value: "trousers", label: "Trousers / Pants" },
+      { value: "jeans", label: "Denim Jeans" },
       { value: "skirt", label: "Skirt" },
-      { value: "outerwear", label: "Jacket / Blazer / Coat" },
-      { value: "shoes", label: "Shoes / Footwear" },
+      { value: "heels_flats", label: "Heels / Flats / Sandals" },
+      { value: "casual_shoes", label: "Sneakers / Casual Shoes" },
       { value: "bag", label: "Bag / Clutch" },
+      { value: "jewellery", label: "Jewellery / Earrings / Necklace" },
+      { value: "accessories", label: "Belt / Watch / Accessories" },
     ],
   },
 ]
@@ -187,10 +208,19 @@ const PROGRESS_STAGES = [
 
 // ── Qualitative Match Labeling (AESTHÉRA Section 12: never raw % on cards) ────
 
-function getQualitativeMatchLabel(score: number): {
+function getQualitativeMatchLabel(
+  score: number,
+  explicitLabel?: string
+): {
   label: string
   badgeClass: string
 } {
+  if (explicitLabel) {
+    if (explicitLabel === "Close Match") return { label: explicitLabel, badgeClass: "bg-[#842D40] text-white" }
+    if (explicitLabel === "Strong Match") return { label: explicitLabel, badgeClass: "bg-[#211D22] text-white" }
+    if (explicitLabel === "Good Match") return { label: explicitLabel, badgeClass: "bg-[#4F3C88] text-white" }
+    return { label: explicitLabel, badgeClass: "bg-[#766E79] text-white" }
+  }
   if (score >= 82) {
     return { label: "Close Match", badgeClass: "bg-[#842D40] text-white" }
   }
@@ -226,10 +256,12 @@ function getNumericPrice(rec: MatchedProductRecommendation): number {
 }
 
 function scoreForYourVersion(rec: MatchedProductRecommendation): number {
-  // Mirrors AESTHÉRA: 0.7 * visual/closest + 0.3 * preference/profile alignment
+  // Use backend AESTHÉRA `yours` score directly when available (already blends visual + preferred colours + palette + style)
+  if (typeof rec.breakdown?.personal_preference_score === "number") {
+    return rec.breakdown.personal_preference_score
+  }
   const closest = rec.compatibility_score || 0
   const pref =
-    rec.breakdown?.personal_preference_score ??
     ((rec.breakdown?.user_preferences ?? closest) + (rec.breakdown?.personal_profile_fit ?? closest)) / 2
   return 0.7 * closest + 0.3 * pref
 }
@@ -340,7 +372,28 @@ export const MatchOutfitPage: React.FC = () => {
   })
   const [selectedWardrobeItem, setSelectedWardrobeItem] = useState<WardrobeItem | null>(null)
 
-  // Step 2: Editable Detected Piece & Aesthetic Tags (AESTHÉRA Step 2)
+  // Step 2: Editable Detected Piece(s) & Aesthetic Tags (AESTHÉRA SegFormer + FashionSigLIP + Kaggle Adapter)
+  const [aestheraLookId, setAestheraLookId] = useState<string>("")
+  const [aestheraItems, setAestheraItems] = useState<AestheraDetectedPiece[]>([])
+  const [aestheraLookSummary, setAestheraLookSummary] = useState<AestheraLookSummary | null>(null)
+  const [aestheraModelsUsed, setAestheraModelsUsed] = useState<{ segmenter: string; backbone: string; adapter: string } | null>(null)
+  const [aestheraCategoryOverrides, setAestheraCategoryOverrides] = useState<Record<string, string>>({})
+  const [aestheraTagOverrides, setAestheraTagOverrides] = useState<Record<string, Record<string, string>>>({})
+  const [aiExplanation, setAiExplanation] = useState<AestheraOutfitExplanation | null>(null)
+  const [verificationMap, setVerificationMap] = useState<Record<string, AestheraMatchVerification>>({})
+  const [matchLabelMap, setMatchLabelMap] = useState<Record<string, string>>({})
+  const [hitlSuggestions, setHitlSuggestions] = useState<AestheraHitlSuggestion[]>([])
+  const [hitlTuningProfile, setHitlTuningProfile] = useState<AestheraHitlTuningProfile | null>(null)
+  const [verificationSummary, setVerificationSummary] = useState<{
+    total_compared: number
+    verified_matches: number
+    partial_matches: number
+    retailers_checked: string[]
+    added_companions?: string[]
+    applied_preferred_colors?: string[]
+    applied_palette_colors?: string[]
+  } | null>(null)
+
   const [garmentAnalysis, setGarmentAnalysis] = useState<GarmentAnalysis | null>(null)
   const [editedCategory, setEditedCategory] = useState<string>("")
   const [editedColor, setEditedColor] = useState<string>("")
@@ -435,10 +488,12 @@ export const MatchOutfitPage: React.FC = () => {
     }
   }, [location.state])
 
-  // Load user wardrobe, profile context, and outfits
+  // Load user wardrobe, profile context, outfits, and persistent AESTHÉRA HITL review profile
   useEffect(() => {
     let active = true
     async function hydrateUserData() {
+      const fbProf = await getAestheraFeedbackProfile(user?.id)
+      if (active && fbProf) setHitlTuningProfile(fbProf)
       if (!isAuthenticated || !user) return
       const [{ context }, { outfits }, { items, error: wErr }] = await Promise.all([
         fetchUserShoppingProfileContext(user.id),
@@ -538,7 +593,19 @@ export const MatchOutfitPage: React.FC = () => {
     setErrorMessage(null)
     setNoticeMessage(null)
     setSelectedWardrobeItem(null)
+    setGarmentAnalysis(null)
     setMatchResult(null)
+    setAestheraLookId("")
+    setAestheraItems([])
+    setAestheraLookSummary(null)
+    setAestheraModelsUsed(null)
+    setAestheraCategoryOverrides({})
+    setAestheraTagOverrides({})
+    setAiExplanation(null)
+    setVerificationMap({})
+    setMatchLabelMap({})
+    setHitlSuggestions([])
+    setVerificationSummary(null)
     setLockedByCategory({})
     setSwappedIndexByCategory({})
     setSeenProductIds([])
@@ -551,14 +618,42 @@ export const MatchOutfitPage: React.FC = () => {
     setUploadedDataUrl(dataUrl)
 
     setIsAnalyzing(true)
-    const res = await analyzeMatchGarment({ imageDataUrl: dataUrl })
+    // Run full AESTHÉRA Hugging Face pipeline: SegFormer-B2 + Marqo-FashionSigLIP + Kaggle Adapter + AI Look Explanation
+    const aesRes = await analyzeAestheraLook(dataUrl)
     setIsAnalyzing(false)
-    if (res.ok && res.garment_analysis) {
-      setSessionId(res.session_id || "")
-      setGarmentAnalysis(res.garment_analysis)
-      syncEditableFieldsFromAnalysis(res.garment_analysis)
+    if (aesRes.ok && aesRes.look_id && aesRes.items && aesRes.items.length > 0) {
+      setAestheraLookId(aesRes.look_id)
+      setSessionId(aesRes.look_id)
+      setAestheraItems(aesRes.items)
+      setAestheraLookSummary(aesRes.ai_look_summary || null)
+      setAestheraModelsUsed(aesRes.models_used || null)
+      setHitlSuggestions(aesRes.hitl_suggestions || [])
+      const initCats: Record<string, string> = {}
+      const initTags: Record<string, Record<string, string>> = {}
+      for (const it of aesRes.items) {
+        initCats[it.piece_id] = it.category
+        initTags[it.piece_id] = {
+          colour: it.colour || "",
+          fit: it.tags?.fit || "regular",
+          fabric: it.tags?.fabric || "",
+          pattern: it.tags?.pattern || "solid",
+          mood: it.tags?.mood || "minimalist",
+        }
+      }
+      setAestheraCategoryOverrides(initCats)
+      setAestheraTagOverrides(initTags)
+      if (aesRes.inferred_gender === "men" || aesRes.inferred_gender === "women") {
+        setGender(aesRes.inferred_gender)
+      }
+      const first = aesRes.items[0]
+      setEditedCategory(first.category)
+      setEditedColor(first.colour)
+      setEditedFit(first.tags?.fit || "regular")
+      setEditedFabric(first.tags?.fabric || "")
+      setEditedPattern(first.tags?.pattern || "solid")
+      setEditedMood(first.tags?.mood || "minimalist")
     } else {
-      setErrorMessage(res.error || "Could not analyze uploaded inspiration image.")
+      setErrorMessage(aesRes.error || "Could not analyze uploaded inspiration image.")
     }
   }
 
@@ -566,6 +661,10 @@ export const MatchOutfitPage: React.FC = () => {
     setSelectedWardrobeItem(item)
     setUploadedDataUrl(null)
     setUploadedPreviewUrl(null)
+    setAestheraLookId("")
+    setAestheraItems([])
+    setAestheraLookSummary(null)
+    setAiExplanation(null)
     setErrorMessage(null)
     setNoticeMessage(null)
     setMatchResult(null)
@@ -587,7 +686,147 @@ export const MatchOutfitPage: React.FC = () => {
     }
   }
 
-  const handleGenerateMatches = async (opts?: { isAlternatives?: boolean }) => {
+  const _aestheraProductToMatchedRec = (p: AestheraProductMatch): MatchedProductRecommendation => {
+    const score = Math.round(Math.max(15, Math.min(98, (p.closest || 0) * 100)))
+    const yoursScore = Math.round(Math.max(15, Math.min(98, (p.yours || 0) * 100)))
+    const ver = p.match_verification
+    const colourScore = ver
+      ? Math.round(Math.max(15, Math.min(98, 100 - (ver.colour_delta_e || 0) * 1.3)))
+      : score
+    return {
+      product: {
+        id: p.id,
+        title: p.title,
+        brand: p.brand || p.source,
+        category: p.target_category,
+        price: p.price,
+        formatted_price: p.formatted_price,
+        retailer: p.source,
+        retailer_id: p.retailer_id,
+        product_url: p.url,
+        image_url: p.image_url || undefined,
+      } as ShoppingProductItem,
+      target_category: p.target_category,
+      compatibility_score: score,
+      breakdown: {
+        color_harmony: colourScore,
+        style_compatibility: score,
+        occasion_compatibility: yoursScore,
+        visual_compatibility: score,
+        personal_profile_fit: yoursScore,
+        user_preferences: yoursScore,
+        budget_availability: parsedBudgetInr && p.price > parsedBudgetInr ? 45 : 88,
+        weights_used: { visual: 0.58, colour_lab: 0.22, adapter_check: 0.12, quality: 0.08 },
+        harmony_rule: "Marqo-FashionSigLIP + Kaggle v2 Contrastive Style + Live CIELAB Colour Verification",
+        hard_constraints_passed: ver ? ver.verdict !== "mismatch_warning" : true,
+        conflict_flags: ver?.issues && ver.issues.length > 0 ? ver.issues : undefined,
+        personal_preference_score: yoursScore,
+      },
+      why_it_matches: p.ai_reason || `${p.match_label} verified visually across live shopping sites.`,
+      styling_tip: null,
+      cautions: ver?.issues || [],
+    }
+  }
+
+  const handleGenerateMatches = async (opts?: { isAlternatives?: boolean; extraExcludedIds?: string[] }) => {
+    // Path A: AESTHÉRA Hugging Face + Kaggle Adapter + Online HITL Self-Tuning + AI Explanation pipeline
+    if (inputMode === "upload" && aestheraLookId) {
+      setIsMatching(true)
+      setErrorMessage(null)
+      if (!opts?.extraExcludedIds?.length) setNoticeMessage(null)
+
+      const nextOffset = opts?.isAlternatives ? alternativesOffset + 1 : 0
+      const exclusions = Array.from(
+        new Set([
+          ...rejectedProductIds,
+          ...(opts?.extraExcludedIds || []),
+          ...(opts?.isAlternatives ? seenProductIds : []),
+        ])
+      )
+
+      const aesRec = await recommendAestheraOutfits({
+        lookId: aestheraLookId,
+        gender,
+        budget: parsedBudgetInr,
+        preference: [preferenceTwist.trim(), stylingRequest.trim()].filter(Boolean).join(". "),
+        categories: aestheraCategoryOverrides,
+        tagOverrides: aestheraTagOverrides,
+        customizations: buildCustomizationsPayload(),
+        userContext: userProfileCtx || undefined,
+        excludedProductIds: exclusions,
+        alternativesOffset: nextOffset,
+        userId: user?.id,
+        perPieceLimit: 16,
+      })
+
+      setIsMatching(false)
+      if (!aesRec.ok) {
+        setErrorMessage(aesRec.error || "AESTHÉRA recommendation failed.")
+        return
+      }
+
+      setAiExplanation(aesRec.ai_explanation || null)
+      setVerificationSummary(aesRec.verification_summary || null)
+      if (aesRec.hitl_tuning_profile) {
+        setHitlTuningProfile(aesRec.hitl_tuning_profile)
+      }
+      if (aesRec.hitl_suggestions && aesRec.hitl_suggestions.length > 0) {
+        setHitlSuggestions(aesRec.hitl_suggestions)
+      }
+
+      const vMap: Record<string, AestheraMatchVerification> = {}
+      const lMap: Record<string, string> = {}
+      // Map AESTHÉRA candidates into unified MatchRecommendationResponse structure so Lock/Swap,
+      // 3-Route Tabs, Category Explorer, Feedback & Wardrobe saving work seamlessly!
+      const recsByCat: Record<string, MatchedProductRecommendation[]> = {}
+      const allRecs: MatchedProductRecommendation[] = []
+      for (const [cat, items] of Object.entries(aesRec.candidates_by_category || {})) {
+        for (const item of items) {
+          if (item.match_verification) vMap[item.id] = item.match_verification
+          if (item.match_label) lMap[item.id] = item.match_label
+        }
+        const mapped = items.map(_aestheraProductToMatchedRec)
+        recsByCat[cat] = mapped
+        allRecs.push(...mapped)
+      }
+      setVerificationMap(vMap)
+      setMatchLabelMap(lMap)
+      for (const missingCat of aesRec.missing || []) {
+        if (!recsByCat[missingCat]) recsByCat[missingCat] = []
+      }
+
+      setMatchResult({
+        ok: true,
+        session_id: aestheraLookId,
+        recommendations_by_category: recsByCat,
+        all_recommendations: allRecs,
+        search_queries_used: aesRec.queries_used || {},
+        retailer_statuses: [],
+        outfit_presentation: {
+          headline: aestheraLookSummary?.headline || "AESTHÉRA Recreated Outfit",
+          styling_overview: aesRec.ai_explanation?.overall_summary || "",
+          color_story: aestheraItems.map((i) => `${i.colour} ${aestheraCategoryOverrides[i.piece_id] || i.category}`).join(" + "),
+          profile_note: userProfileCtx?.palette_name
+            ? `Blended with your ${userProfileCtx.palette_name} colour profile.`
+            : null,
+        },
+        alternatives_offset: nextOffset,
+        has_more_alternatives: true,
+      })
+      setAlternativesOffset(nextOffset)
+      const newlyShown = allRecs.map((r) => r.product.id)
+      setSeenProductIds((prev) =>
+        opts?.isAlternatives ? Array.from(new Set([...prev, ...newlyShown])) : newlyShown
+      )
+      setSwappedIndexByCategory({})
+      setPreferredOutfitId(null)
+      setRejectingProductId(null)
+      setRejectionReasonDraft("")
+      setActiveResultTab("all")
+      return
+    }
+
+    // Path B: Digital Wardrobe matching flow
     const hasGarment = Boolean(uploadedDataUrl || selectedWardrobeItem || effectiveGarmentAnalysis)
     if (!hasGarment) {
       setErrorMessage("Please upload an inspiration image or select a piece from your Digital Wardrobe first.")
@@ -786,7 +1025,8 @@ export const MatchOutfitPage: React.FC = () => {
   const handleFeedback = async (
     rec: MatchedProductRecommendation,
     feedbackType: MatchFeedbackType,
-    reasonNote?: string
+    reasonNote?: string,
+    autoRefreshAfterReject: boolean = false
   ) => {
     if (!sessionId) return
     const actionKey = `${rec.product.id}:${feedbackType}`
@@ -803,9 +1043,35 @@ export const MatchOutfitPage: React.FC = () => {
     if (isNegative) {
       setRejectedProductIds((prev) => Array.from(new Set([...prev, rec.product.id])))
       setSeenProductIds((prev) => Array.from(new Set([...prev, rec.product.id])))
+      // Unlock if the user disapproved a previously locked piece
+      setLockedByCategory((prev) => {
+        if (prev[rec.target_category] !== rec.product.id) return prev
+        const next = { ...prev }
+        delete next[rec.target_category]
+        return next
+      })
     }
 
-    const res = await submitMatchFeedback({
+    const ver = verificationMap[rec.product.id]
+    // 1. Send to AESTHÉRA Online HITL Self-Tuning Engine (permanently blocks item + visual repulsion + review parsing!)
+    const aesFbPromise = submitAestheraFeedback({
+      productId: rec.product.id,
+      productTitle: rec.product.title,
+      feedbackType,
+      reasonNote: reasonNote?.trim() || "",
+      productUrl: rec.product.product_url || undefined,
+      imageUrl: rec.product.image_url || undefined,
+      brand: rec.product.brand || undefined,
+      retailerId: rec.product.retailer_id,
+      targetCategory: rec.target_category,
+      detectedColour: ver?.detected_colour || "",
+      detectedPattern: ver?.detected_pattern || "",
+      price: getNumericPrice(rec),
+      userId: user?.id,
+    })
+
+    // 2. Also persist in legacy match feedback log when available
+    const legacyPromise = submitMatchFeedback({
       sessionId,
       productId: rec.product.id,
       productTitle: rec.product.title,
@@ -822,29 +1088,81 @@ export const MatchOutfitPage: React.FC = () => {
         ...(typeof rec.product.in_stock === "boolean" ? { in_stock: rec.product.in_stock } : {}),
       },
       authToken: session?.access_token,
-    })
+    }).catch(() => ({ ok: false, error: undefined }))
+
+    const [aesFb] = await Promise.all([aesFbPromise, legacyPromise])
     setSubmittingFeedbackKey(null)
 
-    if (res.ok) {
-      if (feedbackType === "like") {
-        setNoticeMessage(`Saved positive feedback for "${rec.product.title}".`)
-      } else {
-        if (rejectingProductId === rec.product.id) {
-          setRejectingProductId(null)
-          setRejectionReasonDraft("")
-        }
-        setNoticeMessage(
-          `Feedback recorded (${feedbackType.replace(/_/g, " ")}). Click "Show Alternatives" to replace it.`
-        )
+    if (aesFb.ok) {
+      if (aesFb.profile) {
+        setHitlTuningProfile(aesFb.profile)
       }
-      setTimeout(() => setNoticeMessage(null), 4000)
+      if (!isNegative) {
+        setNoticeMessage(`Liked "${rec.product.title}" — AESTHÉRA boosted similar visual styles in your taste profile.`)
+        setTimeout(() => setNoticeMessage(null), 4500)
+        return
+      }
+
+      if (rejectingProductId === rec.product.id) {
+        setRejectingProductId(null)
+        setRejectionReasonDraft("")
+      }
+
+      // Immediately remove the rejected/disapproved item from current displayed routes & browse list!
+      let remainingInSlot = 0
+      setMatchResult((prev) => {
+        if (!prev) return prev
+        const nextByCat: Record<string, MatchedProductRecommendation[]> = {}
+        for (const [cat, list] of Object.entries(prev.recommendations_by_category)) {
+          nextByCat[cat] = list.filter((item) => item.product.id !== rec.product.id)
+        }
+        remainingInSlot = (nextByCat[rec.target_category] || []).length
+        return {
+          ...prev,
+          recommendations_by_category: nextByCat,
+          all_recommendations: prev.all_recommendations.filter((item) => item.product.id !== rec.product.id),
+        }
+      })
+
+      const learnedTxt = (aesFb.learned_adjustments || []).slice(0, 3).join(" · ")
+      const shouldRefresh = autoRefreshAfterReject || remainingInSlot < 2
+
+      if (shouldRefresh && inputMode === "upload" && aestheraLookId) {
+        setNoticeMessage(
+          `AESTHÉRA learned from your review (${learnedTxt}). Fetching freshly tuned replacements...`
+        )
+        void handleGenerateMatches({ isAlternatives: true, extraExcludedIds: [rec.product.id] })
+      } else {
+        setNoticeMessage(
+          `Removed & learned: ${learnedTxt}. This item won't be shown again.`
+        )
+        setTimeout(() => setNoticeMessage(null), 6000)
+      }
     } else {
       setFeedbackMap((prev) => {
         const next = { ...prev }
         delete next[rec.product.id]
         return next
       })
-      setErrorMessage(res.error || "Could not save your feedback. Please try again.")
+      setErrorMessage(aesFb.error || "Could not save your review. Please try again.")
+    }
+  }
+
+  const handleResetHitlReviews = async () => {
+    const ok = await resetAestheraFeedback(user?.id)
+    if (ok) {
+      setHitlTuningProfile({
+        blocked_count: 0,
+        liked_count: 0,
+        avoid_keywords: [],
+        positive_cues: [],
+        penalized_brands: [],
+        recent_reasons: [],
+      })
+      setRejectedProductIds([])
+      setSeenProductIds([])
+      setNoticeMessage("Cleared learned rejection memory. Click Rebuild 3 Outfit Routes for a fresh search.")
+      setTimeout(() => setNoticeMessage(null), 4000)
     }
   }
 
@@ -985,7 +1303,7 @@ export const MatchOutfitPage: React.FC = () => {
     : []
 
   // Current active step for the 4-step AESTHÉRA progress rail
-  const currentWorkflowStep = matchResult ? 4 : garmentAnalysis ? 3 : activePreviewImage ? 2 : 1
+  const currentWorkflowStep = matchResult ? 4 : (aestheraItems.length > 0 || garmentAnalysis) ? 3 : activePreviewImage ? 2 : 1
 
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
@@ -1175,14 +1493,14 @@ export const MatchOutfitPage: React.FC = () => {
               </div>
             )}
 
-            {/* Step 2: Detected Piece & Editable Category / Tags (AESTHÉRA Step 2) */}
+            {/* Step 2: Detected Pieces & Editable Category / Tags (SegFormer-B2 + FashionSigLIP + Kaggle Adapter) */}
             {activePreviewImage && (
               <div className="rounded-2xl bg-[#FAF7F1] border border-[#E6E0D4] p-4 space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold uppercase tracking-wider text-[#842D40]">
-                    2. Detected Piece &amp; Editable Tags
+                    2. Detected Piece{aestheraItems.length > 1 ? `s (${aestheraItems.length})` : ""} &amp; Editable Tags
                   </span>
-                  {garmentAnalysis && (
+                  {(garmentAnalysis || aestheraItems.length > 0) && (
                     <button
                       type="button"
                       onClick={() => setEditingPieceTags((v) => !v)}
@@ -1194,6 +1512,255 @@ export const MatchOutfitPage: React.FC = () => {
                   )}
                 </div>
 
+                {/* Multi-Piece AESTHÉRA SegFormer-B2 + Kaggle Adapter Output */}
+                {aestheraItems.length > 0 ? (
+                  <div className="space-y-3">
+                    {/* AI Stylist Look Breakdown */}
+                    {aestheraLookSummary && (
+                      <div className="p-3 rounded-xl bg-white border border-[#E6E0D4] space-y-1.5 text-xs">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-serif font-semibold text-[#211D22] flex items-center gap-1.5">
+                            <Sparkles className="w-3.5 h-3.5 text-[#842D40]" />
+                            {aestheraLookSummary.headline}
+                          </span>
+                          <Badge variant="lavender" className="text-[9px] shrink-0">
+                            AI: {aestheraLookSummary.ai_provider === "structured_fallback" ? "Stylist Engine" : aestheraLookSummary.ai_provider}
+                          </Badge>
+                        </div>
+                        <p className="text-[#4F4A52] leading-relaxed">{aestheraLookSummary.summary}</p>
+                        {aestheraModelsUsed && (
+                          <div className="flex flex-wrap gap-1 pt-0.5 text-[9px] text-[#766E79]">
+                            <span className="px-1.5 py-0.5 rounded bg-[#FAF7F1] border border-[#E6E0D4]">
+                              SegFormer-B2
+                            </span>
+                            <span className="px-1.5 py-0.5 rounded bg-[#FAF7F1] border border-[#E6E0D4]">
+                              Marqo-FashionSigLIP
+                            </span>
+                            <span className="px-1.5 py-0.5 rounded bg-[#EBF5EE] text-[#2D5A27] border border-[#B7E4C7]">
+                              Kaggle Indian+Western Adapter
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Segmented Piece Cards with Inline Category & Tag Overrides */}
+                    <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+                      {aestheraItems.map((piece) => {
+                        const catVal = aestheraCategoryOverrides[piece.piece_id] ?? piece.category
+                        const tagVal = aestheraTagOverrides[piece.piece_id] || {
+                          colour: piece.colour,
+                          fit: piece.tags?.fit || "regular",
+                          fabric: piece.tags?.fabric || "",
+                          pattern: piece.tags?.pattern || "solid",
+                          mood: piece.tags?.mood || "minimalist",
+                        }
+                        const updatePieceTag = (field: string, value: string) => {
+                          setAestheraTagOverrides((prev) => ({
+                            ...prev,
+                            [piece.piece_id]: { ...tagVal, [field]: value },
+                          }))
+                        }
+
+                        return (
+                          <div
+                            key={piece.piece_id}
+                            className="p-2.5 rounded-xl bg-white border border-[#E6E0D4] space-y-2 text-xs"
+                          >
+                            <div className="flex gap-3 items-start">
+                              <img
+                                src={piece.crop_data_url || activePreviewImage}
+                                alt={catVal}
+                                className="w-16 h-20 object-contain rounded-lg border border-[#E6E0D4] bg-[#FAF7F1] shrink-0"
+                              />
+                              <div className="flex-1 min-w-0 space-y-1.5">
+                                <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                                  <span className="text-[10px] uppercase font-semibold text-[#766E79]">
+                                    Mask: {piece.part}
+                                  </span>
+                                  {piece.indian_wear_upgraded && (
+                                    <Badge variant="rose" className="text-[9px]">
+                                      Indian Wear Auto-Detected
+                                    </Badge>
+                                  )}
+                                </div>
+
+                                <select
+                                  value={catVal}
+                                  onChange={(e) =>
+                                    setAestheraCategoryOverrides((prev) => ({
+                                      ...prev,
+                                      [piece.piece_id]: e.target.value,
+                                    }))
+                                  }
+                                  className="w-full px-2 py-1 rounded-lg bg-[#FAF7F1] border border-[#E6E0D4] text-xs font-medium text-[#211D22] capitalize"
+                                >
+                                  {catVal &&
+                                    !DETECTED_CATEGORY_GROUPS.some((g) =>
+                                      g.options.some((o) => o.value === catVal)
+                                    ) && <option value={catVal}>Detected: {catVal.replace(/_/g, " ")}</option>}
+                                  {DETECTED_CATEGORY_GROUPS.map((grp) => (
+                                    <optgroup key={grp.group} label={grp.group}>
+                                      {grp.options.map((opt) => (
+                                        <option key={opt.value} value={opt.value}>
+                                          {opt.label}
+                                        </option>
+                                      ))}
+                                    </optgroup>
+                                  ))}
+                                </select>
+
+                                <div className="flex flex-wrap gap-1">
+                                  <Badge variant="outline" className="text-[10px] flex items-center gap-1">
+                                    <span
+                                      className="w-2.5 h-2.5 rounded-full border border-black/20 inline-block"
+                                      style={{ backgroundColor: piece.colour_hex || "#888" }}
+                                    />
+                                    {tagVal.colour || piece.colour}
+                                  </Badge>
+                                  <Badge variant="lavender" className="text-[10px] capitalize">
+                                    {tagVal.fit}
+                                  </Badge>
+                                  <Badge variant="outline" className="text-[10px] capitalize">
+                                    {tagVal.fabric || "fabric"}
+                                  </Badge>
+                                  <Badge variant="outline" className="text-[10px] capitalize">
+                                    {tagVal.pattern}
+                                  </Badge>
+                                  <Badge variant="sage" className="text-[10px] capitalize">
+                                    {tagVal.mood}
+                                  </Badge>
+                                </div>
+                              </div>
+                            </div>
+
+                            {editingPieceTags && (
+                              <div className="pt-2 border-t border-[#E6E0D4] grid grid-cols-2 gap-2 text-[11px]">
+                                <input
+                                  type="text"
+                                  value={tagVal.colour}
+                                  onChange={(e) => updatePieceTag("colour", e.target.value)}
+                                  placeholder="Colour"
+                                  className="px-2 py-1 rounded bg-[#FAF7F1] border border-[#E6E0D4]"
+                                />
+                                <select
+                                  value={tagVal.fit}
+                                  onChange={(e) => updatePieceTag("fit", e.target.value)}
+                                  className="px-2 py-1 rounded bg-[#FAF7F1] border border-[#E6E0D4] capitalize"
+                                >
+                                  {FIT_OPTIONS.map((f) => (
+                                    <option key={f} value={f}>{f}</option>
+                                  ))}
+                                </select>
+                                <select
+                                  value={tagVal.fabric}
+                                  onChange={(e) => updatePieceTag("fabric", e.target.value)}
+                                  className="px-2 py-1 rounded bg-[#FAF7F1] border border-[#E6E0D4] capitalize"
+                                >
+                                  {FABRIC_OPTIONS.map((f) => (
+                                    <option key={f} value={f}>{f}</option>
+                                  ))}
+                                </select>
+                                <select
+                                  value={tagVal.mood}
+                                  onChange={(e) => updatePieceTag("mood", e.target.value)}
+                                  className="px-2 py-1 rounded bg-[#FAF7F1] border border-[#E6E0D4] capitalize"
+                                >
+                                  {MOOD_OPTIONS.map((m) => (
+                                    <option key={m} value={m}>{m}</option>
+                                  ))}
+                                </select>
+                              </div>
+                            )}
+                          </div>
+                        )
+                      })}
+                    </div>
+
+                    {/* Step 2 HITL Suggestions (Colour clarifications & missing companion prompts) */}
+                    {hitlSuggestions.length > 0 && (
+                      <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2 text-xs">
+                        <div className="flex items-center gap-1.5 font-semibold text-amber-900 text-[11px] uppercase tracking-wider">
+                          <Sparkles className="w-3.5 h-3.5 text-[#842D40]" />
+                          HITL Quick Suggestions
+                        </div>
+                        <div className="space-y-1.5">
+                          {hitlSuggestions.slice(0, 4).map((sug) => (
+                            <div
+                              key={sug.id}
+                              className="flex flex-wrap items-center justify-between gap-2 bg-white/90 px-2.5 py-2 rounded-lg border border-amber-200/60"
+                            >
+                              <span className="text-[11px] text-[#211D22] flex-1 min-w-[160px]">
+                                <strong>{sug.title}:</strong> {sug.message}
+                              </span>
+                              {sug.type === "colour_clarification" && sug.piece_id && sug.suggested_colour && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const pid = sug.piece_id!
+                                    const col = sug.suggested_colour!
+                                    setAestheraTagOverrides((prev) => ({
+                                      ...prev,
+                                      [pid]: { ...(prev[pid] || {}), colour: col },
+                                    }))
+                                    setNoticeMessage(`Updated piece colour to "${col}". Click Rebuild 3 Outfit Routes to apply.`)
+                                  }}
+                                  className="px-2.5 py-1 rounded-lg bg-[#842D40] text-white text-[10px] font-semibold cursor-pointer hover:opacity-90"
+                                >
+                                  {sug.action_label || `Switch to ${sug.suggested_colour}`}
+                                </button>
+                              )}
+                              {sug.type === "add_companion" && sug.target_category && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const tc = sug.target_category!
+                                    if (!customCategories.includes(tc)) {
+                                      setCustomCategories((prev) => [...prev, tc])
+                                    }
+                                    setShowCustomControls(true)
+                                    setNoticeMessage(`Added "${tc}" to Target Categories — click Recreate / Rebuild to include it in all 3 Outfit Routes!`)
+                                  }}
+                                  className={`px-2.5 py-1 rounded-lg text-[10px] font-semibold cursor-pointer border ${
+                                    customCategories.includes(sug.target_category)
+                                      ? "bg-emerald-600 text-white border-emerald-600"
+                                      : "bg-white text-[#842D40] border-[#842D40] hover:bg-[#842D40] hover:text-white"
+                                  }`}
+                                >
+                                  {customCategories.includes(sug.target_category) ? `✓ Added` : sug.action_label || `+ Add ${sug.target_category}`}
+                                </button>
+                              )}
+                              {sug.type === "colour_palette_twist" && sug.suggested_colours && (
+                                <div className="flex flex-wrap gap-1">
+                                  {sug.suggested_colours.map((col) => (
+                                    <button
+                                      key={col}
+                                      type="button"
+                                      onClick={() => {
+                                        const firstPid = aestheraItems[0]?.piece_id
+                                        if (firstPid) {
+                                          setAestheraTagOverrides((prev) => ({
+                                            ...prev,
+                                            [firstPid]: { ...(prev[firstPid] || {}), colour: col },
+                                          }))
+                                          setNoticeMessage(`Restyled primary piece to "${col}". Click Rebuild 3 Outfit Routes to fetch ${col} options!`)
+                                        }
+                                      }}
+                                      className="px-2 py-0.5 rounded-md bg-white border border-[#842D40]/40 text-[#842D40] text-[10px] capitalize hover:bg-[#842D40] hover:text-white cursor-pointer"
+                                    >
+                                      Try {col}
+                                    </button>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                <>
                 <div className="flex gap-3.5 items-start">
                   <img
                     src={activePreviewImage}
@@ -1362,6 +1929,8 @@ export const MatchOutfitPage: React.FC = () => {
                     {garmentAnalysis.quality.warnings[0]}
                   </p>
                 ) : null}
+                </>
+                )}
               </div>
             )}
 
@@ -1590,10 +2159,29 @@ export const MatchOutfitPage: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-semibold text-[#766E79] mb-1">Preferred Colours</label>
+                      <div className="flex items-center justify-between mb-1">
+                        <label className="block font-semibold text-[#766E79]">Preferred Colours</label>
+                        {((userProfileCtx?.palette_core_colors && userProfileCtx.palette_core_colors.length > 0) ||
+                          (userProfileCtx?.favorite_colors && userProfileCtx.favorite_colors.length > 0)) && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const paletteNames = [
+                                ...(userProfileCtx?.palette_core_colors || []).map((c) => c.name),
+                                ...(userProfileCtx?.favorite_colors || []),
+                              ]
+                              const uniq = Array.from(new Set(paletteNames.filter(Boolean)))
+                              if (uniq.length > 0) setCustomPreferredColors(uniq.slice(0, 6).join(", "))
+                            }}
+                            className="text-[10px] text-[#842D40] hover:underline font-semibold cursor-pointer"
+                          >
+                            Use My Skin-Tone Palette ({userProfileCtx?.palette_name || "Saved"})
+                          </button>
+                        )}
+                      </div>
                       <input
                         type="text"
-                        placeholder="e.g. gold, maroon, ivory"
+                        placeholder="e.g. burgundy, navy blue, ivory, gold"
                         value={customPreferredColors}
                         onChange={(e) => setCustomPreferredColors(e.target.value)}
                         className="w-full p-2 rounded-lg bg-white border border-[#E6E0D4] text-[#211D22]"
@@ -1794,6 +2382,168 @@ export const MatchOutfitPage: React.FC = () => {
 
             {/* Active Route Body */}
             <CardContent className="p-5 space-y-5">
+              {/* Dedicated AI Stylist Explanation Panel (Gemini -> Ollama) */}
+              {aiExplanation && (
+                <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#FAF7F1] to-[#FDF9F5] border border-[#E6E0D4] space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-[#842D40]" />
+                      <h4 className="font-serif text-base font-semibold text-[#211D22]">
+                        AI Stylist Explanation — {activeRoute.title}
+                      </h4>
+                    </div>
+                    <Badge variant="lavender" className="text-[10px]">
+                      Explained by{" "}
+                      {aiExplanation.ai_provider === "gemini"
+                        ? `Google Gemini (${aiExplanation.ai_model})`
+                        : aiExplanation.ai_provider === "ollama"
+                        ? `Local Ollama (${aiExplanation.ai_model})`
+                        : "AESTHÉRA Stylist Engine"}
+                    </Badge>
+                  </div>
+
+                  <p className="text-sm text-[#211D22] leading-relaxed">
+                    {aiExplanation.route_explanations?.[activeRouteTab] || aiExplanation.overall_summary}
+                  </p>
+
+                  {aiExplanation.overall_summary &&
+                    aiExplanation.route_explanations?.[activeRouteTab] && (
+                      <p className="text-xs text-[#4F4A52] leading-relaxed border-t border-[#E6E0D4]/70 pt-2">
+                        <strong className="text-[#211D22]">Overall Look Analysis:</strong>{" "}
+                        {aiExplanation.overall_summary}
+                      </p>
+                    )}
+
+                  {aiExplanation.styling_tips && aiExplanation.styling_tips.length > 0 && (
+                    <div className="pt-1 space-y-1">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#842D40]">
+                        AI Styling Tips
+                      </span>
+                      <ul className="list-disc pl-4 space-y-0.5 text-xs text-[#4F4A52]">
+                        {aiExplanation.styling_tips.map((tip, idx) => (
+                          <li key={idx}>{tip}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {verificationSummary && (
+                    <div className="pt-2 border-t border-[#E6E0D4]/70 space-y-2 text-[11px]">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge variant="ready" className="text-[10px] gap-1">
+                          <ShieldCheck className="w-3 h-3" />
+                          {verificationSummary.verified_matches} Verified Match{verificationSummary.verified_matches === 1 ? "" : "es"}
+                        </Badge>
+                        <span className="text-[#766E79]">
+                          Visually compared <strong>{verificationSummary.total_compared}</strong> live thumbnails across{" "}
+                          <strong>{verificationSummary.retailers_checked.join(", ") || "connected retailers"}</strong> (colour, category &amp; pattern verified).
+                        </span>
+                      </div>
+                      {((verificationSummary.applied_preferred_colors && verificationSummary.applied_preferred_colors.length > 0) ||
+                        (verificationSummary.applied_palette_colors && verificationSummary.applied_palette_colors.length > 0) ||
+                        (verificationSummary.added_companions && verificationSummary.added_companions.length > 0)) && (
+                        <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+                          {verificationSummary.applied_preferred_colors && verificationSummary.applied_preferred_colors.length > 0 && (
+                            <Badge variant="outline" className="bg-white capitalize">
+                              Preferred Colours: {verificationSummary.applied_preferred_colors.join(", ")}
+                            </Badge>
+                          )}
+                          {verificationSummary.applied_palette_colors && verificationSummary.applied_palette_colors.length > 0 && (
+                            <Badge variant="lavender" className="capitalize">
+                              Skin-Tone Palette: {verificationSummary.applied_palette_colors.slice(0, 4).join(", ")}
+                            </Badge>
+                          )}
+                          {verificationSummary.added_companions && verificationSummary.added_companions.length > 0 && (
+                            <Badge variant="sage" className="capitalize">
+                              Extra Pieces Included: {verificationSummary.added_companions.map((c) => c.replace(/_/g, " ")).join(", ")}
+                            </Badge>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Step 4 HITL Colour-Palette & Missing-Piece Suggestions */}
+                  {hitlSuggestions.length > 0 && (
+                    <div className="pt-2 border-t border-[#E6E0D4]/70 flex flex-wrap items-center gap-2 text-[11px]">
+                      <span className="font-semibold text-[#842D40] text-[10px] uppercase tracking-wider">
+                        HITL Suggestions:
+                      </span>
+                      {hitlSuggestions
+                        .filter((s) => s.type === "colour_palette_twist" && s.suggested_colours?.length)
+                        .flatMap((s) => s.suggested_colours || [])
+                        .slice(0, 4)
+                        .map((col) => (
+                          <button
+                            key={`s4-col-${col}`}
+                            type="button"
+                            onClick={() => {
+                              const firstPid = aestheraItems[0]?.piece_id
+                              if (firstPid) {
+                                setAestheraTagOverrides((prev) => ({
+                                  ...prev,
+                                  [firstPid]: { ...(prev[firstPid] || {}), colour: col },
+                                }))
+                                setNoticeMessage(`Switched primary colour to "${col}" — click Rebuild 3 Outfit Routes to fetch ${col} looks!`)
+                              }
+                            }}
+                            className="px-2 py-0.5 rounded-full bg-white border border-[#842D40]/40 text-[#842D40] text-[10px] capitalize hover:bg-[#842D40] hover:text-white cursor-pointer"
+                          >
+                            Restyle in {col}
+                          </button>
+                        ))}
+                      {hitlSuggestions
+                        .filter((s) => s.type === "add_companion" && s.target_category)
+                        .slice(0, 3)
+                        .map((s) => (
+                          <button
+                            key={`s4-add-${s.id}`}
+                            type="button"
+                            onClick={() => {
+                              const tc = s.target_category!
+                              if (!customCategories.includes(tc)) {
+                                setCustomCategories((prev) => [...prev, tc])
+                              }
+                              setShowCustomControls(true)
+                              setNoticeMessage(`Queued "${tc}" — click Rebuild 3 Outfit Routes to bundle it into all 3 routes!`)
+                            }}
+                            className="px-2 py-0.5 rounded-full bg-white border border-[#E6E0D4] text-[#211D22] text-[10px] hover:border-[#842D40] hover:text-[#842D40] cursor-pointer"
+                          >
+                            {s.action_label || `+ Add ${s.target_category}`}
+                          </button>
+                        ))}
+                    </div>
+                  )}
+                  {/* Self-Tuned HITL Review Memory Bar */}
+                  {hitlTuningProfile && (hitlTuningProfile.blocked_count > 0 || hitlTuningProfile.liked_count > 0) && (
+                    <div className="pt-2 border-t border-[#E6E0D4]/70 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <Badge variant="outline" className="bg-white text-[10px] border-[#842D40]/40 text-[#842D40]">
+                          Self-Tuned: {hitlTuningProfile.blocked_count} Blocked · {hitlTuningProfile.liked_count} Liked
+                        </Badge>
+                        {hitlTuningProfile.avoid_keywords.length > 0 && (
+                          <span className="text-[10px] text-[#766E79]">
+                            Avoiding: <strong className="text-[#211D22]">{hitlTuningProfile.avoid_keywords.slice(0, 4).join(", ")}</strong>
+                          </span>
+                        )}
+                        {hitlTuningProfile.positive_cues.length > 0 && (
+                          <span className="text-[10px] text-[#766E79]">
+                            · Steering: <strong className="text-[#211D22]">{hitlTuningProfile.positive_cues.slice(0, 3).join(", ")}</strong>
+                          </span>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleResetHitlReviews}
+                        className="text-[10px] text-[#766E79] hover:text-[#842D40] underline cursor-pointer"
+                      >
+                        Reset Reviews
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+
               {/* Missing Categories Notice (AESTHÉRA Section 8 'missing') */}
               {activeRoute.missingCategories.length > 0 && (
                 <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2">
@@ -1889,7 +2639,8 @@ export const MatchOutfitPage: React.FC = () => {
                     {activeRoute.pieces.map((rec) => {
                       const p = rec.product
                       const isLocked = lockedByCategory[rec.target_category] === p.id
-                      const matchBadge = getQualitativeMatchLabel(rec.compatibility_score)
+                      const ver = verificationMap[p.id]
+                      const matchBadge = getQualitativeMatchLabel(rec.compatibility_score, matchLabelMap[p.id])
                       const altCount = (matchResult.recommendations_by_category[rec.target_category] || []).length
 
                       return (
@@ -1903,12 +2654,26 @@ export const MatchOutfitPage: React.FC = () => {
                         >
                           <div className="aspect-[4/3] bg-[#FAF7F1] relative overflow-hidden">
                             <ProductThumb src={p.image_url} alt={p.title} />
-                            <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                            <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap pr-10">
                               <Badge className={`${matchBadge.badgeClass} text-[10px] font-semibold`}>
                                 {matchBadge.label}
                               </Badge>
+                              {ver && (
+                                <Badge
+                                  variant={ver.verdict === "verified_match" ? "ready" : "warning"}
+                                  className="text-[9px] gap-0.5"
+                                  title={`Site image check: ${ver.detected_colour} ${ver.detected_pattern} ${ver.detected_category.replace(/_/g, " ")} (ΔE ${ver.colour_delta_e})`}
+                                >
+                                  <ShieldCheck className="w-2.5 h-2.5" />
+                                  {ver.verdict === "verified_match"
+                                    ? "Verified"
+                                    : ver.verdict === "partial_match"
+                                    ? "Partial"
+                                    : "Check Match"}
+                                </Badge>
+                              )}
                               <Badge variant="lavender" className="text-[10px] capitalize bg-white/95">
-                                {rec.target_category}
+                                {rec.target_category.replace(/_/g, " ")}
                               </Badge>
                             </div>
                             <button
@@ -1983,7 +2748,65 @@ export const MatchOutfitPage: React.FC = () => {
                               >
                                 <FolderPlus className="w-3.5 h-3.5" />
                               </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {
+                                  if (rejectingProductId === `route:${p.id}`) {
+                                    setRejectingProductId(null)
+                                    setRejectionReasonDraft("")
+                                  } else {
+                                    setRejectingProductId(`route:${p.id}`)
+                                    setRejectionReasonDraft("")
+                                  }
+                                }}
+                                title="Disapprove / reject this piece and teach AESTHÉRA what to fix"
+                                className="hover:border-rose-400 hover:text-rose-700"
+                              >
+                                <ThumbsDown className="w-3.5 h-3.5" />
+                              </Button>
                             </div>
+
+                            {rejectingProductId === `route:${p.id}` && (
+                              <div className="p-2 rounded-xl bg-[#FAF7F1] border border-rose-200 space-y-1.5 text-[10px]">
+                                <p className="font-semibold text-[#211D22]">
+                                  Tell AESTHÉRA why — it will learn &amp; replace this piece:
+                                </p>
+                                <div className="flex flex-wrap gap-1">
+                                  {["Too flashy / embellished", "Not my style", "Wrong colour", "Wrong fit / silhouette", "Low quality / generic"].map((chip) => (
+                                    <button
+                                      key={chip}
+                                      type="button"
+                                      onClick={() => setRejectionReasonDraft(chip)}
+                                      className={`px-1.5 py-0.5 rounded border cursor-pointer ${
+                                        rejectionReasonDraft === chip
+                                          ? "bg-[#842D40] text-white border-[#842D40]"
+                                          : "bg-white text-[#4F4A52] border-[#E6E0D4]"
+                                      }`}
+                                    >
+                                      {chip}
+                                    </button>
+                                  ))}
+                                </div>
+                                <div className="flex items-center gap-1">
+                                  <input
+                                    type="text"
+                                    value={rejectionReasonDraft}
+                                    onChange={(e) => setRejectionReasonDraft(e.target.value)}
+                                    placeholder="e.g. No shrug/bow, want clean tailored blazer"
+                                    className="flex-1 px-2 py-1 rounded bg-white border border-[#E6E0D4] text-[#211D22]"
+                                  />
+                                  <Button
+                                    variant="burgundy"
+                                    size="sm"
+                                    className="h-6 px-2 text-[10px]"
+                                    onClick={() => handleFeedback(rec, "reject_recommendation", rejectionReasonDraft, true)}
+                                  >
+                                    Replace
+                                  </Button>
+                                </div>
+                              </div>
+                            )}
                           </div>
                         </div>
                       )
@@ -2072,7 +2895,8 @@ export const MatchOutfitPage: React.FC = () => {
                   const p = rec.product
                   const isExpanded = expandedBreakdownId === p.id
                   const activeFb = feedbackMap[p.id]
-                  const matchBadge = getQualitativeMatchLabel(rec.compatibility_score)
+                  const ver = verificationMap[p.id]
+                  const matchBadge = getQualitativeMatchLabel(rec.compatibility_score, matchLabelMap[p.id])
                   const isLocked = lockedByCategory[rec.target_category] === p.id
 
                   return (
@@ -2082,12 +2906,26 @@ export const MatchOutfitPage: React.FC = () => {
                     >
                       <div className="aspect-[4/3] bg-[#FAF7F1] relative overflow-hidden">
                         <ProductThumb src={p.image_url} alt={p.title} />
-                        <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                        <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap pr-10">
                           <Badge className={`${matchBadge.badgeClass} text-[10px] font-semibold`}>
                             {matchBadge.label}
                           </Badge>
+                          {ver && (
+                            <Badge
+                              variant={ver.verdict === "verified_match" ? "ready" : "warning"}
+                              className="text-[9px] gap-0.5"
+                              title={`Site image check: ${ver.detected_colour} ${ver.detected_pattern} ${ver.detected_category.replace(/_/g, " ")} (ΔE ${ver.colour_delta_e})`}
+                            >
+                              <ShieldCheck className="w-2.5 h-2.5" />
+                              {ver.verdict === "verified_match"
+                                ? "Verified"
+                                : ver.verdict === "partial_match"
+                                ? "Partial"
+                                : "Check Match"}
+                            </Badge>
+                          )}
                           <Badge variant="lavender" className="text-[10px] capitalize bg-white/95">
-                            {rec.target_category}
+                            {rec.target_category.replace(/_/g, " ")}
                           </Badge>
                         </div>
                         <button
@@ -2139,6 +2977,31 @@ export const MatchOutfitPage: React.FC = () => {
 
                           {isExpanded && (
                             <div className="space-y-1.5">
+                              {ver && (
+                                <div className="p-2.5 rounded-xl bg-white border border-[#E6E0D4] text-[10px] space-y-1">
+                                  <div className="flex items-center justify-between font-semibold text-[#211D22]">
+                                    <span>Live Shopping-Site Comparison</span>
+                                    <span className={ver.verdict === "verified_match" ? "text-emerald-700" : "text-amber-700"}>
+                                      {ver.verdict.replace(/_/g, " ")}
+                                    </span>
+                                  </div>
+                                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[#4F4A52]">
+                                    <span className="inline-flex items-center gap-1">
+                                      <span
+                                        className="w-2.5 h-2.5 rounded-full border border-black/15 inline-block"
+                                        style={{ backgroundColor: ver.detected_colour_hex }}
+                                      />
+                                      Colour: <strong className="capitalize">{ver.detected_colour}</strong> ({ver.colour_match ? "match" : "diff"}, ΔE {ver.colour_delta_e})
+                                    </span>
+                                    <span>
+                                      Pattern: <strong className="capitalize">{ver.detected_pattern.replace(/_/g, " ")}</strong> ({ver.pattern_match ? "match" : "diff"})
+                                    </span>
+                                    <span>
+                                      Type: <strong className="capitalize">{ver.detected_category.replace(/_/g, " ")}</strong> ({ver.category_match ? "match" : "diff"})
+                                    </span>
+                                  </div>
+                                </div>
+                              )}
                               <div className="grid grid-cols-2 gap-1.5 p-2.5 rounded-xl bg-[#FAF7F1] border border-[#E6E0D4] text-[10px]">
                                 <span>Colour Harmony: <strong>{rec.breakdown.color_harmony}</strong></span>
                                 <span>Style Fit: <strong>{rec.breakdown.style_compatibility}</strong></span>
@@ -2155,7 +3018,7 @@ export const MatchOutfitPage: React.FC = () => {
                               </div>
                               {rec.breakdown.conflict_flags && rec.breakdown.conflict_flags.length > 0 && (
                                 <div className="text-[10px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2">
-                                  {rec.breakdown.conflict_flags[0]}
+                                  {rec.breakdown.conflict_flags.join(" · ")}
                                 </div>
                               )}
                             </div>
@@ -2270,9 +3133,9 @@ export const MatchOutfitPage: React.FC = () => {
                           </div>
 
                           {rejectingProductId === p.id && (
-                            <div className="p-2 rounded-xl bg-[#FAF7F1] border border-[#E6E0D4] space-y-1.5 text-[10px]">
+                            <div className="p-2 rounded-xl bg-[#FAF7F1] border border-rose-200 space-y-1.5 text-[10px]">
                               <div className="flex flex-wrap gap-1">
-                                {["Wrong colour", "Not my style", "Over budget", "Occasion mismatch"].map((chip) => (
+                                {["Too flashy / embellished", "Not my style", "Wrong colour", "Wrong fit / silhouette", "Low quality / generic", "Over budget"].map((chip) => (
                                   <button
                                     key={chip}
                                     type="button"
@@ -2292,16 +3155,17 @@ export const MatchOutfitPage: React.FC = () => {
                                   type="text"
                                   value={rejectionReasonDraft}
                                   onChange={(e) => setRejectionReasonDraft(e.target.value)}
-                                  placeholder="Optional reason (avoid personal info)..."
-                                  className="flex-1 px-2 py-1 rounded-lg bg-white border border-[#E6E0D4] text-[#211D22]"
+                                  placeholder="e.g. No bow/pearls, want sleek tailored blazer"
+                                  className="flex-1 px-2 py-1 rounded bg-white border border-[#E6E0D4] text-[#211D22]"
                                 />
-                                <button
-                                  type="button"
-                                  onClick={() => handleFeedback(rec, "reject_recommendation", rejectionReasonDraft)}
-                                  className="px-2 py-1 rounded-lg bg-[#842D40] text-white font-medium cursor-pointer"
+                                <Button
+                                  variant="burgundy"
+                                  size="sm"
+                                  className="h-6 px-2 text-[10px]"
+                                  onClick={() => handleFeedback(rec, "reject_recommendation", rejectionReasonDraft, true)}
                                 >
-                                  Submit
-                                </button>
+                                  Tune &amp; Replace
+                                </Button>
                               </div>
                             </div>
                           )}
