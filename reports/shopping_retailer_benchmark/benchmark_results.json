@@ -1,0 +1,1266 @@
+{
+  "generated_at": "2026-12-22T12:53:00.030577+00:00",
+  "provider": "serpapi_google_shopping",
+  "localization": {
+    "gl": "in",
+    "hl": "en",
+    "direct_link": true
+  },
+  "queries": [
+    {
+      "id": "q1_tops",
+      "category": "Oversized Casual Tops",
+      "query": "Women's oversized casual tops under ₹1,000"
+    },
+    {
+      "id": "q2_trousers",
+      "category": "Wide-Leg Trousers",
+      "query": "Women's wide-leg trousers under ₹1,500"
+    },
+    {
+      "id": "q3_korean",
+      "category": "Korean-Style College Outfits",
+      "query": "Women's Korean-style college outfits under ₹2,000"
+    },
+    {
+      "id": "q4_kurtas",
+      "category": "Ethnic Kurtas",
+      "query": "Women's ethnic kurtas under ₹1,000"
+    },
+    {
+      "id": "q5_dresses",
+      "category": "Casual Dresses",
+      "query": "Women's casual dresses under ₹1,500"
+    },
+    {
+      "id": "q6_sweaters",
+      "category": "Winter Sweaters",
+      "query": "Women's winter sweaters under ₹1,500"
+    }
+  ],
+  "targeted_query_ids": [
+    "q1_tops",
+    "q2_trousers",
+    "q4_kurtas",
+    "q5_dresses",
+    "q6_sweaters"
+  ],
+  "broad_calls_reused": true,
+  "total_broad_calls": 6,
+  "total_targeted_calls": 75,
+  "api_calls_this_run": 75,
+  "retailer_summary": [
+    {
+      "retailer_id": "amazon_in",
+      "name": "Amazon India",
+      "group": "existing",
+      "classification": "Strong",
+      "total_matched_all": 166,
+      "distinct_all": 61,
+      "total_matched_in_budget": 160,
+      "distinct_in_budget": 60,
+      "valid_images_in_budget": 60,
+      "valid_inr_prices_all": 166,
+      "usable_urls_in_budget": 60,
+      "direct_urls_in_budget": 0,
+      "google_shopping_urls_in_budget": 60,
+      "relevance_pct": 88.3,
+      "categories_covered_in_budget": 6,
+      "categories_covered_all": 6,
+      "organic_categories_count": 6,
+      "per_category_in_budget": {
+        "q1_tops": 40,
+        "q2_trousers": 22,
+        "q3_korean": 40,
+        "q4_kurtas": 2,
+        "q5_dresses": 24,
+        "q6_sweaters": 32
+      },
+      "per_category_all": {
+        "q1_tops": 40,
+        "q2_trousers": 22,
+        "q3_korean": 40,
+        "q4_kurtas": 2,
+        "q5_dresses": 24,
+        "q6_sweaters": 38
+      },
+      "avg_response_ms": 2128,
+      "observed_sources": {
+        "Amazon.in": 166
+      },
+      "top_returned_sources_in_targeted_probes": {},
+      "targeted_errors": [],
+      "sample_products": [
+        {
+          "query_id": "q1_tops",
+          "title": "Enitor Women's Typography Round Neck Cotton-Blend T-Shirts, Oversized Drop Shoul",
+          "source": "Amazon.in",
+          "price": 348.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops&prd",
+          "has_image": true
+        },
+        {
+          "query_id": "q1_tops",
+          "title": "Enitor Women's Typography Round Neck Cotton-Blend T-Shirts, Oversized Drop Shoul",
+          "source": "Amazon.in",
+          "price": 358.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops&prd",
+          "has_image": true
+        },
+        {
+          "query_id": "q1_tops",
+          "title": "London Hills Women's Casual Printed Round Neck Oversized Longline Drop Shoulder ",
+          "source": "Amazon.in",
+          "price": 299.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops&prd",
+          "has_image": true
+        }
+      ]
+    },
+    {
+      "retailer_id": "westside",
+      "name": "Westside",
+      "group": "existing",
+      "classification": "Strong",
+      "total_matched_all": 170,
+      "distinct_all": 169,
+      "total_matched_in_budget": 64,
+      "distinct_in_budget": 64,
+      "valid_images_in_budget": 64,
+      "valid_inr_prices_all": 170,
+      "usable_urls_in_budget": 64,
+      "direct_urls_in_budget": 0,
+      "google_shopping_urls_in_budget": 64,
+      "relevance_pct": 100.0,
+      "categories_covered_in_budget": 5,
+      "categories_covered_all": 5,
+      "organic_categories_count": 0,
+      "per_category_in_budget": {
+        "q1_tops": 21,
+        "q2_trousers": 13,
+        "q3_korean": 0,
+        "q4_kurtas": 5,
+        "q5_dresses": 10,
+        "q6_sweaters": 15
+      },
+      "per_category_all": {
+        "q1_tops": 35,
+        "q2_trousers": 36,
+        "q3_korean": 0,
+        "q4_kurtas": 40,
+        "q5_dresses": 28,
+        "q6_sweaters": 31
+      },
+      "avg_response_ms": 2263,
+      "observed_sources": {
+        "Westside": 170
+      },
+      "top_returned_sources_in_targeted_probes": {
+        "Westside": 170,
+        "Tata CLiQ Fashion": 20,
+        "tatacliq.com": 10
+      },
+      "targeted_errors": [],
+      "sample_products": [
+        {
+          "query_id": "q1_tops",
+          "title": "Westside LOV Teal Ruched-Detail Cotton-Blend Top - Green / XL",
+          "source": "Westside",
+          "price": 999.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Wes",
+          "has_image": true
+        },
+        {
+          "query_id": "q1_tops",
+          "title": "Westside Gia Dark Brown Crinkle-Textured Top",
+          "source": "Westside",
+          "price": 999.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Wes",
+          "has_image": true
+        },
+        {
+          "query_id": "q1_tops",
+          "title": "Westside LOV Teal Ruched-Detail Cotton-Blend Top - Green / S",
+          "source": "Westside",
+          "price": 999.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Wes",
+          "has_image": true
+        }
+      ]
+    },
+    {
+      "retailer_id": "meesho",
+      "name": "Meesho",
+      "group": "existing",
+      "classification": "Strong",
+      "total_matched_all": 200,
+      "distinct_all": 194,
+      "total_matched_in_budget": 200,
+      "distinct_in_budget": 194,
+      "valid_images_in_budget": 194,
+      "valid_inr_prices_all": 200,
+      "usable_urls_in_budget": 194,
+      "direct_urls_in_budget": 0,
+      "google_shopping_urls_in_budget": 194,
+      "relevance_pct": 97.9,
+      "categories_covered_in_budget": 5,
+      "categories_covered_all": 5,
+      "organic_categories_count": 0,
+      "per_category_in_budget": {
+        "q1_tops": 40,
+        "q2_trousers": 40,
+        "q3_korean": 0,
+        "q4_kurtas": 40,
+        "q5_dresses": 40,
+        "q6_sweaters": 40
+      },
+      "per_category_all": {
+        "q1_tops": 40,
+        "q2_trousers": 40,
+        "q3_korean": 0,
+        "q4_kurtas": 40,
+        "q5_dresses": 40,
+        "q6_sweaters": 40
+      },
+      "avg_response_ms": 2450,
+      "observed_sources": {
+        "Meesho": 199,
+        "meesho.com": 1
+      },
+      "top_returned_sources_in_targeted_probes": {
+        "Meesho": 199,
+        "meesho.com": 1
+      },
+      "targeted_errors": [],
+      "sample_products": [
+        {
+          "query_id": "q1_tops",
+          "title": "Women's Oversized V-Neck Color Block Sweatshirt – Casual Long Sleeve Relaxed Fit",
+          "source": "Meesho",
+          "price": 334.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Mee",
+          "has_image": true
+        },
+        {
+          "query_id": "q1_tops",
+          "title": "Women's Long T-Shirt Casual Oversized Tee",
+          "source": "Meesho",
+          "price": 396.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Mee",
+          "has_image": true
+        },
+        {
+          "query_id": "q1_tops",
+          "title": "LuxeApe Women's Oversized Combo Dropped Shoulder Baggy Fit Cotton Blend",
+          "source": "Meesho",
+          "price": 259.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Mee",
+          "has_image": true
+        }
+      ]
+    },
+    {
+      "retailer_id": "max_fashion",
+      "name": "Max Fashion",
+      "group": "existing",
+      "classification": "Moderate",
+      "total_matched_all": 7,
+      "distinct_all": 7,
+      "total_matched_in_budget": 7,
+      "distinct_in_budget": 7,
+      "valid_images_in_budget": 7,
+      "valid_inr_prices_all": 7,
+      "usable_urls_in_budget": 7,
+      "direct_urls_in_budget": 0,
+      "google_shopping_urls_in_budget": 7,
+      "relevance_pct": 100.0,
+      "categories_covered_in_budget": 3,
+      "categories_covered_all": 3,
+      "organic_categories_count": 0,
+      "per_category_in_budget": {
+        "q1_tops": 4,
+        "q2_trousers": 2,
+        "q3_korean": 0,
+        "q4_kurtas": 1,
+        "q5_dresses": 0,
+        "q6_sweaters": 0
+      },
+      "per_category_all": {
+        "q1_tops": 4,
+        "q2_trousers": 2,
+        "q3_korean": 0,
+        "q4_kurtas": 1,
+        "q5_dresses": 0,
+        "q6_sweaters": 0
+      },
+      "avg_response_ms": 1359,
+      "observed_sources": {
+        "Max Fashion": 6,
+        "maxfashion.in": 1
+      },
+      "top_returned_sources_in_targeted_probes": {
+        "Amazon.in": 76,
+        "AJIO.com": 51,
+        "Flipkart": 33,
+        "Myntra": 19,
+        "Nykaa Fashion": 9,
+        "Max Fashion": 6
+      },
+      "targeted_errors": [],
+      "sample_products": [
+        {
+          "query_id": "q1_tops",
+          "title": "Max Women Oversized Graphic T-shirt",
+          "source": "Max Fashion",
+          "price": 399.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Max",
+          "has_image": true
+        },
+        {
+          "query_id": "q1_tops",
+          "title": "max Women Oversized Back Printed T-shirt",
+          "source": "Max Fashion",
+          "price": 399.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Max",
+          "has_image": true
+        },
+        {
+          "query_id": "q1_tops",
+          "title": "Women max Top",
+          "source": "Max Fashion",
+          "price": 499.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Max",
+          "has_image": true
+        }
+      ]
+    },
+    {
+      "retailer_id": "savana",
+      "name": "Savana",
+      "group": "existing",
+      "classification": "Strong",
+      "total_matched_all": 160,
+      "distinct_all": 125,
+      "total_matched_in_budget": 139,
+      "distinct_in_budget": 106,
+      "valid_images_in_budget": 106,
+      "valid_inr_prices_all": 160,
+      "usable_urls_in_budget": 106,
+      "direct_urls_in_budget": 0,
+      "google_shopping_urls_in_budget": 106,
+      "relevance_pct": 100.0,
+      "categories_covered_in_budget": 4,
+      "categories_covered_all": 4,
+      "organic_categories_count": 0,
+      "per_category_in_budget": {
+        "q1_tops": 33,
+        "q2_trousers": 40,
+        "q3_korean": 0,
+        "q4_kurtas": 0,
+        "q5_dresses": 28,
+        "q6_sweaters": 38
+      },
+      "per_category_all": {
+        "q1_tops": 40,
+        "q2_trousers": 40,
+        "q3_korean": 0,
+        "q4_kurtas": 0,
+        "q5_dresses": 40,
+        "q6_sweaters": 40
+      },
+      "avg_response_ms": 5902,
+      "observed_sources": {
+        "Savana": 160
+      },
+      "top_returned_sources_in_targeted_probes": {
+        "Savana": 160,
+        "Myntra": 13,
+        "Amazon.in": 11,
+        "Flipkart": 7,
+        "amazon.in": 4,
+        "Myntra - MNow": 3
+      },
+      "targeted_errors": [],
+      "sample_products": [
+        {
+          "query_id": "q1_tops",
+          "title": "Savana black lucky number oversized drop shoulder tee (s), casual, relaxed, spor",
+          "source": "Savana",
+          "price": 483.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Sav",
+          "has_image": true
+        },
+        {
+          "query_id": "q1_tops",
+          "title": "Savana black lucky number oversized drop shoulder tee (xl), casual, relaxed, spo",
+          "source": "Savana",
+          "price": 483.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Sav",
+          "has_image": true
+        },
+        {
+          "query_id": "q1_tops",
+          "title": "Savana white lucky number oversized drop shoulder tee (xs), casual, relaxed, spo",
+          "source": "Savana",
+          "price": 483.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Sav",
+          "has_image": true
+        }
+      ]
+    },
+    {
+      "retailer_id": "myntra",
+      "name": "Myntra",
+      "group": "new",
+      "classification": "Strong",
+      "total_matched_all": 208,
+      "distinct_all": 200,
+      "total_matched_in_budget": 178,
+      "distinct_in_budget": 170,
+      "valid_images_in_budget": 170,
+      "valid_inr_prices_all": 208,
+      "usable_urls_in_budget": 170,
+      "direct_urls_in_budget": 0,
+      "google_shopping_urls_in_budget": 170,
+      "relevance_pct": 95.9,
+      "categories_covered_in_budget": 5,
+      "categories_covered_all": 5,
+      "organic_categories_count": 3,
+      "per_category_in_budget": {
+        "q1_tops": 39,
+        "q2_trousers": 41,
+        "q3_korean": 0,
+        "q4_kurtas": 36,
+        "q5_dresses": 34,
+        "q6_sweaters": 28
+      },
+      "per_category_all": {
+        "q1_tops": 40,
+        "q2_trousers": 44,
+        "q3_korean": 0,
+        "q4_kurtas": 49,
+        "q5_dresses": 40,
+        "q6_sweaters": 35
+      },
+      "avg_response_ms": 1983,
+      "observed_sources": {
+        "Myntra": 207,
+        "Myntra - MNow": 1
+      },
+      "top_returned_sources_in_targeted_probes": {
+        "Myntra": 193,
+        "Amazon.in": 3,
+        "The Souled Store": 2,
+        "Flipkart": 2
+      },
+      "targeted_errors": [],
+      "sample_products": [
+        {
+          "query_id": "q2_trousers",
+          "title": "The Roadster Life Co. Women Wide Leg Casual Trousers(30) by Myntra",
+          "source": "Myntra",
+          "price": 630.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's wide-leg trousers&prds=pr",
+          "has_image": true
+        },
+        {
+          "query_id": "q2_trousers",
+          "title": "KOTTY Women's High-rise Loose Fit",
+          "source": "Myntra",
+          "price": 439.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's wide-leg trousers&prds=ca",
+          "has_image": true
+        },
+        {
+          "query_id": "q2_trousers",
+          "title": "The Roadster Life Co. Women Wide Leg Casual Trousers(28) by Myntra",
+          "source": "Myntra",
+          "price": 630.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's wide-leg trousers&prds=pr",
+          "has_image": true
+        }
+      ]
+    },
+    {
+      "retailer_id": "ajio",
+      "name": "AJIO",
+      "group": "new",
+      "classification": "Strong",
+      "total_matched_all": 185,
+      "distinct_all": 178,
+      "total_matched_in_budget": 151,
+      "distinct_in_budget": 145,
+      "valid_images_in_budget": 145,
+      "valid_inr_prices_all": 185,
+      "usable_urls_in_budget": 145,
+      "direct_urls_in_budget": 0,
+      "google_shopping_urls_in_budget": 145,
+      "relevance_pct": 98.6,
+      "categories_covered_in_budget": 4,
+      "categories_covered_all": 4,
+      "organic_categories_count": 3,
+      "per_category_in_budget": {
+        "q1_tops": 0,
+        "q2_trousers": 36,
+        "q3_korean": 0,
+        "q4_kurtas": 44,
+        "q5_dresses": 35,
+        "q6_sweaters": 36
+      },
+      "per_category_all": {
+        "q1_tops": 0,
+        "q2_trousers": 42,
+        "q3_korean": 0,
+        "q4_kurtas": 58,
+        "q5_dresses": 45,
+        "q6_sweaters": 40
+      },
+      "avg_response_ms": 5038,
+      "observed_sources": {
+        "AJIO.com": 116,
+        "ajio.com": 66,
+        "luxe.ajio.com": 3
+      },
+      "top_returned_sources_in_targeted_probes": {
+        "AJIO.com": 101,
+        "ajio.com": 56,
+        "luxe.ajio.com": 3
+      },
+      "targeted_errors": [
+        {
+          "query_id": "q1_tops",
+          "error": "Search timed out after 20s."
+        }
+      ],
+      "sample_products": [
+        {
+          "query_id": "q2_trousers",
+          "title": "KOTTY Women's Relaxed Straight Fit High Waist Pleated Wide Leg Trousers",
+          "source": "AJIO.com",
+          "price": 420.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's wide-leg trousers&prds=ca",
+          "has_image": true
+        },
+        {
+          "query_id": "q2_trousers",
+          "title": "KOTTY Flared Pants with Front Slit For Women",
+          "source": "AJIO.com",
+          "price": 725.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's wide-leg trousers&prds=ca",
+          "has_image": true
+        },
+        {
+          "query_id": "q4_kurtas",
+          "title": "Janasya Geometric Print Straight Kurta For Women",
+          "source": "ajio.com",
+          "price": 431.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's ethnic kurtas&prds=catalo",
+          "has_image": true
+        }
+      ]
+    },
+    {
+      "retailer_id": "hm_india",
+      "name": "H&M India",
+      "group": "new",
+      "classification": "Strong",
+      "total_matched_all": 113,
+      "distinct_all": 47,
+      "total_matched_in_budget": 49,
+      "distinct_in_budget": 22,
+      "valid_images_in_budget": 22,
+      "valid_inr_prices_all": 113,
+      "usable_urls_in_budget": 22,
+      "direct_urls_in_budget": 0,
+      "google_shopping_urls_in_budget": 22,
+      "relevance_pct": 100.0,
+      "categories_covered_in_budget": 3,
+      "categories_covered_all": 4,
+      "organic_categories_count": 0,
+      "per_category_in_budget": {
+        "q1_tops": 0,
+        "q2_trousers": 28,
+        "q3_korean": 0,
+        "q4_kurtas": 0,
+        "q5_dresses": 10,
+        "q6_sweaters": 11
+      },
+      "per_category_all": {
+        "q1_tops": 0,
+        "q2_trousers": 35,
+        "q3_korean": 0,
+        "q4_kurtas": 13,
+        "q5_dresses": 33,
+        "q6_sweaters": 32
+      },
+      "avg_response_ms": 5229,
+      "observed_sources": {
+        "hm.com": 113
+      },
+      "top_returned_sources_in_targeted_probes": {
+        "hm.com": 113,
+        "Myntra": 24,
+        "Flipkart": 16,
+        "ubuy.co.in": 5,
+        "meesho.com": 1,
+        "Meesho": 1
+      },
+      "targeted_errors": [
+        {
+          "query_id": "q1_tops",
+          "error": "Search timed out after 20s."
+        }
+      ],
+      "sample_products": [
+        {
+          "query_id": "q2_trousers",
+          "title": "Women's Dark brown Wide paper bag trousers | H&M IN",
+          "source": "hm.com",
+          "price": 899.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's wide-leg trousers H&M&prd",
+          "has_image": true
+        },
+        {
+          "query_id": "q2_trousers",
+          "title": "Women's Black/Patterned Wide trousers | H&M IN",
+          "source": "hm.com",
+          "price": 1499.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's wide-leg trousers H&M&prd",
+          "has_image": true
+        },
+        {
+          "query_id": "q2_trousers",
+          "title": "Women's Denim blue Wide paper bag trousers | H&M IN",
+          "source": "hm.com",
+          "price": 899.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's wide-leg trousers H&M&prd",
+          "has_image": true
+        }
+      ]
+    },
+    {
+      "retailer_id": "flipkart",
+      "name": "Flipkart",
+      "group": "new",
+      "classification": "Strong",
+      "total_matched_all": 162,
+      "distinct_all": 139,
+      "total_matched_in_budget": 158,
+      "distinct_in_budget": 136,
+      "valid_images_in_budget": 136,
+      "valid_inr_prices_all": 162,
+      "usable_urls_in_budget": 136,
+      "direct_urls_in_budget": 0,
+      "google_shopping_urls_in_budget": 136,
+      "relevance_pct": 65.4,
+      "categories_covered_in_budget": 4,
+      "categories_covered_all": 4,
+      "organic_categories_count": 1,
+      "per_category_in_budget": {
+        "q1_tops": 0,
+        "q2_trousers": 40,
+        "q3_korean": 0,
+        "q4_kurtas": 38,
+        "q5_dresses": 40,
+        "q6_sweaters": 40
+      },
+      "per_category_all": {
+        "q1_tops": 0,
+        "q2_trousers": 40,
+        "q3_korean": 0,
+        "q4_kurtas": 42,
+        "q5_dresses": 40,
+        "q6_sweaters": 40
+      },
+      "avg_response_ms": 8445,
+      "observed_sources": {
+        "Flipkart": 162
+      },
+      "top_returned_sources_in_targeted_probes": {
+        "Flipkart": 160
+      },
+      "targeted_errors": [
+        {
+          "query_id": "q1_tops",
+          "error": "Search timed out after 20s."
+        }
+      ],
+      "sample_products": [
+        {
+          "query_id": "q4_kurtas",
+          "title": "Hritika Women Kurta Pant Set",
+          "source": "Flipkart",
+          "price": 759.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's ethnic kurtas&prds=catalo",
+          "has_image": true
+        },
+        {
+          "query_id": "q2_trousers",
+          "title": "Vestiyaplus Flared Women",
+          "source": "Flipkart",
+          "price": 399.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's wide-leg trousers Flipkar",
+          "has_image": true
+        },
+        {
+          "query_id": "q2_trousers",
+          "title": "Valles365 By S.C. Flared Women",
+          "source": "Flipkart",
+          "price": 491.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's wide-leg trousers Flipkar",
+          "has_image": true
+        }
+      ]
+    },
+    {
+      "retailer_id": "nykaa_fashion",
+      "name": "Nykaa Fashion",
+      "group": "new",
+      "classification": "Strong",
+      "total_matched_all": 120,
+      "distinct_all": 119,
+      "total_matched_in_budget": 65,
+      "distinct_in_budget": 65,
+      "valid_images_in_budget": 65,
+      "valid_inr_prices_all": 120,
+      "usable_urls_in_budget": 65,
+      "direct_urls_in_budget": 0,
+      "google_shopping_urls_in_budget": 65,
+      "relevance_pct": 100.0,
+      "categories_covered_in_budget": 3,
+      "categories_covered_all": 3,
+      "organic_categories_count": 0,
+      "per_category_in_budget": {
+        "q1_tops": 0,
+        "q2_trousers": 37,
+        "q3_korean": 0,
+        "q4_kurtas": 4,
+        "q5_dresses": 24,
+        "q6_sweaters": 0
+      },
+      "per_category_all": {
+        "q1_tops": 0,
+        "q2_trousers": 40,
+        "q3_korean": 0,
+        "q4_kurtas": 40,
+        "q5_dresses": 40,
+        "q6_sweaters": 0
+      },
+      "avg_response_ms": 9030,
+      "observed_sources": {
+        "Nykaa Fashion": 120
+      },
+      "top_returned_sources_in_targeted_probes": {
+        "Nykaa Fashion": 120
+      },
+      "targeted_errors": [
+        {
+          "query_id": "q1_tops",
+          "error": "Search timed out after 20s."
+        },
+        {
+          "query_id": "q6_sweaters",
+          "error": "Search timed out after 20s."
+        }
+      ],
+      "sample_products": [
+        {
+          "query_id": "q2_trousers",
+          "title": "Twenty Dresses by Nykaa Fashion Womens Grey Polyester Pleated High Waist Wide Le",
+          "source": "Nykaa Fashion",
+          "price": 1350.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's wide-leg trousers Nykaa F",
+          "has_image": true
+        },
+        {
+          "query_id": "q2_trousers",
+          "title": "Twenty Dresses by Nykaa Fashion High-Waisted Wide-Leg Trousers At Nykaa Fashion",
+          "source": "Nykaa Fashion",
+          "price": 1354.5,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's wide-leg trousers Nykaa F",
+          "has_image": true
+        },
+        {
+          "query_id": "q2_trousers",
+          "title": "Twenty Dresses by Nykaa Fashion Women Black Solid Wide-Leg Korean Trousers At Ny",
+          "source": "Nykaa Fashion",
+          "price": 1260.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's wide-leg trousers Nykaa F",
+          "has_image": true
+        }
+      ]
+    },
+    {
+      "retailer_id": "tata_cliq_fashion",
+      "name": "Tata CLiQ Fashion",
+      "group": "new",
+      "classification": "Strong",
+      "total_matched_all": 206,
+      "distinct_all": 185,
+      "total_matched_in_budget": 123,
+      "distinct_in_budget": 108,
+      "valid_images_in_budget": 108,
+      "valid_inr_prices_all": 206,
+      "usable_urls_in_budget": 108,
+      "direct_urls_in_budget": 0,
+      "google_shopping_urls_in_budget": 108,
+      "relevance_pct": 93.5,
+      "categories_covered_in_budget": 5,
+      "categories_covered_all": 5,
+      "organic_categories_count": 2,
+      "per_category_in_budget": {
+        "q1_tops": 30,
+        "q2_trousers": 25,
+        "q3_korean": 0,
+        "q4_kurtas": 25,
+        "q5_dresses": 22,
+        "q6_sweaters": 21
+      },
+      "per_category_all": {
+        "q1_tops": 39,
+        "q2_trousers": 40,
+        "q3_korean": 0,
+        "q4_kurtas": 45,
+        "q5_dresses": 42,
+        "q6_sweaters": 40
+      },
+      "avg_response_ms": 2004,
+      "observed_sources": {
+        "Tata CLiQ Fashion": 125,
+        "tatacliq.com": 70,
+        "TATA CLiQ LUXURY": 5,
+        "Tata CLiQ Jewellery": 6
+      },
+      "top_returned_sources_in_targeted_probes": {
+        "Tata CLiQ Fashion": 120,
+        "tatacliq.com": 68,
+        "Tata CLiQ Jewellery": 6,
+        "TATA CLiQ LUXURY": 5,
+        "AJIO.com": 1
+      },
+      "targeted_errors": [],
+      "sample_products": [
+        {
+          "query_id": "q4_kurtas",
+          "title": "Cotton Culture Floral Printed Cotton Straight Kurta Women",
+          "source": "tatacliq.com",
+          "price": 799.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's ethnic kurtas&prds=catalo",
+          "has_image": true
+        },
+        {
+          "query_id": "q5_dresses",
+          "title": "Bewakoof Women's White All Over Printed Flared Mini Dress",
+          "source": "Tata CLiQ Fashion",
+          "price": 999.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's casual dresses&prds=catal",
+          "has_image": true
+        },
+        {
+          "query_id": "q1_tops",
+          "title": "Style Quotient Women Solid Polycotton Smart Casual Oversized Shirt",
+          "source": "Tata CLiQ Fashion",
+          "price": 699.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Tat",
+          "has_image": true
+        }
+      ]
+    },
+    {
+      "retailer_id": "and_india",
+      "name": "AND",
+      "group": "new",
+      "classification": "Weak",
+      "total_matched_all": 4,
+      "distinct_all": 3,
+      "total_matched_in_budget": 0,
+      "distinct_in_budget": 0,
+      "valid_images_in_budget": 0,
+      "valid_inr_prices_all": 4,
+      "usable_urls_in_budget": 0,
+      "direct_urls_in_budget": 0,
+      "google_shopping_urls_in_budget": 0,
+      "relevance_pct": 0.0,
+      "categories_covered_in_budget": 0,
+      "categories_covered_all": 1,
+      "organic_categories_count": 0,
+      "per_category_in_budget": {
+        "q1_tops": 0,
+        "q2_trousers": 0,
+        "q3_korean": 0,
+        "q4_kurtas": 0,
+        "q5_dresses": 0,
+        "q6_sweaters": 0
+      },
+      "per_category_all": {
+        "q1_tops": 0,
+        "q2_trousers": 0,
+        "q3_korean": 0,
+        "q4_kurtas": 0,
+        "q5_dresses": 4,
+        "q6_sweaters": 0
+      },
+      "avg_response_ms": 4592,
+      "observed_sources": {
+        "AND": 4
+      },
+      "top_returned_sources_in_targeted_probes": {
+        "Amazon.in": 149,
+        "theindianethnicco.com": 39,
+        "AND": 3,
+        "Global Desi": 2,
+        "AJIO.com": 1,
+        "Myntra": 1
+      },
+      "targeted_errors": [],
+      "sample_products": []
+    },
+    {
+      "retailer_id": "biba",
+      "name": "Biba",
+      "group": "new",
+      "classification": "Strong",
+      "total_matched_all": 56,
+      "distinct_all": 56,
+      "total_matched_in_budget": 34,
+      "distinct_in_budget": 34,
+      "valid_images_in_budget": 34,
+      "valid_inr_prices_all": 56,
+      "usable_urls_in_budget": 34,
+      "direct_urls_in_budget": 0,
+      "google_shopping_urls_in_budget": 34,
+      "relevance_pct": 100.0,
+      "categories_covered_in_budget": 4,
+      "categories_covered_all": 5,
+      "organic_categories_count": 0,
+      "per_category_in_budget": {
+        "q1_tops": 8,
+        "q2_trousers": 6,
+        "q3_korean": 0,
+        "q4_kurtas": 17,
+        "q5_dresses": 3,
+        "q6_sweaters": 0
+      },
+      "per_category_all": {
+        "q1_tops": 9,
+        "q2_trousers": 6,
+        "q3_korean": 0,
+        "q4_kurtas": 25,
+        "q5_dresses": 15,
+        "q6_sweaters": 1
+      },
+      "avg_response_ms": 1375,
+      "observed_sources": {
+        "Biba.in": 56
+      },
+      "top_returned_sources_in_targeted_probes": {
+        "Biba.in": 56,
+        "Myntra": 54,
+        "Amazon.in": 32,
+        "Tata CLiQ Fashion": 26,
+        "AJIO.com": 16,
+        "Nykaa Fashion": 4
+      },
+      "targeted_errors": [],
+      "sample_products": [
+        {
+          "query_id": "q1_tops",
+          "title": "BIBA Women Printed Cotton A-Line Casual Shirt",
+          "source": "Biba.in",
+          "price": 650.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Bib",
+          "has_image": true
+        },
+        {
+          "query_id": "q1_tops",
+          "title": "Biba Women Blue Printed Relaxed Fit Shirt",
+          "source": "Biba.in",
+          "price": 650.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Bib",
+          "has_image": true
+        },
+        {
+          "query_id": "q1_tops",
+          "title": "Biba Women Blue Printed High-Low Top",
+          "source": "Biba.in",
+          "price": 900.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Bib",
+          "has_image": true
+        }
+      ]
+    },
+    {
+      "retailer_id": "libas",
+      "name": "Libas",
+      "group": "new",
+      "classification": "Strong",
+      "total_matched_all": 34,
+      "distinct_all": 33,
+      "total_matched_in_budget": 30,
+      "distinct_in_budget": 29,
+      "valid_images_in_budget": 29,
+      "valid_inr_prices_all": 34,
+      "usable_urls_in_budget": 29,
+      "direct_urls_in_budget": 0,
+      "google_shopping_urls_in_budget": 29,
+      "relevance_pct": 100.0,
+      "categories_covered_in_budget": 3,
+      "categories_covered_all": 4,
+      "organic_categories_count": 0,
+      "per_category_in_budget": {
+        "q1_tops": 0,
+        "q2_trousers": 9,
+        "q3_korean": 0,
+        "q4_kurtas": 10,
+        "q5_dresses": 11,
+        "q6_sweaters": 0
+      },
+      "per_category_all": {
+        "q1_tops": 0,
+        "q2_trousers": 9,
+        "q3_korean": 0,
+        "q4_kurtas": 12,
+        "q5_dresses": 12,
+        "q6_sweaters": 1
+      },
+      "avg_response_ms": 6038,
+      "observed_sources": {
+        "Libas": 34
+      },
+      "top_returned_sources_in_targeted_probes": {
+        "Myntra": 38,
+        "Libas": 34,
+        "Amazon.in": 29,
+        "Flipkart": 26,
+        "Nykaa Fashion": 13,
+        "Lifestylestores.com": 7
+      },
+      "targeted_errors": [
+        {
+          "query_id": "q1_tops",
+          "error": "Search timed out after 20s."
+        }
+      ],
+      "sample_products": [
+        {
+          "query_id": "q2_trousers",
+          "title": "Libas Solid Cotton Women Trousers",
+          "source": "Libas",
+          "price": 699.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's wide-leg trousers Libas&p",
+          "has_image": true
+        },
+        {
+          "query_id": "q2_trousers",
+          "title": "Libas Floral Cotton Trouser",
+          "source": "Libas",
+          "price": 999.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's wide-leg trousers Libas&p",
+          "has_image": true
+        },
+        {
+          "query_id": "q2_trousers",
+          "title": "Libas Women's Solid Silk Regular Trousers",
+          "source": "Libas",
+          "price": 259.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's wide-leg trousers Libas&p",
+          "has_image": true
+        }
+      ]
+    },
+    {
+      "retailer_id": "bewakoof",
+      "name": "Bewakoof",
+      "group": "new",
+      "classification": "Moderate",
+      "total_matched_all": 14,
+      "distinct_all": 14,
+      "total_matched_in_budget": 12,
+      "distinct_in_budget": 12,
+      "valid_images_in_budget": 12,
+      "valid_inr_prices_all": 14,
+      "usable_urls_in_budget": 12,
+      "direct_urls_in_budget": 0,
+      "google_shopping_urls_in_budget": 12,
+      "relevance_pct": 100.0,
+      "categories_covered_in_budget": 3,
+      "categories_covered_all": 3,
+      "organic_categories_count": 0,
+      "per_category_in_budget": {
+        "q1_tops": 1,
+        "q2_trousers": 0,
+        "q3_korean": 0,
+        "q4_kurtas": 0,
+        "q5_dresses": 8,
+        "q6_sweaters": 3
+      },
+      "per_category_all": {
+        "q1_tops": 2,
+        "q2_trousers": 0,
+        "q3_korean": 0,
+        "q4_kurtas": 0,
+        "q5_dresses": 9,
+        "q6_sweaters": 3
+      },
+      "avg_response_ms": 3872,
+      "observed_sources": {
+        "Bewakoof.com": 14
+      },
+      "top_returned_sources_in_targeted_probes": {
+        "Amazon.in": 54,
+        "Myntra": 44,
+        "AJIO.com": 30,
+        "Showoffff": 18,
+        "Flipkart": 15,
+        "Bewakoof.com": 14
+      },
+      "targeted_errors": [],
+      "sample_products": [
+        {
+          "query_id": "q1_tops",
+          "title": "Bewakoof Women Typography Oversized Fit T-shirt For Women",
+          "source": "Bewakoof.com",
+          "price": 599.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Bew",
+          "has_image": true
+        },
+        {
+          "query_id": "q5_dresses",
+          "title": "Bewakoof Women's White All Over Printed Flared Mini Dress",
+          "source": "Bewakoof.com",
+          "price": 999.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's casual dresses Bewakoof&p",
+          "has_image": true
+        },
+        {
+          "query_id": "q5_dresses",
+          "title": "Bewakoof Women's Navy Blue All Over Printed Flared Dress",
+          "source": "Bewakoof.com",
+          "price": 1499.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's casual dresses Bewakoof&p",
+          "has_image": true
+        }
+      ]
+    },
+    {
+      "retailer_id": "decathlon",
+      "name": "Decathlon",
+      "group": "new",
+      "classification": "Strong",
+      "total_matched_all": 64,
+      "distinct_all": 61,
+      "total_matched_in_budget": 33,
+      "distinct_in_budget": 30,
+      "valid_images_in_budget": 30,
+      "valid_inr_prices_all": 64,
+      "usable_urls_in_budget": 30,
+      "direct_urls_in_budget": 0,
+      "google_shopping_urls_in_budget": 30,
+      "relevance_pct": 83.3,
+      "categories_covered_in_budget": 5,
+      "categories_covered_all": 5,
+      "organic_categories_count": 0,
+      "per_category_in_budget": {
+        "q1_tops": 13,
+        "q2_trousers": 7,
+        "q3_korean": 0,
+        "q4_kurtas": 4,
+        "q5_dresses": 5,
+        "q6_sweaters": 4
+      },
+      "per_category_all": {
+        "q1_tops": 14,
+        "q2_trousers": 23,
+        "q3_korean": 0,
+        "q4_kurtas": 4,
+        "q5_dresses": 8,
+        "q6_sweaters": 15
+      },
+      "avg_response_ms": 3901,
+      "observed_sources": {
+        "Decathlon Sports India": 62,
+        "decathlon.in": 2
+      },
+      "top_returned_sources_in_targeted_probes": {
+        "Decathlon Sports India": 62,
+        "AJIO.com": 52,
+        "Tata CLiQ Fashion": 36,
+        "tatacliq.com": 11,
+        "Zepto": 10,
+        "TATA CLiQ LUXURY": 5
+      },
+      "targeted_errors": [],
+      "sample_products": [
+        {
+          "query_id": "q1_tops",
+          "title": "Women Decathlon Typography Printed T-shirt'\"'by Myntra",
+          "source": "Decathlon Sports India",
+          "price": 599.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Dec",
+          "has_image": true
+        },
+        {
+          "query_id": "q1_tops",
+          "title": "Women Decathlon Modern Dance Loose Sweatshirt Breathable Boat Neck Ultra",
+          "source": "Decathlon Sports India",
+          "price": 899.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Dec",
+          "has_image": true
+        },
+        {
+          "query_id": "q1_tops",
+          "title": "Oversize Cotton T-Shirt Women Fitness Loose Crew Neck Lemonade Yellow",
+          "source": "Decathlon Sports India",
+          "price": 999.0,
+          "link_type": "google_shopping",
+          "url_prefix": "https://www.google.com/search?ibp=oshop&q=Women's oversized casual tops Dec",
+          "has_image": true
+        }
+      ]
+    }
+  ]
+}

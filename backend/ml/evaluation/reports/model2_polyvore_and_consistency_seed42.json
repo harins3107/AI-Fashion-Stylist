@@ -1,0 +1,560 @@
+{
+  "stage": "stage_4_projection_head_and_quantization_audit",
+  "timestamp_utc": "2026-12-23T05:08:24.084676+00:00",
+  "seed": 42,
+  "polyvore_dataset_stats": {
+    "source_dataset": "Marqo/polyvore (shard 0, Apache-2.0 card; xthan/polyvore-dataset)",
+    "total_eligible_wearable_outfits_in_shard": 2150,
+    "selected_outfits": 450,
+    "outfits_by_split": {
+      "train": 270,
+      "val": 90,
+      "test": 90
+    },
+    "items_by_split": {
+      "train": 1169,
+      "val": 373,
+      "test": 383
+    },
+    "total_items": 1925,
+    "items_by_coarse_category": {
+      "accessories": 213,
+      "bags": 283,
+      "bottoms": 154,
+      "dresses": 103,
+      "footwear": 344,
+      "jewellery": 376,
+      "outerwear": 161,
+      "tops": 291
+    },
+    "seed": 42,
+    "strict_outfit_disjoint_splits": true
+  },
+  "fp32_vs_int8_consistency": {
+    "diag_images_600": {
+      "num_vectors": 600,
+      "embedding_dim": 768,
+      "cosine_sim_mean": 0.9834,
+      "cosine_sim_std": 0.00615,
+      "cosine_sim_p05": 0.97273,
+      "cosine_sim_median": 0.98466,
+      "cosine_sim_min": 0.92905,
+      "l2_error_mean": 0.17962,
+      "l2_error_max": 0.37669,
+      "top5_neighbor_jaccard_mean": 0.719,
+      "top10_neighbor_jaccard_mean": 0.7499
+    },
+    "polyvore_images_1925": {
+      "num_vectors": 1925,
+      "embedding_dim": 768,
+      "cosine_sim_mean": 0.98576,
+      "cosine_sim_std": 0.00531,
+      "cosine_sim_p05": 0.97587,
+      "cosine_sim_median": 0.98683,
+      "cosine_sim_min": 0.94621,
+      "l2_error_mean": 0.16618,
+      "l2_error_max": 0.328,
+      "top5_neighbor_jaccard_mean": 0.7603,
+      "top10_neighbor_jaccard_mean": 0.7727
+    },
+    "diag_display_texts_600": {
+      "num_vectors": 600,
+      "embedding_dim": 768,
+      "cosine_sim_mean": 0.86971,
+      "cosine_sim_std": 0.08487,
+      "cosine_sim_p05": 0.71618,
+      "cosine_sim_median": 0.88664,
+      "cosine_sim_min": 0.57847,
+      "l2_error_mean": 0.48188,
+      "l2_error_max": 0.91819,
+      "top5_neighbor_jaccard_mean": 0.5624,
+      "top10_neighbor_jaccard_mean": 0.5509
+    },
+    "diag_attribute_queries_600": {
+      "num_vectors": 600,
+      "embedding_dim": 768,
+      "cosine_sim_mean": 0.98003,
+      "cosine_sim_std": 0.0135,
+      "cosine_sim_p05": 0.95782,
+      "cosine_sim_median": 0.98534,
+      "cosine_sim_min": 0.83594,
+      "l2_error_mean": 0.19101,
+      "l2_error_max": 0.57281,
+      "top5_neighbor_jaccard_mean": 0.6972,
+      "top10_neighbor_jaccard_mean": 0.7773
+    }
+  },
+  "polyvore_compatibility_experiments": {
+    "fashion_clip_fp32": {
+      "runtime_backbone": "fashion_clip_fp32",
+      "embed_dim": 512,
+      "head_parameters": 50195,
+      "checkpoint_path": "backend\\ml\\checkpoints\\model2_compat_head_v1\\fashion_clip_fp32\\compat_projection_head.pt",
+      "checkpoint_size_kb": 200.4,
+      "train_seconds_cpu": 9.91,
+      "head_batch20_latency_ms": 0.905,
+      "best_epoch": 4,
+      "pair_counts": {
+        "train_pairs": 7976,
+        "val_pairs": 1204,
+        "test_pairs": 1330
+      },
+      "pretrained_cosine_baseline": {
+        "val_auc": 0.567,
+        "test_auc": 0.5936,
+        "test_auc_95ci": [
+          0.5625,
+          0.6216
+        ],
+        "test_pr_auc": 0.575,
+        "fitb_4choice_queries": 1330,
+        "fitb_4choice_accuracy": 0.3947,
+        "fitb_random_baseline": 0.25,
+        "retrieval_queries": 1330,
+        "recall@1": 0.0684,
+        "recall@5": 0.2226,
+        "recall@10": 0.388,
+        "precision@5": 0.0472,
+        "mrr": 0.1691
+      },
+      "trained_projection_head": {
+        "val_auc": 0.6031,
+        "test_auc": 0.6452,
+        "test_auc_95ci": [
+          0.6186,
+          0.6742
+        ],
+        "test_pr_auc": 0.6289,
+        "fitb_4choice_queries": 1330,
+        "fitb_4choice_accuracy": 0.4173,
+        "fitb_random_baseline": 0.25,
+        "retrieval_queries": 1330,
+        "recall@1": 0.0707,
+        "recall@5": 0.2609,
+        "recall@10": 0.4256,
+        "precision@5": 0.0547,
+        "mrr": 0.1861
+      },
+      "delta_vs_baseline": {
+        "test_auc_delta": 0.0516,
+        "test_pr_auc_delta": 0.0539,
+        "fitb_acc_delta": 0.0226,
+        "recall@5_delta": 0.0383
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.015,
+          "val_auc": 0.5931
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.962,
+          "val_auc": 0.5961
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.9099,
+          "val_auc": 0.6004
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.8791,
+          "val_auc": 0.6031
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.8356,
+          "val_auc": 0.5997
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.799,
+          "val_auc": 0.5997
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.7615,
+          "val_auc": 0.5977
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.7204,
+          "val_auc": 0.5925
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.6968,
+          "val_auc": 0.5932
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.6646,
+          "val_auc": 0.5917
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.6395,
+          "val_auc": 0.593
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.6148,
+          "val_auc": 0.5923
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.5885,
+          "val_auc": 0.5895
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.5909,
+          "val_auc": 0.5897
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.5707,
+          "val_auc": 0.5893
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.5688,
+          "val_auc": 0.5883
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.5649,
+          "val_auc": 0.5888
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.5527,
+          "val_auc": 0.5885
+        }
+      ]
+    },
+    "marqo_siglip_fp32": {
+      "runtime_backbone": "marqo_siglip_fp32",
+      "embed_dim": 768,
+      "head_parameters": 75027,
+      "checkpoint_path": "backend\\ml\\checkpoints\\model2_compat_head_v1\\marqo_siglip_fp32\\compat_projection_head.pt",
+      "checkpoint_size_kb": 297.4,
+      "train_seconds_cpu": 13.01,
+      "head_batch20_latency_ms": 0.942,
+      "best_epoch": 1,
+      "pair_counts": {
+        "train_pairs": 7976,
+        "val_pairs": 1204,
+        "test_pairs": 1330
+      },
+      "pretrained_cosine_baseline": {
+        "val_auc": 0.5954,
+        "test_auc": 0.6217,
+        "test_auc_95ci": [
+          0.5899,
+          0.6515
+        ],
+        "test_pr_auc": 0.6114,
+        "fitb_4choice_queries": 1330,
+        "fitb_4choice_accuracy": 0.4203,
+        "fitb_random_baseline": 0.25,
+        "retrieval_queries": 1330,
+        "recall@1": 0.094,
+        "recall@5": 0.2797,
+        "recall@10": 0.4316,
+        "precision@5": 0.0592,
+        "mrr": 0.2029
+      },
+      "trained_projection_head": {
+        "val_auc": 0.615,
+        "test_auc": 0.6691,
+        "test_auc_95ci": [
+          0.6408,
+          0.696
+        ],
+        "test_pr_auc": 0.659,
+        "fitb_4choice_queries": 1330,
+        "fitb_4choice_accuracy": 0.4429,
+        "fitb_random_baseline": 0.25,
+        "retrieval_queries": 1330,
+        "recall@1": 0.1023,
+        "recall@5": 0.2992,
+        "recall@10": 0.4609,
+        "precision@5": 0.0626,
+        "mrr": 0.2162
+      },
+      "delta_vs_baseline": {
+        "test_auc_delta": 0.0474,
+        "test_pr_auc_delta": 0.0476,
+        "fitb_acc_delta": 0.0226,
+        "recall@5_delta": 0.0195
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0195,
+          "val_auc": 0.615
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.949,
+          "val_auc": 0.613
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.8924,
+          "val_auc": 0.6124
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.8313,
+          "val_auc": 0.6104
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.7832,
+          "val_auc": 0.6037
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.7132,
+          "val_auc": 0.6094
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.6691,
+          "val_auc": 0.609
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.6435,
+          "val_auc": 0.6016
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.6128,
+          "val_auc": 0.6051
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.5785,
+          "val_auc": 0.6033
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.5408,
+          "val_auc": 0.606
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.5287,
+          "val_auc": 0.6003
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.5002,
+          "val_auc": 0.6026
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.5046,
+          "val_auc": 0.6048
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.4883,
+          "val_auc": 0.6032
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.4722,
+          "val_auc": 0.6015
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.4747,
+          "val_auc": 0.6015
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.4712,
+          "val_auc": 0.6017
+        }
+      ]
+    },
+    "marqo_siglip_int8": {
+      "runtime_backbone": "marqo_siglip_int8",
+      "embed_dim": 768,
+      "head_parameters": 75027,
+      "checkpoint_path": "backend\\ml\\checkpoints\\model2_compat_head_v1\\marqo_siglip_int8\\compat_projection_head.pt",
+      "checkpoint_size_kb": 297.4,
+      "train_seconds_cpu": 15.6,
+      "head_batch20_latency_ms": 1.052,
+      "best_epoch": 1,
+      "pair_counts": {
+        "train_pairs": 7976,
+        "val_pairs": 1204,
+        "test_pairs": 1330
+      },
+      "pretrained_cosine_baseline": {
+        "val_auc": 0.5884,
+        "test_auc": 0.6178,
+        "test_auc_95ci": [
+          0.5845,
+          0.6477
+        ],
+        "test_pr_auc": 0.6097,
+        "fitb_4choice_queries": 1330,
+        "fitb_4choice_accuracy": 0.409,
+        "fitb_random_baseline": 0.25,
+        "retrieval_queries": 1330,
+        "recall@1": 0.0902,
+        "recall@5": 0.2759,
+        "recall@10": 0.4286,
+        "precision@5": 0.0588,
+        "mrr": 0.2004
+      },
+      "trained_projection_head": {
+        "val_auc": 0.6142,
+        "test_auc": 0.6629,
+        "test_auc_95ci": [
+          0.6348,
+          0.6901
+        ],
+        "test_pr_auc": 0.6508,
+        "fitb_4choice_queries": 1330,
+        "fitb_4choice_accuracy": 0.4414,
+        "fitb_random_baseline": 0.25,
+        "retrieval_queries": 1330,
+        "recall@1": 0.0902,
+        "recall@5": 0.2812,
+        "recall@10": 0.4489,
+        "precision@5": 0.0592,
+        "mrr": 0.2071
+      },
+      "delta_vs_baseline": {
+        "test_auc_delta": 0.0451,
+        "test_pr_auc_delta": 0.0411,
+        "fitb_acc_delta": 0.0324,
+        "recall@5_delta": 0.0053
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0218,
+          "val_auc": 0.6142
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.9491,
+          "val_auc": 0.6098
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.8915,
+          "val_auc": 0.6086
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.8329,
+          "val_auc": 0.6025
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.7867,
+          "val_auc": 0.6053
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.7223,
+          "val_auc": 0.5929
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.6802,
+          "val_auc": 0.5905
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.6536,
+          "val_auc": 0.5946
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.6162,
+          "val_auc": 0.5917
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.5884,
+          "val_auc": 0.5891
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.5468,
+          "val_auc": 0.5809
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.5353,
+          "val_auc": 0.5845
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.5143,
+          "val_auc": 0.5831
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.5067,
+          "val_auc": 0.5823
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.4966,
+          "val_auc": 0.5847
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.487,
+          "val_auc": 0.5824
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.482,
+          "val_auc": 0.5818
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.4737,
+          "val_auc": 0.5822
+        }
+      ]
+    }
+  },
+  "embedding_cache_benchmark": {
+    "write_avg_ms": 2.545,
+    "ram_lru_hit_avg_ms": 0.0005,
+    "sqlite_disk_hit_avg_ms": 0.359,
+    "cache_stats": {
+      "db_path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\tmpb7nlzhxx\\bench_cache.sqlite",
+      "stored_vectors": 200,
+      "ram_lru_size": 100,
+      "hits_ram": 100,
+      "hits_disk": 100,
+      "misses": 0,
+      "hit_rate": 1.0
+    }
+  },
+  "resources_after": {
+    "cpu_logical_cores": 14,
+    "ram_total_gb": 23.5,
+    "ram_available_gb": 7.39,
+    "ram_used_pct": 68.5,
+    "process_rss_mb": 504.2,
+    "disk_total_gb": 395.0,
+    "disk_free_gb": 122.75,
+    "disk_path": "C:\\Users\\Harin\\Projects\\IDP\\AI-Fashion-Stylist"
+  }
+}

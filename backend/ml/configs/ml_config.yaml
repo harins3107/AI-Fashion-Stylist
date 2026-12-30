@@ -1,0 +1,96 @@
+# AI Fashion Stylist — Reproducible ML Configuration
+# All training and evaluation scripts read defaults from this file.
+# Production ML inference remains disabled until each model passes held-out evaluation.
+
+global:
+  random_seed: 42
+  device_preference: "cpu"  # Verified Phase 0: Intel Core Ultra 5 225H, torch CPU-only
+  min_free_disk_gb: 15.0
+  min_available_ram_gb: 2.5
+  checkpoints_dir: "backend/ml/checkpoints"
+  evaluation_dir: "backend/ml/evaluation/reports"
+  datasets_cache_dir: "backend/ml/datasets/cache"
+
+outfit_intelligence_v2:
+  enabled_in_production: true  # Stage 8 approved activation (set ML_OUTFIT_INTELLIGENCE_V2_ENABLED=false to roll back)
+  version: "2.0.0"
+  fallback_engine: "baseline_7dim_v1"
+  hard_constraints_deterministic: true
+
+model_1_garment_detector:
+  enabled_in_production: false
+  selected_model_id: "yainage90/fashion-object-detection"
+  approved_conditions:
+    lazy_loaded: true
+    session_cached: true
+    behind_feature_flag: true
+    initial_score_threshold_range: [0.45, 0.50]
+    training_lineage_caveat: "MIT weights; trained on Fashionpedia (CC BY 4.0) + ModaNet/PaperDoll (research-oriented image provenance)"
+    semantic_authority: "gemini_vision_with_ollama_fallback"
+  candidates:
+    - id: "valentinafeve/yolos-fashionpedia"
+      architecture: "yolos"
+      license: "MIT"
+      num_classes: 46
+      score_threshold: 0.45
+    - id: "yainage90/fashion-object-detection"
+      architecture: "conditional_detr"
+      license: "MIT"
+      num_classes: 7
+      score_threshold: 0.45
+  evaluation:
+    dataset_id: "detection-datasets/fashionpedia"
+    split: "val"
+    max_eval_samples: 250  # CPU-friendly stratified benchmark; configurable up to full 1,158 val split
+    iou_thresholds: [0.50, 0.75]
+
+model_2_visual_matcher:
+  enabled_in_production: false
+  selected_model_id: "Marqo/marqo-fashionSigLIP"
+  selected_runtime: "onnx_int8"
+  prefer_onnx_int8: true
+  embedding_cache_path: "backend/ml/checkpoints/embedding_cache.sqlite"
+  max_visual_weight_in_compatibility: 0.25
+  approved_conditions:
+    lazy_loaded: true
+    embedding_cache_required: true
+    license: "Apache-2.0"
+    projection_head_optional_flag: true
+    projection_head_domain_scope: "western_and_universal_only_until_indian_compat_data_exists"
+  candidates:
+    - id: "patrickjohncyh/fashion-clip"
+      license: "MIT"
+      runtimes: ["pytorch_fp32"]
+    - id: "Marqo/marqo-fashionSigLIP"
+      license: "Apache-2.0"
+      runtimes: ["onnx_int8", "pytorch_fp32"]
+  projection_head:
+    enabled: false
+    dataset_id: "owj0421/polyvore-outfits"
+    hidden_dim: 256
+    dropout: 0.2
+    learning_rate: 0.001
+    batch_size: 64
+    epochs: 15
+  indian_domain_diagnostics:
+    dataset_id: "ashraq/fashion-product-images-small"
+    diagnostic_only: true  # Never used as outfit compatibility ground truth
+    max_samples: 600
+
+model_3_compatibility_ranker:
+  enabled_in_production: false  # Strictly gated off until >=300 real feedback events + verified lift
+  promotion_gate:
+    min_real_feedback_events: 300
+    min_distinct_sessions: 50
+    min_distinct_users: 10
+    require_beat_deterministic_baseline: true
+    bootstrap_ci_level: 0.95
+  primary_model: "lightgbm"
+  comparison_models: ["deterministic_baseline", "logistic_regression", "lightgbm", "xgboost"]
+  cv_folds: 5
+  group_split_key: "session_id"
+  synthetic_validation:
+    clearly_labeled_synthetic: true
+    allow_production_deployment: false
+    num_sessions: 120
+    candidates_per_session: 12

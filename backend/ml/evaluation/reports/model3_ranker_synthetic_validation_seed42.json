@@ -1,0 +1,831 @@
+{
+  "benchmark_stage": "stage_5_model_3_compatibility_ranker",
+  "timestamp_utc": "2026-12-23T05:15:51.586927+00:00",
+  "warning": "SYNTHETIC_VALIDATION_ONLY: All trained model metrics in this report were computed on synthetic test fixtures to validate the pipeline. They MUST NOT be interpreted as real-world personalisation accuracy or deployed to production.",
+  "seed": 42,
+  "real_production_feedback_audit": {
+    "storage_path": "C:\\Users\\Harin\\Projects\\IDP\\AI-Fashion-Stylist\\backend\\output\\matching\\feedback.json",
+    "file_exists": false,
+    "summary": {
+      "total_feedback": 0,
+      "by_type": {
+        "color_style_unsuitable": 0,
+        "dislike": 0,
+        "fit_comfort_mismatch": 0,
+        "like": 0,
+        "request_alternatives": 0
+      },
+      "trainable_with_feature_snapshot": 0,
+      "distinct_users": 0,
+      "distinct_sessions": 0,
+      "meets_ltr_minimum_threshold": false
+    },
+    "promotion_gate": {
+      "promotion_approved": false,
+      "status": "PROMOTION_BLOCKED",
+      "production_flag_default": false,
+      "thresholds": {
+        "min_genuine_feedback_events": 300,
+        "min_distinct_sessions": 50,
+        "min_distinct_users": 15,
+        "min_ndcg5_lift": 0.015,
+        "min_pr_auc_lift": 0.015,
+        "require_zero_leakage": true,
+        "require_hard_constraints_intact": true
+      },
+      "observed": {
+        "is_synthetic": false,
+        "genuine_feedback_events": 0,
+        "distinct_sessions": 0,
+        "distinct_users": 0,
+        "leakage_audit_passed": true,
+        "hard_constraints_verified": true,
+        "ndcg5_lift_vs_baseline": 0.0,
+        "pr_auc_lift_vs_baseline": 0.0
+      },
+      "blocking_reasons": [
+        "INSUFFICIENT_REAL_FEEDBACK: 0 genuine events with valid feature_snapshot < 300 required.",
+        "INSUFFICIENT_SESSION_DIVERSITY: 0 distinct sessions < 50 required.",
+        "INSUFFICIENT_USER_DIVERSITY: 0 distinct users < 15 required.",
+        "INSUFFICIENT_NDCG5_LIFT: +0.0000 < +0.0150 over deterministic baseline.",
+        "INSUFFICIENT_PR_AUC_LIFT: +0.0000 < +0.0150 over deterministic baseline."
+      ]
+    }
+  },
+  "synthetic_fixture_metadata": {
+    "is_synthetic": true,
+    "warning": "SYNTHETIC_VALIDATION_ONLY \u2014 Not genuine user feedback; never deploy or claim real-world accuracy.",
+    "seed": 42,
+    "total_records": 2400,
+    "num_users": 40,
+    "num_sessions": 200,
+    "candidates_per_session": 12,
+    "positive_likes": 713,
+    "positive_rate": 0.2971,
+    "negative_breakdown": {
+      "dislike": 655,
+      "fit_comfort_mismatch": 31,
+      "color_style_unsuitable": 664,
+      "request_alternatives": 337
+    }
+  },
+  "feature_extraction_audit": {
+    "input_records": 2400,
+    "usable_rows": 2400,
+    "skipped_missing_snapshot": 0,
+    "skipped_hard_constraint": 0,
+    "skipped_invalid_label": 0,
+    "num_numeric_features": 27,
+    "num_categorical_features": 6,
+    "missing_value_rates": {
+      "price_to_budget_ratio": 0.0879,
+      "rating": 0.1458,
+      "visual_embedding_score": 0.3,
+      "budget_headroom": 0.0879
+    },
+    "forbidden_leakage_columns_excluded": [
+      "compatibility_score",
+      "created_at",
+      "deterministic_baseline_score",
+      "feedback_id",
+      "feedback_type",
+      "is_synthetic",
+      "label",
+      "product_id",
+      "product_title",
+      "rank_position",
+      "reason_note",
+      "session_id",
+      "synthetic_fixture_tag",
+      "user_id"
+    ]
+  },
+  "leakage_audit": {
+    "passed": true,
+    "split_unit": "user_id (guarantees disjoint users, sessions, and outfits)",
+    "train_users": 24,
+    "val_users": 8,
+    "test_users": 8,
+    "train_sessions": 120,
+    "val_sessions": 40,
+    "test_sessions": 40,
+    "train_rows": 1440,
+    "val_rows": 480,
+    "test_rows": 480,
+    "user_overlap_count": 0,
+    "session_overlap_count": 0,
+    "product_overlap_count": 0,
+    "forbidden_columns_in_model_X": [],
+    "preprocessor_fit_scope": "strictly train_split (and inside each CV fold separately)",
+    "hard_constraints_enforced_pre_ranking": true
+  },
+  "scale_pos_weight_train": 2.3962,
+  "models": {
+    "deterministic_7dim_baseline": {
+      "display_name": "Deterministic 7-Dimension Weighted Baseline (Current Production)",
+      "is_synthetic_benchmark": true,
+      "train_seconds_cpu": 0.0,
+      "cv_5fold_user_grouped": {
+        "roc_auc_mean": 0.7051,
+        "roc_auc_std": 0.0306,
+        "pr_auc_mean": 0.5036,
+        "ndcg@5_mean": 0.5892,
+        "ndcg@5_std": 0.0488
+      },
+      "test_classification": {
+        "roc_auc": 0.7415,
+        "roc_auc_95ci": [
+          0.6964,
+          0.7888
+        ],
+        "pr_auc": 0.5328,
+        "pr_auc_95ci": [
+          0.4478,
+          0.6154
+        ],
+        "threshold_used": 0.7459,
+        "precision": 0.4475,
+        "recall": 0.6853,
+        "f1": 0.5414,
+        "confusion_matrix": {
+          "tn": 216,
+          "fp": 121,
+          "fn": 45,
+          "tp": 98
+        },
+        "brier_score": null,
+        "ece_10bin": null
+      },
+      "test_ranking": {
+        "evaluated_sessions": 40,
+        "skipped_sessions_without_positives": 0,
+        "mrr": 0.8004,
+        "ndcg@5": 0.6687,
+        "recall@5": 0.6958,
+        "precision@5": 0.475,
+        "ndcg@10": 0.7866,
+        "recall@10": 0.965,
+        "precision@10": 0.345,
+        "ndcg@5_95ci": [
+          0.5843,
+          0.7352
+        ]
+      },
+      "overfitting_check": {
+        "train_auc": 0.6907,
+        "val_auc": 0.7559,
+        "test_auc": 0.7415,
+        "train_minus_test_auc_gap": -0.0508,
+        "train_ndcg@5": 0.5667,
+        "test_ndcg@5": 0.6687,
+        "train_minus_test_ndcg5_gap": -0.102
+      },
+      "inference_latency_batch20": {
+        "batch_size": 20,
+        "mean_ms": 0.0048,
+        "p50_ms": 0.0048,
+        "p95_ms": 0.005
+      },
+      "peak_rss_mb": 166.8,
+      "checkpoint_size_kb": 0.0,
+      "delta_vs_deterministic_baseline": {
+        "roc_auc_delta": 0.0,
+        "pr_auc_delta": 0.0,
+        "ndcg@5_delta": 0.0
+      }
+    },
+    "logistic_regression": {
+      "display_name": "Logistic Regression (L2, Balanced)",
+      "is_synthetic_benchmark": true,
+      "train_seconds_cpu": 0.0216,
+      "cv_5fold_user_grouped": {
+        "roc_auc_mean": 0.7325,
+        "roc_auc_std": 0.0302,
+        "pr_auc_mean": 0.5405,
+        "ndcg@5_mean": 0.6414,
+        "ndcg@5_std": 0.0505
+      },
+      "test_classification": {
+        "roc_auc": 0.729,
+        "roc_auc_95ci": [
+          0.6854,
+          0.7762
+        ],
+        "pr_auc": 0.4963,
+        "pr_auc_95ci": [
+          0.4236,
+          0.5843
+        ],
+        "threshold_used": 0.4654,
+        "precision": 0.4486,
+        "recall": 0.6713,
+        "f1": 0.5378,
+        "confusion_matrix": {
+          "tn": 219,
+          "fp": 118,
+          "fn": 47,
+          "tp": 96
+        },
+        "brier_score": 0.2013,
+        "ece_10bin": 0.1254
+      },
+      "test_ranking": {
+        "evaluated_sessions": 40,
+        "skipped_sessions_without_positives": 0,
+        "mrr": 0.7494,
+        "ndcg@5": 0.6497,
+        "recall@5": 0.7026,
+        "precision@5": 0.475,
+        "ndcg@10": 0.7615,
+        "recall@10": 0.9552,
+        "precision@10": 0.34,
+        "ndcg@5_95ci": [
+          0.5758,
+          0.7277
+        ]
+      },
+      "overfitting_check": {
+        "train_auc": 0.7583,
+        "val_auc": 0.763,
+        "test_auc": 0.729,
+        "train_minus_test_auc_gap": 0.0293,
+        "train_ndcg@5": 0.6567,
+        "test_ndcg@5": 0.6497,
+        "train_minus_test_ndcg5_gap": 0.007
+      },
+      "top_features": [
+        {
+          "feature": "num__color_harmony",
+          "importance": 0.5788
+        },
+        {
+          "feature": "num__min_core_3dim",
+          "importance": 0.4995
+        },
+        {
+          "feature": "cat__garment_formality_semi_formal",
+          "importance": -0.4111
+        },
+        {
+          "feature": "cat__garment_formality_smart_casual",
+          "importance": 0.3575
+        },
+        {
+          "feature": "cat__retailer_id_westside",
+          "importance": 0.2891
+        },
+        {
+          "feature": "cat__retailer_id_meesho",
+          "importance": -0.2853
+        },
+        {
+          "feature": "cat__harmony_rule_monochrome",
+          "importance": -0.2609
+        },
+        {
+          "feature": "cat__harmony_rule_analogous",
+          "importance": 0.2533
+        },
+        {
+          "feature": "num__user_preferences",
+          "importance": 0.2525
+        },
+        {
+          "feature": "num__has_price",
+          "importance": 0.2232
+        }
+      ],
+      "inference_latency_batch20": {
+        "batch_size": 20,
+        "mean_ms": 0.2192,
+        "p50_ms": 0.0851,
+        "p95_ms": 0.2256
+      },
+      "peak_rss_mb": 169.4,
+      "checkpoint_size_kb": 8.3,
+      "delta_vs_deterministic_baseline": {
+        "roc_auc_delta": -0.0125,
+        "pr_auc_delta": -0.0365,
+        "ndcg@5_delta": -0.019
+      }
+    },
+    "lightgbm_classifier": {
+      "display_name": "LightGBM Classifier (Primary \u2014 Regularized GBDT)",
+      "is_synthetic_benchmark": true,
+      "best_iteration": 46,
+      "train_seconds_cpu": 0.061,
+      "cv_5fold_user_grouped": {
+        "roc_auc_mean": 0.7281,
+        "roc_auc_std": 0.0304,
+        "pr_auc_mean": 0.5197,
+        "ndcg@5_mean": 0.6372,
+        "ndcg@5_std": 0.0634
+      },
+      "test_classification": {
+        "roc_auc": 0.7234,
+        "roc_auc_95ci": [
+          0.6788,
+          0.7683
+        ],
+        "pr_auc": 0.5175,
+        "pr_auc_95ci": [
+          0.4412,
+          0.6046
+        ],
+        "threshold_used": 0.3855,
+        "precision": 0.4335,
+        "recall": 0.7972,
+        "f1": 0.5616,
+        "confusion_matrix": {
+          "tn": 188,
+          "fp": 149,
+          "fn": 29,
+          "tp": 114
+        },
+        "brier_score": 0.1926,
+        "ece_10bin": 0.0993
+      },
+      "test_ranking": {
+        "evaluated_sessions": 40,
+        "skipped_sessions_without_positives": 0,
+        "mrr": 0.7377,
+        "ndcg@5": 0.6075,
+        "recall@5": 0.643,
+        "precision@5": 0.445,
+        "ndcg@10": 0.7392,
+        "recall@10": 0.9345,
+        "precision@10": 0.335,
+        "ndcg@5_95ci": [
+          0.5391,
+          0.6767
+        ]
+      },
+      "overfitting_check": {
+        "train_auc": 0.8285,
+        "val_auc": 0.77,
+        "test_auc": 0.7234,
+        "train_minus_test_auc_gap": 0.1051,
+        "train_ndcg@5": 0.759,
+        "test_ndcg@5": 0.6075,
+        "train_minus_test_ndcg5_gap": 0.1515
+      },
+      "top_features": [
+        {
+          "feature": "num__min_core_3dim",
+          "importance": 2863.7871
+        },
+        {
+          "feature": "num__color_harmony",
+          "importance": 1024.6226
+        },
+        {
+          "feature": "num__color_x_occasion",
+          "importance": 709.434
+        },
+        {
+          "feature": "num__user_preferences",
+          "importance": 621.0077
+        },
+        {
+          "feature": "num__price_to_budget_ratio",
+          "importance": 526.9869
+        },
+        {
+          "feature": "num__budget_headroom",
+          "importance": 288.4839
+        },
+        {
+          "feature": "num__budget_availability",
+          "importance": 258.5202
+        },
+        {
+          "feature": "num__visual_compatibility",
+          "importance": 242.3417
+        },
+        {
+          "feature": "num__style_compatibility",
+          "importance": 196.5011
+        },
+        {
+          "feature": "num__visual_embedding_score",
+          "importance": 190.4704
+        }
+      ],
+      "inference_latency_batch20": {
+        "batch_size": 20,
+        "mean_ms": 0.3076,
+        "p50_ms": 0.2948,
+        "p95_ms": 0.3666
+      },
+      "peak_rss_mb": 172.8,
+      "checkpoint_size_kb": 82.2,
+      "delta_vs_deterministic_baseline": {
+        "roc_auc_delta": -0.0181,
+        "pr_auc_delta": -0.0153,
+        "ndcg@5_delta": -0.0612
+      }
+    },
+    "lightgbm_lambdarank": {
+      "display_name": "LightGBM LambdaMART Ranker (Primary \u2014 Session LTR)",
+      "is_synthetic_benchmark": true,
+      "best_iteration": 37,
+      "train_seconds_cpu": 0.0383,
+      "cv_5fold_user_grouped": {
+        "roc_auc_mean": 0.7277,
+        "roc_auc_std": 0.0356,
+        "pr_auc_mean": 0.5286,
+        "ndcg@5_mean": 0.6545,
+        "ndcg@5_std": 0.0541
+      },
+      "test_classification": {
+        "roc_auc": 0.7263,
+        "roc_auc_95ci": [
+          0.6816,
+          0.7755
+        ],
+        "pr_auc": 0.5085,
+        "pr_auc_95ci": [
+          0.4324,
+          0.6045
+        ],
+        "threshold_used": -0.2874,
+        "precision": 0.4344,
+        "recall": 0.7413,
+        "f1": 0.5478,
+        "confusion_matrix": {
+          "tn": 199,
+          "fp": 138,
+          "fn": 37,
+          "tp": 106
+        },
+        "brier_score": null,
+        "ece_10bin": null
+      },
+      "test_ranking": {
+        "evaluated_sessions": 40,
+        "skipped_sessions_without_positives": 0,
+        "mrr": 0.751,
+        "ndcg@5": 0.6104,
+        "recall@5": 0.6285,
+        "precision@5": 0.44,
+        "ndcg@10": 0.7511,
+        "recall@10": 0.9483,
+        "precision@10": 0.3375,
+        "ndcg@5_95ci": [
+          0.544,
+          0.6754
+        ]
+      },
+      "overfitting_check": {
+        "train_auc": 0.806,
+        "val_auc": 0.757,
+        "test_auc": 0.7263,
+        "train_minus_test_auc_gap": 0.0797,
+        "train_ndcg@5": 0.8012,
+        "test_ndcg@5": 0.6104,
+        "train_minus_test_ndcg5_gap": 0.1908
+      },
+      "top_features": [
+        {
+          "feature": "num__min_core_3dim",
+          "importance": 897.4202
+        },
+        {
+          "feature": "num__color_harmony",
+          "importance": 231.9042
+        },
+        {
+          "feature": "num__price_to_budget_ratio",
+          "importance": 212.4663
+        },
+        {
+          "feature": "num__color_x_occasion",
+          "importance": 196.0558
+        },
+        {
+          "feature": "num__user_preferences",
+          "importance": 191.716
+        },
+        {
+          "feature": "num__budget_availability",
+          "importance": 158.745
+        },
+        {
+          "feature": "num__rating",
+          "importance": 125.5837
+        },
+        {
+          "feature": "num__budget_headroom",
+          "importance": 117.5606
+        },
+        {
+          "feature": "num__std_7dim",
+          "importance": 83.68
+        },
+        {
+          "feature": "num__visual_embedding_score",
+          "importance": 82.4622
+        }
+      ],
+      "inference_latency_batch20": {
+        "batch_size": 20,
+        "mean_ms": 0.4232,
+        "p50_ms": 0.3493,
+        "p95_ms": 0.7631
+      },
+      "peak_rss_mb": 174.3,
+      "checkpoint_size_kb": 63.6,
+      "delta_vs_deterministic_baseline": {
+        "roc_auc_delta": -0.0152,
+        "pr_auc_delta": -0.0243,
+        "ndcg@5_delta": -0.0583
+      }
+    },
+    "xgboost_cpu_classifier": {
+      "display_name": "XGBoost CPU Classifier (hist, Regularized)",
+      "is_synthetic_benchmark": true,
+      "best_iteration": 122,
+      "train_seconds_cpu": 0.1257,
+      "cv_5fold_user_grouped": {
+        "roc_auc_mean": 0.7339,
+        "roc_auc_std": 0.0258,
+        "pr_auc_mean": 0.5327,
+        "ndcg@5_mean": 0.6393,
+        "ndcg@5_std": 0.046
+      },
+      "test_classification": {
+        "roc_auc": 0.7297,
+        "roc_auc_95ci": [
+          0.6856,
+          0.7741
+        ],
+        "pr_auc": 0.5101,
+        "pr_auc_95ci": [
+          0.4381,
+          0.6079
+        ],
+        "threshold_used": 0.4959,
+        "precision": 0.4555,
+        "recall": 0.6084,
+        "f1": 0.521,
+        "confusion_matrix": {
+          "tn": 233,
+          "fp": 104,
+          "fn": 56,
+          "tp": 87
+        },
+        "brier_score": 0.1988,
+        "ece_10bin": 0.1293
+      },
+      "test_ranking": {
+        "evaluated_sessions": 40,
+        "skipped_sessions_without_positives": 0,
+        "mrr": 0.7685,
+        "ndcg@5": 0.6315,
+        "recall@5": 0.6604,
+        "precision@5": 0.455,
+        "ndcg@10": 0.7641,
+        "recall@10": 0.9643,
+        "precision@10": 0.3425,
+        "ndcg@5_95ci": [
+          0.5638,
+          0.6974
+        ]
+      },
+      "overfitting_check": {
+        "train_auc": 0.8792,
+        "val_auc": 0.7657,
+        "test_auc": 0.7297,
+        "train_minus_test_auc_gap": 0.1495,
+        "train_ndcg@5": 0.8278,
+        "test_ndcg@5": 0.6315,
+        "train_minus_test_ndcg5_gap": 0.1963
+      },
+      "top_features": [
+        {
+          "feature": "num__min_core_3dim",
+          "importance": 0.0726
+        },
+        {
+          "feature": "num__color_x_occasion",
+          "importance": 0.0386
+        },
+        {
+          "feature": "num__color_harmony",
+          "importance": 0.0351
+        },
+        {
+          "feature": "num__budget_headroom",
+          "importance": 0.0272
+        },
+        {
+          "feature": "num__price_to_budget_ratio",
+          "importance": 0.027
+        },
+        {
+          "feature": "num__has_price",
+          "importance": 0.0262
+        },
+        {
+          "feature": "cat__retailer_id_westside",
+          "importance": 0.025
+        },
+        {
+          "feature": "num__user_preferences",
+          "importance": 0.0241
+        },
+        {
+          "feature": "cat__target_category_outerwear",
+          "importance": 0.0236
+        },
+        {
+          "feature": "cat__harmony_rule_analogous",
+          "importance": 0.0234
+        }
+      ],
+      "inference_latency_batch20": {
+        "batch_size": 20,
+        "mean_ms": 0.3551,
+        "p50_ms": 0.3475,
+        "p95_ms": 0.5227
+      },
+      "peak_rss_mb": 174.5,
+      "checkpoint_size_kb": 224.9,
+      "delta_vs_deterministic_baseline": {
+        "roc_auc_delta": -0.0118,
+        "pr_auc_delta": -0.0227,
+        "ndcg@5_delta": -0.0372
+      }
+    },
+    "xgboost_cpu_ranker": {
+      "display_name": "XGBoost CPU Ranker (rank:ndcg, Session LTR)",
+      "is_synthetic_benchmark": true,
+      "best_iteration": 4,
+      "train_seconds_cpu": 0.053,
+      "cv_5fold_user_grouped": {
+        "roc_auc_mean": 0.7283,
+        "roc_auc_std": 0.0312,
+        "pr_auc_mean": 0.5194,
+        "ndcg@5_mean": 0.6513,
+        "ndcg@5_std": 0.0533
+      },
+      "test_classification": {
+        "roc_auc": 0.712,
+        "roc_auc_95ci": [
+          0.6691,
+          0.7618
+        ],
+        "pr_auc": 0.509,
+        "pr_auc_95ci": [
+          0.4327,
+          0.5993
+        ],
+        "threshold_used": -0.013,
+        "precision": 0.4238,
+        "recall": 0.6224,
+        "f1": 0.5042,
+        "confusion_matrix": {
+          "tn": 216,
+          "fp": 121,
+          "fn": 54,
+          "tp": 89
+        },
+        "brier_score": null,
+        "ece_10bin": null
+      },
+      "test_ranking": {
+        "evaluated_sessions": 40,
+        "skipped_sessions_without_positives": 0,
+        "mrr": 0.7736,
+        "ndcg@5": 0.6217,
+        "recall@5": 0.6333,
+        "precision@5": 0.44,
+        "ndcg@10": 0.757,
+        "recall@10": 0.9429,
+        "precision@10": 0.3375,
+        "ndcg@5_95ci": [
+          0.5634,
+          0.6901
+        ]
+      },
+      "overfitting_check": {
+        "train_auc": 0.7846,
+        "val_auc": 0.7518,
+        "test_auc": 0.712,
+        "train_minus_test_auc_gap": 0.0726,
+        "train_ndcg@5": 0.7287,
+        "test_ndcg@5": 0.6217,
+        "train_minus_test_ndcg5_gap": 0.107
+      },
+      "top_features": [
+        {
+          "feature": "num__min_core_3dim",
+          "importance": 0.1336
+        },
+        {
+          "feature": "num__color_x_occasion",
+          "importance": 0.0695
+        },
+        {
+          "feature": "num__w_style_compatibility",
+          "importance": 0.0456
+        },
+        {
+          "feature": "num__has_price",
+          "importance": 0.0442
+        },
+        {
+          "feature": "num__price_to_budget_ratio",
+          "importance": 0.0365
+        },
+        {
+          "feature": "num__style_compatibility",
+          "importance": 0.0364
+        },
+        {
+          "feature": "cat__retailer_id_westside",
+          "importance": 0.0358
+        },
+        {
+          "feature": "cat__retailer_id_amazon_in",
+          "importance": 0.0334
+        },
+        {
+          "feature": "num__budget_headroom",
+          "importance": 0.0331
+        },
+        {
+          "feature": "num__color_harmony",
+          "importance": 0.0327
+        }
+      ],
+      "inference_latency_batch20": {
+        "batch_size": 20,
+        "mean_ms": 0.2787,
+        "p50_ms": 0.2088,
+        "p95_ms": 0.6255
+      },
+      "peak_rss_mb": 174.2,
+      "checkpoint_size_kb": 66.7,
+      "delta_vs_deterministic_baseline": {
+        "roc_auc_delta": -0.0295,
+        "pr_auc_delta": -0.0238,
+        "ndcg@5_delta": -0.047
+      }
+    }
+  },
+  "synthetic_pipeline_promotion_gate": {
+    "promotion_approved": false,
+    "status": "PROMOTION_BLOCKED",
+    "production_flag_default": false,
+    "thresholds": {
+      "min_genuine_feedback_events": 300,
+      "min_distinct_sessions": 50,
+      "min_distinct_users": 15,
+      "min_ndcg5_lift": 0.015,
+      "min_pr_auc_lift": 0.015,
+      "require_zero_leakage": true,
+      "require_hard_constraints_intact": true
+    },
+    "observed": {
+      "is_synthetic": true,
+      "genuine_feedback_events": 0,
+      "distinct_sessions": 0,
+      "distinct_users": 0,
+      "leakage_audit_passed": true,
+      "hard_constraints_verified": true,
+      "ndcg5_lift_vs_baseline": -0.0612,
+      "pr_auc_lift_vs_baseline": -0.0153
+    },
+    "blocking_reasons": [
+      "SYNTHETIC_DATA_ONLY: Model was trained/evaluated on synthetic test fixtures; synthetic data can never be promoted to production or reported as real-world accuracy.",
+      "INSUFFICIENT_REAL_FEEDBACK: 0 genuine events with valid feature_snapshot < 300 required.",
+      "INSUFFICIENT_SESSION_DIVERSITY: 0 distinct sessions < 50 required.",
+      "INSUFFICIENT_USER_DIVERSITY: 0 distinct users < 15 required.",
+      "INSUFFICIENT_NDCG5_LIFT: -0.0612 < +0.0150 over deterministic baseline.",
+      "INSUFFICIENT_PR_AUC_LIFT: -0.0153 < +0.0150 over deterministic baseline."
+    ]
+  },
+  "resources": {
+    "before": {
+      "cpu_logical_cores": 14,
+      "ram_total_gb": 23.5,
+      "ram_available_gb": 7.52,
+      "ram_used_pct": 68.0,
+      "process_rss_mb": 150.8,
+      "disk_total_gb": 395.0,
+      "disk_free_gb": 122.76,
+      "disk_path": "C:\\Users\\Harin\\Projects\\IDP\\AI-Fashion-Stylist"
+    },
+    "after": {
+      "cpu_logical_cores": 14,
+      "ram_total_gb": 23.5,
+      "ram_available_gb": 7.27,
+      "ram_used_pct": 69.1,
+      "process_rss_mb": 174.2,
+      "disk_total_gb": 395.0,
+      "disk_free_gb": 122.68,
+      "disk_path": "C:\\Users\\Harin\\Projects\\IDP\\AI-Fashion-Stylist"
+    }
+  }
+}

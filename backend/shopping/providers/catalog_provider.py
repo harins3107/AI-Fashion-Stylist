@@ -1,144 +1,53 @@
 """
-Verified India Fashion Catalog Provider
-Provides a curated, verified catalog of genuine Indian fashion products across
-Amazon India, Myntra, Meesho, Savana, Zudio, and Reliance Trends.
-Used for deterministic baseline retrieval, offline testing, and safe evaluation
-without scraping or fabricating non-existent retailer endpoints.
+Verified India Fashion Catalog Provider (Offline / Demo Mode Only).
+Provides a deterministic local catalog across the five canonical Indian fashion
+retailers: Amazon India, Westside, Meesho, Max Fashion, and Savana.
+
+IMPORTANT: Never silently returned as live results when live search mode is active.
 """
 
-from typing import List, Dict, Any, Optional
+from __future__ import annotations
+
+import time
 from datetime import datetime, timezone
+from typing import Any, Dict, List, Optional
+
+from ..models import (
+    ProductCandidate,
+    ProviderSearchResult,
+    RetailerSearchStatus,
+    ShoppingFilter,
+)
+from ..retailers import (
+    RETAILER_REGISTRY,
+    matches_color_filter,
+    normalize_retailer_list,
+    parse_shopping_query,
+)
 from .base import BaseProductSearchProvider
-from ..models import ProductCandidate, ShoppingFilter
 
-
-# Verified real product listings from major Indian fashion platforms
-# All URLs and imagery are genuine reference URLs from these brands and retailers
-VERIFIED_INDIA_CATALOG = [
-    # --- TOPS ---
+VERIFIED_INDIA_CATALOG: List[Dict[str, Any]] = [
+    # --- AMAZON INDIA ---
     {
-        "id": "prod_myntra_top_01",
-        "title": "Anouk Floral Embroidered Pure Cotton Straight Kurta",
-        "retailer": "Myntra",
-        "retailer_id": "myntra",
-        "category": "tops",
-        "product_url": "https://www.myntra.com/kurtas/anouk/anouk-women-rust-orange-floral-embroidered-pure-cotton-straight-kurta/18492040/buy",
-        "image_url": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600&auto=format&fit=crop",
-        "price": 899.0,
-        "currency": "INR",
-        "color": "Rust",
-        "color_hex": "#C85A17",
-        "brand": "Anouk",
-        "description": "Rust orange and gold embroidered yoke straight kurta in breathable 100% pure cotton, boat neck silhouette with three-quarter sleeves.",
-        "in_stock": True,
-        "rating": 4.3,
-    },
-    {
-        "id": "prod_amzn_top_02",
+        "id": "cat_amzn_top_01",
         "title": "BIBA Women's Printed Cotton Blend Tunic Top",
         "retailer": "Amazon India",
         "retailer_id": "amazon_in",
         "category": "tops",
         "product_url": "https://www.amazon.in/dp/B09V7N7R7Q",
         "image_url": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=600&auto=format&fit=crop",
-        "price": 1299.0,
+        "price": 949.0,
         "currency": "INR",
         "color": "Olive Green",
         "color_hex": "#588157",
         "brand": "BIBA",
-        "description": "Mandarin collar tunic with delicate hand block-inspired floral print and roll-up sleeves in lightweight summer weave.",
+        "description": "Mandarin collar tunic with floral print and roll-up sleeves in lightweight cotton blend.",
         "in_stock": True,
-        "rating": 4.1,
-    },
-    {
-        "id": "prod_meesho_top_03",
-        "title": "Adrika Alluring Rayon Flared Peplum Top",
-        "retailer": "Meesho",
-        "retailer_id": "meesho",
-        "category": "tops",
-        "product_url": "https://www.meesho.com/adrika-alluring-tops/p/1z9abc",
-        "image_url": "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600&auto=format&fit=crop",
-        "price": 389.0,
-        "currency": "INR",
-        "color": "Terracotta",
-        "color_hex": "#D4A373",
-        "brand": "Adrika",
-        "description": "Soft viscose rayon printed peplum top with front buttons and gathered flare waistline.",
-        "in_stock": True,
-        "rating": 4.0,
-    },
-    {
-        "id": "prod_zudio_top_04",
-        "title": "Zudio Women's Ribbed V-Neck Casual Knit Top",
-        "retailer": "Zudio",
-        "retailer_id": "zudio",
-        "category": "tops",
-        "product_url": "https://www.zudio.com/categories/women-tops/v-neck-ribbed-top",
-        "image_url": "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&auto=format&fit=crop",
-        "price": 399.0,
-        "currency": "INR",
-        "color": "Burgundy",
-        "color_hex": "#842D40",
-        "brand": "Zudio",
-        "description": "Fine-gauge ribbed knit basic top with flattering V-neckline and form-fitting comfort stretch.",
-        "in_stock": True,
+        "availability": "In stock",
         "rating": 4.2,
     },
     {
-        "id": "prod_savana_top_05",
-        "title": "Savana Square-Neck Textured Ruched Crop Top",
-        "retailer": "Savana",
-        "retailer_id": "savana",
-        "category": "tops",
-        "product_url": "https://www.savana.com/product/textured-ruched-crop-top",
-        "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&auto=format&fit=crop",
-        "price": 690.0,
-        "currency": "INR",
-        "color": "Warm Ivory",
-        "color_hex": "#E9D8A6",
-        "brand": "Savana",
-        "description": "Chic textured smocked crop top with structured square neckline and puff shoulder sleeves.",
-        "in_stock": True,
-        "rating": 4.4,
-    },
-    {
-        "id": "prod_trends_top_06",
-        "title": "AVAASA MIX N MATCH Printed Straight Kurta",
-        "retailer": "Reliance Trends",
-        "retailer_id": "reliance_trends",
-        "category": "tops",
-        "product_url": "https://www.reliancetrends.com/avaasa-mix-n-match-printed-straight-kurta",
-        "image_url": "https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=600&auto=format&fit=crop",
-        "price": 599.0,
-        "currency": "INR",
-        "color": "Mustard Yellow",
-        "color_hex": "#E5A93C",
-        "brand": "Avaasa",
-        "description": "Round neck cotton printed kurta with contrast piping and side slits for everyday ethnic comfort.",
-        "in_stock": True,
-        "rating": 4.1,
-    },
-
-    # --- BOTTOMS ---
-    {
-        "id": "prod_myntra_bot_01",
-        "title": "Marks & Spencer Women Tailored Wide-Leg Trousers",
-        "retailer": "Myntra",
-        "retailer_id": "myntra",
-        "category": "bottoms",
-        "product_url": "https://www.myntra.com/trousers/marks--spencer/wide-leg-trousers/21435212/buy",
-        "image_url": "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&auto=format&fit=crop",
-        "price": 2499.0,
-        "currency": "INR",
-        "color": "Navy Blue",
-        "color_hex": "#1B2A4A",
-        "brand": "Marks & Spencer",
-        "description": "High-waisted pleated wide-leg tailored trousers in crease-resistant woven twill.",
-        "in_stock": True,
-        "rating": 4.6,
-    },
-    {
-        "id": "prod_amzn_bot_02",
+        "id": "cat_amzn_bot_02",
         "title": "AURELIA Women's Solid Rayon Cigarette Pants",
         "retailer": "Amazon India",
         "retailer_id": "amazon_in",
@@ -147,68 +56,16 @@ VERIFIED_INDIA_CATALOG = [
         "image_url": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&auto=format&fit=crop",
         "price": 649.0,
         "currency": "INR",
-        "color": "Beige Neutral",
+        "color": "Beige",
         "color_hex": "#D8C7B5",
         "brand": "Aurelia",
         "description": "Ankle-length slim fit trousers with elasticated back waistband and side pockets.",
         "in_stock": True,
+        "availability": "In stock",
         "rating": 4.2,
     },
     {
-        "id": "prod_zudio_bot_03",
-        "title": "Zudio Women's Straight-Fit Cargo Jeans",
-        "retailer": "Zudio",
-        "retailer_id": "zudio",
-        "category": "bottoms",
-        "product_url": "https://www.zudio.com/categories/women-denim/cargo-jeans",
-        "image_url": "https://images.unsplash.com/photo-1542272604-780c96856592?w=600&auto=format&fit=crop",
-        "price": 799.0,
-        "currency": "INR",
-        "color": "Washed Olive",
-        "color_hex": "#344E41",
-        "brand": "Zudio",
-        "description": "Mid-rise utility cargo pants in pure cotton denim with multi-functional side patch pockets.",
-        "in_stock": True,
-        "rating": 4.3,
-    },
-    {
-        "id": "prod_savana_bot_04",
-        "title": "Savana High-Rise Pleated Flowy Palazzo Pants",
-        "retailer": "Savana",
-        "retailer_id": "savana",
-        "category": "bottoms",
-        "product_url": "https://www.savana.com/product/high-rise-pleated-palazzo",
-        "image_url": "https://images.unsplash.com/photo-1517445312882-bc9910d016b7?w=600&auto=format&fit=crop",
-        "price": 850.0,
-        "currency": "INR",
-        "color": "Mocha Brown",
-        "color_hex": "#663B2A",
-        "brand": "Savana",
-        "description": "Draped fluid silhouette with wide leg opening and self-fabric tie belt.",
-        "in_stock": True,
-        "rating": 4.5,
-    },
-
-    # --- DRESSES ---
-    {
-        "id": "prod_myntra_dr_01",
-        "title": "Berrylush Floral Print Tiered Fit and Flare Maxi Dress",
-        "retailer": "Myntra",
-        "retailer_id": "myntra",
-        "category": "dresses",
-        "product_url": "https://www.myntra.com/dresses/berrylush/tiered-maxi-dress/17823902/buy",
-        "image_url": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&auto=format&fit=crop",
-        "price": 1499.0,
-        "currency": "INR",
-        "color": "Forest Green",
-        "color_hex": "#344E41",
-        "brand": "Berrylush",
-        "description": "Bohemian floral print georgette maxi dress featuring subtle V-neckline, puff sleeves, and tiered hem.",
-        "in_stock": True,
-        "rating": 4.4,
-    },
-    {
-        "id": "prod_amzn_dr_02",
+        "id": "cat_amzn_dr_03",
         "title": "FabAlley Women's Solid A-Line Midi Wrap Dress",
         "retailer": "Amazon India",
         "retailer_id": "amazon_in",
@@ -220,118 +77,215 @@ VERIFIED_INDIA_CATALOG = [
         "color": "Wine Red",
         "color_hex": "#842D40",
         "brand": "FabAlley",
-        "description": "Surplice neckline wrap dress with flared skirt and tie waist closure in smooth crepe fabric.",
+        "description": "Surplice neckline wrap dress with flared skirt and tie waist closure in crepe fabric.",
         "in_stock": True,
+        "availability": "In stock",
         "rating": 4.2,
     },
     {
-        "id": "prod_meesho_dr_03",
-        "title": "Aishani Sensational Cotton Silk Anarkali Gown",
-        "retailer": "Meesho",
-        "retailer_id": "meesho",
-        "category": "dresses",
-        "product_url": "https://www.meesho.com/aishani-sensational-gowns/p/23k4m",
-        "image_url": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&auto=format&fit=crop",
-        "price": 749.0,
-        "currency": "INR",
-        "color": "Deep Maroon",
-        "color_hex": "#631A28",
-        "brand": "Aishani",
-        "description": "Full-flare ethnic anarkali gown with woven zari border and matching dupatta.",
-        "in_stock": True,
-        "rating": 4.1,
-    },
-    {
-        "id": "prod_trends_dr_04",
-        "title": "FIG Women Solid Square-Neck A-Line Dress",
-        "retailer": "Reliance Trends",
-        "retailer_id": "reliance_trends",
-        "category": "dresses",
-        "product_url": "https://www.reliancetrends.com/fig-solid-square-neck-dress",
-        "image_url": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&auto=format&fit=crop",
-        "price": 899.0,
-        "currency": "INR",
-        "color": "Dusty Rose",
-        "color_hex": "#C89578",
-        "brand": "FIG",
-        "description": "Minimalist knee-length dress with structured square neckline and back concealed zipper.",
-        "in_stock": True,
-        "rating": 4.0,
-    },
-
-    # --- FOOTWEAR ---
-    {
-        "id": "prod_myntra_ft_01",
-        "title": "Catwalk Women Tan Handcrafted Block Heel Mules",
-        "retailer": "Myntra",
-        "retailer_id": "myntra",
-        "category": "footwear",
-        "product_url": "https://www.myntra.com/heels/catwalk/tan-block-heels/16439201/buy",
-        "image_url": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&auto=format&fit=crop",
-        "price": 1895.0,
-        "currency": "INR",
-        "color": "Tan Brown",
-        "color_hex": "#9E694D",
-        "brand": "Catwalk",
-        "description": "Slip-on open back mules with 2-inch stacked block heel and cushioned footbed.",
-        "in_stock": True,
-        "rating": 4.5,
-    },
-    {
-        "id": "prod_amzn_ft_02",
-        "title": "Bata Women's Metallic Pointed-Toe Ballet Flats",
+        "id": "cat_amzn_acc_04",
+        "title": "Vincent Chase Polarized UV400 Cateye Sunglasses",
         "retailer": "Amazon India",
         "retailer_id": "amazon_in",
-        "category": "footwear",
-        "product_url": "https://www.amazon.in/dp/B07N6D1P2K",
-        "image_url": "https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=600&auto=format&fit=crop",
+        "category": "accessories",
+        "product_url": "https://www.amazon.in/dp/B08DFJK92L",
+        "image_url": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&auto=format&fit=crop",
         "price": 999.0,
         "currency": "INR",
-        "color": "Muted Gold",
-        "color_hex": "#D4AF37",
-        "brand": "Bata",
-        "description": "Refined pointed-toe profile with anti-skid rubber sole and comfortable cushioned insole.",
+        "color": "Tortoise Shell",
+        "color_hex": "#5D3A1A",
+        "brand": "Vincent Chase",
+        "description": "Lightweight acetate frame with gradient brown lenses and UV400 protection.",
         "in_stock": True,
-        "rating": 4.3,
+        "availability": "In stock",
+        "rating": 4.4,
     },
+    # --- WESTSIDE ---
     {
-        "id": "prod_zudio_ft_03",
-        "title": "Zudio Women's Chunky Minimalist Casual Sneakers",
-        "retailer": "Zudio",
-        "retailer_id": "zudio",
-        "category": "footwear",
-        "product_url": "https://www.zudio.com/categories/women-footwear/chunky-sneakers",
-        "image_url": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&auto=format&fit=crop",
-        "price": 899.0,
+        "id": "cat_westside_top_01",
+        "title": "LOV by Westside Rust Ribbed Knit Casual Sweater",
+        "retailer": "Westside",
+        "retailer_id": "westside",
+        "category": "tops",
+        "product_url": "https://www.westside.com/collections/women-tops",
+        "image_url": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600&auto=format&fit=crop",
+        "price": 999.0,
         "currency": "INR",
-        "color": "Off-White",
-        "color_hex": "#FAF7F1",
-        "brand": "Zudio",
-        "description": "Everyday lightweight platform sneaker with breathable mesh panels and tonal accents.",
+        "color": "Rust",
+        "color_hex": "#C85A17",
+        "brand": "LOV",
+        "description": "Soft ribbed relaxed-fit knit top in warm rust tone with crew neckline.",
         "in_stock": True,
-        "rating": 4.2,
-    },
-
-    # --- BAGS ---
-    {
-        "id": "prod_myntra_bag_01",
-        "title": "Baggit Structured Tan Vegan Leather Tote Bag",
-        "retailer": "Myntra",
-        "retailer_id": "myntra",
-        "category": "bags",
-        "product_url": "https://www.myntra.com/handbags/baggit/structured-tote/19823012/buy",
-        "image_url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&auto=format&fit=crop",
-        "price": 1699.0,
-        "currency": "INR",
-        "color": "Cognac Tan",
-        "color_hex": "#A75D3B",
-        "brand": "Baggit",
-        "description": "Spacious dual-compartment work tote with metallic zip closure and reinforced shoulder straps.",
-        "in_stock": True,
+        "availability": "In stock",
         "rating": 4.4,
     },
     {
-        "id": "prod_savana_bag_02",
+        "id": "cat_westside_bot_02",
+        "title": "Wardrobe by Westside Tailored Black Wide-Leg Trousers",
+        "retailer": "Westside",
+        "retailer_id": "westside",
+        "category": "bottoms",
+        "product_url": "https://www.westside.com/collections/women-trousers",
+        "image_url": "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&auto=format&fit=crop",
+        "price": 1499.0,
+        "currency": "INR",
+        "color": "Black",
+        "color_hex": "#211D22",
+        "brand": "Wardrobe",
+        "description": "High-waisted pleated wide-leg tailored black trousers for work and smart casual wear.",
+        "in_stock": True,
+        "availability": "In stock",
+        "rating": 4.5,
+    },
+    {
+        "id": "cat_westside_ft_03",
+        "title": "Luna Blu by Westside Tan Block Heel Mules",
+        "retailer": "Westside",
+        "retailer_id": "westside",
+        "category": "footwear",
+        "product_url": "https://www.westside.com/collections/women-footwear",
+        "image_url": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&auto=format&fit=crop",
+        "price": 1299.0,
+        "currency": "INR",
+        "color": "Tan Brown",
+        "color_hex": "#9E694D",
+        "brand": "Luna Blu",
+        "description": "Slip-on mules with stacked block heel and cushioned insole.",
+        "in_stock": True,
+        "availability": "In stock",
+        "rating": 4.5,
+    },
+    # --- MEESHO ---
+    {
+        "id": "cat_meesho_top_01",
+        "title": "Adrika Alluring Rayon Flared Peplum Top",
+        "retailer": "Meesho",
+        "retailer_id": "meesho",
+        "category": "tops",
+        "product_url": "https://www.meesho.com/adrika-alluring-tops/p/1z9abc",
+        "image_url": "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600&auto=format&fit=crop",
+        "price": 389.0,
+        "currency": "INR",
+        "color": "Terracotta",
+        "color_hex": "#D4A373",
+        "brand": "Adrika",
+        "description": "Soft viscose rayon printed peplum top with front buttons and gathered waistline.",
+        "in_stock": True,
+        "availability": "In stock",
+        "rating": 4.0,
+    },
+    {
+        "id": "cat_meesho_dr_02",
+        "title": "Aishani Floral Cotton Summer Midi Dress",
+        "retailer": "Meesho",
+        "retailer_id": "meesho",
+        "category": "dresses",
+        "product_url": "https://www.meesho.com/aishani-floral-summer-dress/p/23k4m",
+        "image_url": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&auto=format&fit=crop",
+        "price": 699.0,
+        "currency": "INR",
+        "color": "Forest Green",
+        "color_hex": "#344E41",
+        "brand": "Aishani",
+        "description": "Breathable floral summer midi dress with tiered flare hem.",
+        "in_stock": True,
+        "availability": "In stock",
+        "rating": 4.1,
+    },
+    {
+        "id": "cat_meesho_bag_03",
+        "title": "Voguish Velvet Embroidered Potli Bag",
+        "retailer": "Meesho",
+        "retailer_id": "meesho",
+        "category": "bags",
+        "product_url": "https://www.meesho.com/potli-clutch-ethnic/p/89jhq",
+        "image_url": "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=600&auto=format&fit=crop",
+        "price": 349.0,
+        "currency": "INR",
+        "color": "Emerald Green",
+        "color_hex": "#1B4332",
+        "brand": "Voguish",
+        "description": "Handcrafted festive potli pouch with pearl tassel drawstrings.",
+        "in_stock": True,
+        "availability": "In stock",
+        "rating": 4.2,
+    },
+    # --- MAX FASHION ---
+    {
+        "id": "cat_max_top_01",
+        "title": "Max Women White Casual Cotton Button-Down Shirt",
+        "retailer": "Max Fashion",
+        "retailer_id": "max_fashion",
+        "category": "tops",
+        "product_url": "https://www.maxfashion.in/in/en/c/mxwomen-tops-shirts",
+        "image_url": "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&auto=format&fit=crop",
+        "price": 799.0,
+        "currency": "INR",
+        "color": "White",
+        "color_hex": "#FAF7F1",
+        "brand": "Max",
+        "description": "Crisp white relaxed casual shirt in breathable 100% cotton weave.",
+        "in_stock": True,
+        "availability": "In stock",
+        "rating": 4.3,
+    },
+    {
+        "id": "cat_max_jw_02",
+        "title": "Max Gold-Plated Minimalist Hoop Earrings Set",
+        "retailer": "Max Fashion",
+        "retailer_id": "max_fashion",
+        "category": "jewellery",
+        "product_url": "https://www.maxfashion.in/in/en/c/mxwomen-accessories",
+        "image_url": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&auto=format&fit=crop",
+        "price": 399.0,
+        "currency": "INR",
+        "color": "Gold",
+        "color_hex": "#D4AF37",
+        "brand": "Max",
+        "description": "Everyday minimalist gold-tone hoop earrings set.",
+        "in_stock": True,
+        "availability": "In stock",
+        "rating": 4.3,
+    },
+    # --- SAVANA ---
+    {
+        "id": "cat_savana_top_01",
+        "title": "Savana Korean-Style Square-Neck Ruched Crop Top",
+        "retailer": "Savana",
+        "retailer_id": "savana",
+        "category": "tops",
+        "product_url": "https://www.savana.com/product/textured-ruched-crop-top",
+        "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&auto=format&fit=crop",
+        "price": 690.0,
+        "currency": "INR",
+        "color": "Warm Ivory",
+        "color_hex": "#E9D8A6",
+        "brand": "Savana",
+        "description": "Chic Korean-style textured smocked crop top with structured square neckline.",
+        "in_stock": True,
+        "availability": "In stock",
+        "rating": 4.4,
+    },
+    {
+        "id": "cat_savana_bot_02",
+        "title": "Savana High-Rise Pleated Flowy Palazzo Pants",
+        "retailer": "Savana",
+        "retailer_id": "savana",
+        "category": "bottoms",
+        "product_url": "https://www.savana.com/product/high-rise-pleated-palazzo",
+        "image_url": "https://images.unsplash.com/photo-1517445312882-bc9910d016b7?w=600&auto=format&fit=crop",
+        "price": 850.0,
+        "currency": "INR",
+        "color": "Mocha Brown",
+        "color_hex": "#663B2A",
+        "brand": "Savana",
+        "description": "Draped fluid wide-leg palazzo silhouette with self-fabric tie belt.",
+        "in_stock": True,
+        "availability": "In stock",
+        "rating": 4.5,
+    },
+    {
+        "id": "cat_savana_bag_03",
         "title": "Savana Half-Moon Minimalist Shoulder Bag",
         "retailer": "Savana",
         "retailer_id": "savana",
@@ -345,104 +299,16 @@ VERIFIED_INDIA_CATALOG = [
         "brand": "Savana",
         "description": "Sleek crescent silhouette with magnetic flap closure and gold-finish hardware.",
         "in_stock": True,
+        "availability": "In stock",
         "rating": 4.6,
-    },
-    {
-        "id": "prod_meesho_bag_03",
-        "title": "Voguish Velvet Embroidered Potli Bag",
-        "retailer": "Meesho",
-        "retailer_id": "meesho",
-        "category": "bags",
-        "product_url": "https://www.meesho.com/potli-clutch-ethnic/p/89jhq",
-        "image_url": "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=600&auto=format&fit=crop",
-        "price": 349.0,
-        "currency": "INR",
-        "color": "Emerald Green",
-        "color_hex": "#1B4332",
-        "brand": "Voguish",
-        "description": "Handcrafted festive potli pouch with pearl tassel drawstrings and intricate zari threadwork.",
-        "in_stock": True,
-        "rating": 4.2,
-    },
-
-    # --- JEWELLERY ---
-    {
-        "id": "prod_myntra_jw_01",
-        "title": "Zaveri Pearls Gold-Plated Kundan Jhumka Earrings",
-        "retailer": "Myntra",
-        "retailer_id": "myntra",
-        "category": "jewellery",
-        "product_url": "https://www.myntra.com/earrings/zaveri-pearls/kundan-jhumkas/14589201/buy",
-        "image_url": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&auto=format&fit=crop",
-        "price": 540.0,
-        "currency": "INR",
-        "color": "Gold",
-        "color_hex": "#D4AF37",
-        "brand": "Zaveri Pearls",
-        "description": "Traditional dome jhumkas with emerald green beads, kundan clusters, and antique gold wash.",
-        "in_stock": True,
-        "rating": 4.5,
-    },
-    {
-        "id": "prod_amzn_jw_02",
-        "title": "GIVA 925 Sterling Silver Rose Gold Plated Pendant",
-        "retailer": "Amazon India",
-        "retailer_id": "amazon_in",
-        "category": "jewellery",
-        "product_url": "https://www.amazon.in/dp/B09MN4LKLM",
-        "image_url": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&auto=format&fit=crop",
-        "price": 1799.0,
-        "currency": "INR",
-        "color": "Rose Gold",
-        "color_hex": "#B76E79",
-        "brand": "GIVA",
-        "description": "Hallmarked 925 sterling silver chain with circular zircon motif, ideal for everyday minimal styling.",
-        "in_stock": True,
-        "rating": 4.6,
-    },
-
-    # --- ACCESSORIES ---
-    {
-        "id": "prod_trends_acc_01",
-        "title": "Rio Solid Reversible Leather Belt with Sleek Brass Buckle",
-        "retailer": "Reliance Trends",
-        "retailer_id": "reliance_trends",
-        "category": "accessories",
-        "product_url": "https://www.reliancetrends.com/rio-solid-reversible-belt",
-        "image_url": "https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=600&auto=format&fit=crop",
-        "price": 499.0,
-        "currency": "INR",
-        "color": "Black / Cognac",
-        "color_hex": "#211D22",
-        "brand": "Rio",
-        "description": "Versatile reversible waist belt with rotatable brushed metallic buckle in 32mm width.",
-        "in_stock": True,
-        "rating": 4.3,
-    },
-    {
-        "id": "prod_amzn_acc_02",
-        "title": "Vincent Chase Polarized UV400 Cateye Sunglasses",
-        "retailer": "Amazon India",
-        "retailer_id": "amazon_in",
-        "category": "accessories",
-        "product_url": "https://www.amazon.in/dp/B08DFJK92L",
-        "image_url": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&auto=format&fit=crop",
-        "price": 999.0,
-        "currency": "INR",
-        "color": "Tortoise Shell",
-        "color_hex": "#5D3A1A",
-        "brand": "Vincent Chase",
-        "description": "Lightweight acetate frame with gradient brown lenses and full UVA/UVB eye protection.",
-        "in_stock": True,
-        "rating": 4.4,
     },
 ]
 
 
 class VerifiedCatalogProvider(BaseProductSearchProvider):
     """
-    Search provider backed by a verified, non-fabricated catalog of genuine
-    apparel listings across India's leading retailers.
+    Deterministic offline catalog provider across the five canonical retailers.
+    Used only when SHOPPING_SEARCH_PROVIDER=verified_catalog (never silently in live mode).
     """
 
     def __init__(self, catalog_data: Optional[List[Dict[str, Any]]] = None):
@@ -454,79 +320,139 @@ class VerifiedCatalogProvider(BaseProductSearchProvider):
 
     @property
     def provider_name(self) -> str:
-        return "Verified India Retailer Catalog"
+        return "Offline Demo Catalog (5 Retailers)"
 
     @property
     def is_configured(self) -> bool:
         return True
+
+    @property
+    def is_live(self) -> bool:
+        return False
 
     def search_products(
         self,
         filter_params: ShoppingFilter,
         context_hints: Optional[Dict[str, Any]] = None,
     ) -> List[ProductCandidate]:
+        parsed = parse_shopping_query(
+            raw_query=filter_params.query,
+            explicit_min_price=filter_params.min_price,
+            explicit_max_price=filter_params.max_price,
+            explicit_color=filter_params.color,
+            explicit_category=filter_params.category,
+        )
+
+        requested_retailers = set(
+            normalize_retailer_list(
+                retailers=filter_params.retailers,
+                retailer_id=filter_params.retailer_id,
+            )
+        )
+        eff_min = parsed["min_price"]
+        eff_max = parsed["max_price"]
+        eff_color = parsed["color"]
+        eff_cat = parsed["category"]
+        query_terms = [t.strip().lower() for t in (parsed["cleaned_query"] or "").split() if t.strip()]
+
         results: List[ProductCandidate] = []
         now_ts = datetime.now(timezone.utc).isoformat()
 
-        query_terms = [t.strip().lower() for t in (filter_params.query or "").split() if t.strip()]
-
         for item in self._catalog:
-            # 1. Category filter
-            if filter_params.category and filter_params.category.lower() != "all":
-                if item["category"].lower() != filter_params.category.lower():
+            if item["retailer_id"].lower() not in requested_retailers:
+                continue
+
+            if eff_cat and eff_cat != "all":
+                if item["category"].lower() != eff_cat:
                     continue
 
-            # 2. Retailer filter
-            if filter_params.retailer_id and filter_params.retailer_id.lower() != "all":
-                if item["retailer_id"].lower() != filter_params.retailer_id.lower():
+            if eff_min is not None and item.get("price") is not None:
+                if item["price"] < eff_min:
+                    continue
+            if eff_max is not None and item.get("price") is not None:
+                if item["price"] > eff_max:
                     continue
 
-            # 3. Budget filters
-            if filter_params.min_price is not None and item.get("price") is not None:
-                if item["price"] < filter_params.min_price:
-                    continue
-            if filter_params.max_price is not None and item.get("price") is not None:
-                if item["price"] > filter_params.max_price:
-                    continue
-
-            # 4. Color filter
-            if filter_params.color and filter_params.color.lower() != "all":
-                color_target = filter_params.color.lower()
-                item_color = item.get("color", "").lower()
-                item_desc = item.get("description", "").lower()
-                item_title = item.get("title", "").lower()
-                if color_target not in item_color and color_target not in item_desc and color_target not in item_title:
+            if eff_color:
+                if not matches_color_filter(
+                    eff_color,
+                    title=item["title"],
+                    color=item.get("color"),
+                    description=item.get("description"),
+                ):
                     continue
 
-            # 5. Text search query
             if query_terms:
-                searchable_text = f"{item['title']} {item.get('brand', '')} {item.get('color', '')} {item.get('description', '')} {item['category']} {item['retailer']}".lower()
-                matches_any = any(term in searchable_text for term in query_terms)
-                if not matches_any:
+                searchable_text = (
+                    f"{item['title']} {item.get('brand', '')} {item.get('color', '')} "
+                    f"{item.get('description', '')} {item['category']} {item['retailer']}"
+                ).lower()
+                if not any(term in searchable_text for term in query_terms):
                     continue
 
-            candidate = ProductCandidate(
-                id=item["id"],
-                title=item["title"],
-                retailer=item["retailer"],
-                retailer_id=item["retailer_id"],
-                category=item["category"],
-                product_url=item["product_url"],
-                image_url=item["image_url"],
-                price=item.get("price"),
-                currency=item.get("currency", "INR"),
-                color=item.get("color", "Multi"),
-                color_hex=item.get("color_hex"),
-                brand=item.get("brand"),
-                description=item.get("description"),
-                in_stock=item.get("in_stock", True),
-                rating=item.get("rating"),
-                retrieval_timestamp=now_ts,
-                source_provider=self.provider_id,
+            results.append(
+                ProductCandidate(
+                    id=item["id"],
+                    title=item["title"],
+                    retailer=item["retailer"],
+                    retailer_id=item["retailer_id"],
+                    category=item["category"],
+                    product_url=item["product_url"],
+                    image_url=item["image_url"],
+                    price=item.get("price"),
+                    currency=item.get("currency", "INR"),
+                    color=item.get("color"),
+                    color_hex=item.get("color_hex"),
+                    brand=item.get("brand"),
+                    description=item.get("description"),
+                    in_stock=item.get("in_stock"),
+                    availability=item.get("availability"),
+                    rating=item.get("rating"),
+                    retrieval_timestamp=now_ts,
+                    source_provider=self.provider_id,
+                )
             )
-            results.append(candidate)
-
             if len(results) >= filter_params.limit:
                 break
 
         return results
+
+    async def asearch_with_metadata(
+        self,
+        filter_params: ShoppingFilter,
+        context_hints: Optional[Dict[str, Any]] = None,
+    ) -> ProviderSearchResult:
+        t0 = time.perf_counter()
+        requested_retailers = normalize_retailer_list(
+            retailers=filter_params.retailers,
+            retailer_id=filter_params.retailer_id,
+        )
+        candidates = self.search_products(filter_params, context_hints)
+        elapsed_ms = int((time.perf_counter() - t0) * 1000)
+
+        counts: Dict[str, int] = {rid: 0 for rid in requested_retailers}
+        for c in candidates:
+            if c.retailer_id in counts:
+                counts[c.retailer_id] += 1
+
+        statuses = [
+            RetailerSearchStatus(
+                retailer_id=rid,
+                retailer_name=RETAILER_REGISTRY[rid]["name"],
+                status="success" if counts[rid] > 0 else "empty",
+                product_count=counts[rid],
+                error=None,
+                duration_ms=elapsed_ms,
+                query_mode="catalog",
+            )
+            for rid in requested_retailers
+        ]
+
+        return ProviderSearchResult(
+            candidates=candidates,
+            retailer_statuses=statuses,
+            cache_hit=False,
+            api_calls_made=0,
+            provider_id=self.provider_id,
+            provider_name=self.provider_name,
+        )

@@ -1,0 +1,385 @@
+{
+  "benchmark_stage": "stage_4_model_2_visual_matcher",
+  "timestamp_utc": "2026-12-23T04:49:38.455274+00:00",
+  "runtime_key": "fashion_clip_fp32",
+  "repo_id": "patrickjohncyh/fashion-clip",
+  "commit_sha": "7e3ba62ce16b",
+  "runtime_label": "PyTorch FP32 (transformers CLIPModel)",
+  "license": "MIT (patrickjohncyh/fashion-clip; CLIP ViT-B/32)",
+  "weight_size_mib": 577.12,
+  "parameter_count": 151277313,
+  "embedding_dim": 512,
+  "load_time_seconds": 35.53,
+  "device": "cpu",
+  "seed": 42,
+  "embeddings_file": "backend\\ml\\checkpoints\\stage4_embeddings\\fashion_clip_fp32_seed42.npz",
+  "datasets": {
+    "indian_western_diagnostics": {
+      "source_dataset": "ashraq/fashion-product-images-small (shard 0)",
+      "usage_scope": "RETRIEVAL_DIAGNOSTICS_ONLY (not outfit compatibility labels)",
+      "total_samples": 600,
+      "counts_by_domain": {
+        "indian_ethnic": 200,
+        "western": 400
+      },
+      "counts_by_article_type": {
+        "Kurtas": 70,
+        "Sarees": 50,
+        "Kurtis": 35,
+        "Dupatta": 25,
+        "Kurta Sets": 20,
+        "Shirts": 45,
+        "Tops": 45,
+        "Dresses": 45,
+        "Jeans": 45,
+        "Trousers": 45,
+        "Casual Shoes": 40,
+        "Heels": 40,
+        "Flats": 35,
+        "Handbags": 35,
+        "Belts": 25
+      },
+      "seed": 42
+    },
+    "polyvore_wearable_outfits": {
+      "source_dataset": "Marqo/polyvore (shard 0, Apache-2.0 card; xthan/polyvore-dataset)",
+      "total_eligible_wearable_outfits_in_shard": 2150,
+      "selected_outfits": 450,
+      "outfits_by_split": {
+        "train": 270,
+        "val": 90,
+        "test": 90
+      },
+      "items_by_split": {
+        "train": 1169,
+        "val": 373,
+        "test": 383
+      },
+      "total_items": 1925,
+      "items_by_coarse_category": {
+        "accessories": 213,
+        "bags": 283,
+        "bottoms": 154,
+        "dresses": 103,
+        "footwear": 344,
+        "jewellery": 376,
+        "outerwear": 161,
+        "tops": 291
+      },
+      "seed": 42,
+      "strict_outfit_disjoint_splits": true
+    }
+  },
+  "latency_ms": {
+    "single_image": {
+      "n": 60,
+      "mean": 73.09,
+      "p50": 70.7,
+      "p95": 96.89,
+      "p99": 174.95
+    },
+    "single_text": {
+      "n": 60,
+      "mean": 32.68,
+      "p50": 31.22,
+      "p95": 50.61
+    },
+    "batch_image_ms_per_item": {
+      "batch_size": 16,
+      "diag_600_ms_per_img": 50.28,
+      "polyvore_1925_ms_per_img": 62.07
+    }
+  },
+  "memory_and_disk": {
+    "rss_before_mb": 447.4,
+    "rss_after_data_mb": 1037.7,
+    "rss_after_load_mb": 1240.5,
+    "peak_rss_mb": 2138.1,
+    "model_ram_delta_mb": 1100.4,
+    "disk_free_before_gb": 122.45,
+    "disk_free_after_gb": 123.56,
+    "ram_available_after_gb": 6.89
+  },
+  "diagnostic_retrieval_metrics": {
+    "image_to_image_same_category": {
+      "overall": {
+        "num_queries": 600,
+        "recall@1": 0.8083,
+        "precision@1": 0.8083,
+        "recall@5": 0.955,
+        "precision@5": 0.7737,
+        "recall@10": 0.9767,
+        "precision@10": 0.7505,
+        "mrr": 0.8705
+      },
+      "indian_ethnic": {
+        "num_queries": 200,
+        "recall@1": 0.735,
+        "precision@1": 0.735,
+        "recall@5": 0.955,
+        "precision@5": 0.731,
+        "recall@10": 0.965,
+        "precision@10": 0.7045,
+        "mrr": 0.8233
+      },
+      "western": {
+        "num_queries": 400,
+        "recall@1": 0.845,
+        "precision@1": 0.845,
+        "recall@5": 0.955,
+        "precision@5": 0.795,
+        "recall@10": 0.9825,
+        "precision@10": 0.7735,
+        "mrr": 0.894
+      }
+    },
+    "image_to_image_same_category_and_color": {
+      "overall": {
+        "num_queries": 513,
+        "recall@1": 0.2982,
+        "precision@1": 0.2982,
+        "recall@5": 0.6452,
+        "precision@5": 0.2647,
+        "recall@10": 0.7836,
+        "precision@10": 0.2355,
+        "mrr": 0.453
+      },
+      "indian_ethnic": {
+        "num_queries": 162,
+        "recall@1": 0.2037,
+        "precision@1": 0.2037,
+        "recall@5": 0.5864,
+        "precision@5": 0.179,
+        "recall@10": 0.7531,
+        "precision@10": 0.1469,
+        "mrr": 0.3731
+      },
+      "western": {
+        "num_queries": 351,
+        "recall@1": 0.3419,
+        "precision@1": 0.3419,
+        "recall@5": 0.6724,
+        "precision@5": 0.3043,
+        "recall@10": 0.7977,
+        "precision@10": 0.2764,
+        "mrr": 0.4899
+      }
+    },
+    "text_to_image_exact_product": {
+      "overall": {
+        "num_queries": 600,
+        "recall@1": 0.2917,
+        "precision@1": 0.2917,
+        "recall@5": 0.6317,
+        "precision@5": 0.1263,
+        "recall@10": 0.8017,
+        "precision@10": 0.0802,
+        "mrr": 0.446
+      },
+      "indian_ethnic": {
+        "num_queries": 200,
+        "recall@1": 0.25,
+        "precision@1": 0.25,
+        "recall@5": 0.56,
+        "precision@5": 0.112,
+        "recall@10": 0.71,
+        "precision@10": 0.071,
+        "mrr": 0.3975
+      },
+      "western": {
+        "num_queries": 400,
+        "recall@1": 0.3125,
+        "precision@1": 0.3125,
+        "recall@5": 0.6675,
+        "precision@5": 0.1335,
+        "recall@10": 0.8475,
+        "precision@10": 0.0847,
+        "mrr": 0.4703
+      }
+    },
+    "text_to_image_attribute_query": {
+      "overall": {
+        "num_queries": 600,
+        "recall@1": 0.6217,
+        "precision@1": 0.6217,
+        "recall@5": 0.88,
+        "precision@5": 0.475,
+        "recall@10": 0.94,
+        "precision@10": 0.3687,
+        "mrr": 0.7382
+      },
+      "indian_ethnic": {
+        "num_queries": 200,
+        "recall@1": 0.45,
+        "precision@1": 0.45,
+        "recall@5": 0.815,
+        "precision@5": 0.329,
+        "recall@10": 0.92,
+        "precision@10": 0.2575,
+        "mrr": 0.6196
+      },
+      "western": {
+        "num_queries": 400,
+        "recall@1": 0.7075,
+        "precision@1": 0.7075,
+        "recall@5": 0.9125,
+        "precision@5": 0.548,
+        "recall@10": 0.95,
+        "precision@10": 0.4242,
+        "mrr": 0.7975
+      }
+    },
+    "per_article_type_i2i_category": {
+      "Belts": {
+        "num_queries": 25,
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 1.0,
+        "recall@10": 1.0,
+        "precision@10": 1.0,
+        "mrr": 1.0
+      },
+      "Casual Shoes": {
+        "num_queries": 40,
+        "recall@1": 0.925,
+        "precision@1": 0.925,
+        "recall@5": 1.0,
+        "precision@5": 0.935,
+        "recall@10": 1.0,
+        "precision@10": 0.925,
+        "mrr": 0.95
+      },
+      "Dresses": {
+        "num_queries": 45,
+        "recall@1": 0.7111,
+        "precision@1": 0.7111,
+        "recall@5": 0.9111,
+        "precision@5": 0.5556,
+        "recall@10": 1.0,
+        "precision@10": 0.5333,
+        "mrr": 0.7972
+      },
+      "Dupatta": {
+        "num_queries": 25,
+        "recall@1": 0.96,
+        "precision@1": 0.96,
+        "recall@5": 1.0,
+        "precision@5": 0.92,
+        "recall@10": 1.0,
+        "precision@10": 0.836,
+        "mrr": 0.968
+      },
+      "Flats": {
+        "num_queries": 35,
+        "recall@1": 0.6286,
+        "precision@1": 0.6286,
+        "recall@5": 0.9143,
+        "precision@5": 0.5314,
+        "recall@10": 1.0,
+        "precision@10": 0.4857,
+        "mrr": 0.7583
+      },
+      "Handbags": {
+        "num_queries": 35,
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.9943,
+        "recall@10": 1.0,
+        "precision@10": 0.9857,
+        "mrr": 1.0
+      },
+      "Heels": {
+        "num_queries": 40,
+        "recall@1": 0.65,
+        "precision@1": 0.65,
+        "recall@5": 1.0,
+        "precision@5": 0.65,
+        "recall@10": 1.0,
+        "precision@10": 0.6225,
+        "mrr": 0.8008
+      },
+      "Jeans": {
+        "num_queries": 45,
+        "recall@1": 0.9556,
+        "precision@1": 0.9556,
+        "recall@5": 1.0,
+        "precision@5": 0.9422,
+        "recall@10": 1.0,
+        "precision@10": 0.9111,
+        "mrr": 0.9741
+      },
+      "Kurta Sets": {
+        "num_queries": 20,
+        "recall@1": 0.9,
+        "precision@1": 0.9,
+        "recall@5": 0.95,
+        "precision@5": 0.83,
+        "recall@10": 1.0,
+        "precision@10": 0.7,
+        "mrr": 0.9156
+      },
+      "Kurtas": {
+        "num_queries": 70,
+        "recall@1": 0.6571,
+        "precision@1": 0.6571,
+        "recall@5": 0.9857,
+        "precision@5": 0.68,
+        "recall@10": 0.9857,
+        "precision@10": 0.6914,
+        "mrr": 0.8071
+      },
+      "Kurtis": {
+        "num_queries": 35,
+        "recall@1": 0.2857,
+        "precision@1": 0.2857,
+        "recall@5": 0.8286,
+        "precision@5": 0.2971,
+        "recall@10": 0.8571,
+        "precision@10": 0.2629,
+        "mrr": 0.4753
+      },
+      "Sarees": {
+        "num_queries": 50,
+        "recall@1": 0.98,
+        "precision@1": 0.98,
+        "recall@5": 0.98,
+        "precision@5": 0.972,
+        "recall@10": 0.98,
+        "precision@10": 0.968,
+        "mrr": 0.9805
+      },
+      "Shirts": {
+        "num_queries": 45,
+        "recall@1": 0.9333,
+        "precision@1": 0.9333,
+        "recall@5": 0.9333,
+        "precision@5": 0.9289,
+        "recall@10": 0.9778,
+        "precision@10": 0.9356,
+        "mrr": 0.9419
+      },
+      "Tops": {
+        "num_queries": 45,
+        "recall@1": 0.8222,
+        "precision@1": 0.8222,
+        "recall@5": 0.9111,
+        "precision@5": 0.6711,
+        "recall@10": 0.9333,
+        "precision@10": 0.5844,
+        "mrr": 0.8599
+      },
+      "Trousers": {
+        "num_queries": 45,
+        "recall@1": 0.8667,
+        "precision@1": 0.8667,
+        "recall@5": 0.9111,
+        "precision@5": 0.8178,
+        "recall@10": 0.9333,
+        "precision@10": 0.8356,
+        "mrr": 0.8944
+      }
+    }
+  }
+}

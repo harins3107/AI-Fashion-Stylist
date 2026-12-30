@@ -1,0 +1,128 @@
+{
+  "generated_at_utc": "2026-12-23T09:36:55.390134+00:00",
+  "data_source": "genuine_production_explicit_feedback_only",
+  "privacy_notice": "Aggregated metrics only; no individual user IDs, session IDs, or private records included.",
+  "sample_overview": {
+    "genuine_feedback_events": 0,
+    "excluded_non_production_events": 0,
+    "trainable_with_complete_snapshot": 0,
+    "with_outfit_snapshot": 0,
+    "distinct_sessions": 0,
+    "distinct_users": 0,
+    "distinct_authenticated_users": 0,
+    "guest_events": 0,
+    "authenticated_events": 0,
+    "sample_sufficiency": "no_data",
+    "interpretation_guardrail": "No genuine user feedback has been collected yet (n=0). Do not draw quality conclusions or consider Model 3 training until genuine pilot feedback is collected."
+  },
+  "feedback_counts_by_type": {
+    "choose_preferred_outfit": 0,
+    "color_style_unsuitable": 0,
+    "dislike": 0,
+    "fit_comfort_mismatch": 0,
+    "like": 0,
+    "reject_recommendation": 0,
+    "request_alternatives": 0,
+    "save_outfit": 0
+  },
+  "quality_rates": {
+    "min_sample_for_rate_display": 10,
+    "rates_suppressed_small_sample": true,
+    "explicit_judgment_sample_size": 0,
+    "like_dislike_sample_size": 0,
+    "like_to_dislike_ratio": null,
+    "like_rate_pct": null,
+    "dislike_rate_pct": null,
+    "overall_positive_rate_pct": null,
+    "overall_negative_rate_pct": null,
+    "save_outfit_rate_of_events_pct": null,
+    "choose_preferred_outfit_rate_of_events_pct": null,
+    "rejection_rate_of_events_pct": null,
+    "request_alternatives_rate_of_events_pct": null,
+    "fit_comfort_mismatch_count": 0,
+    "fit_comfort_mismatch_rate_pct": null,
+    "color_style_unsuitable_count": 0,
+    "color_style_unsuitable_rate_pct": null,
+    "top_rejection_reasons": []
+  },
+  "by_cultural_domain": {},
+  "by_target_category": {},
+  "score_calibration": {
+    "avg_score_positive_feedback": null,
+    "positive_score_sample_size": 0,
+    "avg_score_negative_feedback": null,
+    "negative_score_sample_size": 0,
+    "score_gap_pos_minus_neg": null,
+    "by_score_bucket": {
+      "<70": {
+        "sample_size": 0,
+        "positive": 0,
+        "negative": 0,
+        "positive_rate_pct": null,
+        "rate_suppressed_small_sample": true
+      },
+      "70-84": {
+        "sample_size": 0,
+        "positive": 0,
+        "negative": 0,
+        "positive_rate_pct": null,
+        "rate_suppressed_small_sample": true
+      },
+      "85+": {
+        "sample_size": 0,
+        "positive": 0,
+        "negative": 0,
+        "positive_rate_pct": null,
+        "rate_suppressed_small_sample": true
+      }
+    }
+  },
+  "data_integrity_and_diversity": {
+    "storage_health": {
+      "backend": "local_atomic_json",
+      "storage_initialized": false,
+      "primary_json_valid": true,
+      "rolling_backup_present": false,
+      "stored_record_count": 0,
+      "max_bounded_records": 10000,
+      "thread_safe_lock": true,
+      "atomic_replace_writes": true,
+      "single_instance_pilot_safe": true
+    },
+    "snapshot_completeness": {
+      "complete": 0,
+      "partial": 0,
+      "missing": 0,
+      "complete_rate_pct": null
+    },
+    "product_availability_at_feedback": {},
+    "distinct_products_rated": 0,
+    "distinct_retailers_rated": 0,
+    "by_retailer": {},
+    "by_engine_version": {}
+  },
+  "model3_promotion_gate": {
+    "status": "PROMOTION_BLOCKED",
+    "model3_enabled": false,
+    "in_production_path": false,
+    "progress": {
+      "trainable_events": "0/300",
+      "distinct_sessions": "0/50",
+      "distinct_users": "0/15",
+      "domains_represented": [],
+      "positive_negative_balance": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    "blocking_reasons": [
+      "Trainable genuine feedback events 0 < 300",
+      "Distinct sessions 0 < 50",
+      "Distinct users 0 < 15",
+      "Insufficient positive/negative class balance (positive=0, negative=0; need >=30 each)",
+      "Insufficient domain diversity (0/2+ domains among indian/western/fusion)",
+      "Offline user-disjoint held-out evaluation vs Outfit Intelligence v2 not yet executed on genuine data",
+      "Stage 10 policy: Model 3 training and promotion strictly disabled"
+    ]
+  }
+}

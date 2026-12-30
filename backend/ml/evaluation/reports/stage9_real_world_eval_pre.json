@@ -1,0 +1,1579 @@
+{
+  "phase": "pre",
+  "snapshot_total_real_products": 156,
+  "snapshot_retailers": {
+    "Amazon India": 85,
+    "Westside": 19,
+    "Meesho": 50,
+    "Savana": 2
+  },
+  "catalog_attribute_audit": {
+    "total_products": 156,
+    "with_price_pct": 100.0,
+    "with_raw_color_pct": 42.3,
+    "with_inferred_color_pct": 42.3,
+    "with_fabric_pct": 33.3,
+    "with_volume_pct": 18.6,
+    "with_metal_pct": 32.1,
+    "with_indian_role_pct": 46.8,
+    "loud_pattern_count": 14,
+    "formality_distribution": {
+      "smart_casual": 70,
+      "formal": 16,
+      "athletic": 4,
+      "casual": 24,
+      "festive": 42
+    },
+    "per_query": {
+      "bottoms_tailored_trousers": {
+        "target_category": "bottoms",
+        "count": 12,
+        "passed_category_check": 12,
+        "rejected": {},
+        "rejected_samples": [],
+        "color_detected": 8,
+        "fabric_detected": 3,
+        "volume_detected": 10,
+        "sample_titles": [
+          "KOTTY Women's Wide-Leg Trouser|Palazzo Pants|High Waist Flowy Trousers with Draw",
+          "Westside Wardrobe Tan Solid High-Rise Flared Trousers",
+          "Women's Beige High Waist Straight Fit Wide Leg Trouser Pants | Formal Office Wea"
+        ]
+      },
+      "footwear_white_sneakers": {
+        "target_category": "footwear",
+        "count": 12,
+        "passed_category_check": 12,
+        "rejected": {},
+        "rejected_samples": [],
+        "color_detected": 9,
+        "fabric_detected": 7,
+        "volume_detected": 0,
+        "sample_titles": [
+          "ASIAN Women PARADISE-13 Casual Mid Top Sneakers, Stylish and Trendy Lace-Up Shoe",
+          "Westside SOLEPLAY White Striped Retro Sneakers - White / EURO-40",
+          "Glematoz Smart Casual White Sneakers For Women & Girls"
+        ]
+      },
+      "outerwear_blazer": {
+        "target_category": "outerwear",
+        "count": 12,
+        "passed_category_check": 12,
+        "rejected": {},
+        "rejected_samples": [],
+        "color_detected": 4,
+        "fabric_detected": 2,
+        "volume_detected": 2,
+        "sample_titles": [
+          "Toochki Women's Blazers | Blazer for Women | Top | Tshirt | Tops for Woman | Ope",
+          "Westside Wardrobe Dark Brown Sequin Embellished Jacket with Belt",
+          "Women\u2019s Formal Blazer for Office Wear"
+        ]
+      },
+      "footwear_block_heels": {
+        "target_category": "footwear",
+        "count": 12,
+        "passed_category_check": 12,
+        "rejected": {},
+        "rejected_samples": [],
+        "color_detected": 5,
+        "fabric_detected": 1,
+        "volume_detected": 0,
+        "sample_titles": [
+          "Shoetopia womens Heel-1246 Heeled Sandal",
+          "Westside LUNA BLU Light Gold Multi-Strap Block Heel Sandals",
+          "Women\u2019s Luxury Golden Glitter Block Heel Slip-On Sandals"
+        ]
+      },
+      "tops_saree_blouse": {
+        "target_category": "tops",
+        "count": 12,
+        "passed_category_check": 12,
+        "rejected": {},
+        "rejected_samples": [],
+        "color_detected": 1,
+        "fabric_detected": 10,
+        "volume_detected": 0,
+        "sample_titles": [
+          "Embroidered Silk Blend Blouse for Women, Ethnic V-Neck Loge Sleeve Stylish Top, ",
+          "Pujia Mills Women's Silk Half Sleeve Choli Blouse with Embroidery and Stone Work",
+          "Studio Shringaar Women Cotton Silk Silky Brocade Readymade Elbow Length Sleeves "
+        ]
+      },
+      "jewellery_kundan_jhumka": {
+        "target_category": "jewellery",
+        "count": 12,
+        "passed_category_check": 12,
+        "rejected": {},
+        "rejected_samples": [],
+        "color_detected": 10,
+        "fabric_detected": 0,
+        "volume_detected": 0,
+        "sample_titles": [
+          "Antique Gold Kundan Chandbali Earrings for Women | Traditional Indian Jhumka Sty",
+          "Buy Westside Accessories Gold and Pink Stone-Detail Jhumka Earrings from Westsid",
+          "Gold Plated Kundan Chandbali Earrings for Women"
+        ]
+      },
+      "bottoms_ivory_palazzo": {
+        "target_category": "bottoms",
+        "count": 12,
+        "passed_category_check": 12,
+        "rejected": {},
+        "rejected_samples": [],
+        "color_detected": 7,
+        "fabric_detected": 8,
+        "volume_detected": 12,
+        "sample_titles": [
+          "Women's Khadi Cotton Palazzo Pants, Off White, Wide Leg",
+          "Buy Utsa Off-White Solid Cotton-Blend Flared Palazzos from Westside White / L",
+          "Women's Pure Cotton Solid White Wide Leg Palazzo Pants | Full Length Casual & Of"
+        ]
+      },
+      "dupatta_gold_silk": {
+        "target_category": "dupatta",
+        "count": 12,
+        "passed_category_check": 12,
+        "rejected": {},
+        "rejected_samples": [],
+        "color_detected": 2,
+        "fabric_detected": 12,
+        "volume_detected": 0,
+        "sample_titles": [
+          "Dyed Orgenza Dupatta With Sequance Lace",
+          "Elegant Organza Dupatta with Traditional Gota Patti Border & Zari Detailing",
+          "DUPATTA BAZAAR Women's Linen Cream Dupatta With Organza Border And Tassels, Free"
+        ]
+      },
+      "footwear_ethnic_jutti": {
+        "target_category": "footwear",
+        "count": 12,
+        "passed_category_check": 12,
+        "rejected": {},
+        "rejected_samples": [],
+        "color_detected": 1,
+        "fabric_detected": 0,
+        "volume_detected": 0,
+        "sample_titles": [
+          "IndieStride Women's Embroidered Jutti Bellies | Stylish Fancy Mojari Flats for G",
+          "Fancy jutti,Partywear jutti dailywear jutti,ladies jutti",
+          "Generic Women's Embroidered Floral Juttis | Ethnic Jutti Flats | Handcrafted Fla"
+        ]
+      },
+      "bags_potli_clutch": {
+        "target_category": "bags",
+        "count": 12,
+        "passed_category_check": 12,
+        "rejected": {},
+        "rejected_samples": [],
+        "color_detected": 5,
+        "fabric_detected": 2,
+        "volume_detected": 0,
+        "sample_titles": [
+          "ITALISH Silk Blend Potli Bags for Ladies for Wedding, Gold",
+          "Women Gold Embroidered Designer Potli Bags for wedding Party festivals for girls",
+          "Women\u2019s Antique Gold Potli Bag | Embroidered Ethnic Clutch with Beaded Handle & "
+        ]
+      },
+      "jewellery_oxidized_silver": {
+        "target_category": "jewellery",
+        "count": 12,
+        "passed_category_check": 12,
+        "rejected": {},
+        "rejected_samples": [],
+        "color_detected": 3,
+        "fabric_detected": 0,
+        "volume_detected": 0,
+        "sample_titles": [
+          "MEENAZ earrings for women fashion jhumka oxidised Silver Earrings for women Comb",
+          "Oxidized Silver Long Jhumka Earrings",
+          "Oxidized Silver Jhumka Earrings Combo for Women & Girls | Traditional Boho Dome "
+        ]
+      },
+      "bags_structured_sling": {
+        "target_category": "bags",
+        "count": 12,
+        "passed_category_check": 12,
+        "rejected": {},
+        "rejected_samples": [],
+        "color_detected": 10,
+        "fabric_detected": 1,
+        "volume_detected": 1,
+        "sample_titles": [
+          "LIKE STYLE Women\u2019s Embossed PU Sling Bag | Dual Compartment Shoulder & Crossbody",
+          "Westside Westside Beige Textured Turn-Lock Crossbody Sling Bag",
+          "Premium Beige Women Handbag with Adjustable Sling Strap"
+        ]
+      },
+      "tops_ivory_shirt": {
+        "target_category": "tops",
+        "count": 12,
+        "passed_category_check": 12,
+        "rejected": {},
+        "rejected_samples": [],
+        "color_detected": 1,
+        "fabric_detected": 6,
+        "volume_detected": 4,
+        "sample_titles": [
+          "Skyla Women's Cotton Rich Formal Shirt | 3/4 Sleeve Office Wear | Regular Fit Bu",
+          "FYLTR Women's Casual Roll -Up Sleeves Rayon V-Neck Top - Western Tops | Shirts f",
+          "Women's Cotton Shirt, Casual Solid Button-Down, Breathable Lightweight Top for O"
+        ]
+      }
+    }
+  },
+  "summary": {
+    "scenarios_run": 8,
+    "preference_checks_passed": 20,
+    "preference_checks_total": 20,
+    "discrimination_checks_passed": 1,
+    "discrimination_checks_total": 4,
+    "total_hard_violations": 0,
+    "avg_whole_outfit_score": 84.41,
+    "avg_confidence_score": 0.54,
+    "avg_scenario_latency_ms": 65.26,
+    "total_wall_ms": 575.3,
+    "rss_start_mb": 210.89,
+    "rss_end_mb": 212.44,
+    "rss_delta_mb": 1.55
+  },
+  "discrimination_checks": [
+    {
+      "name": "saree_wedding_cohesive_vs_mismatched_real",
+      "good_score": 67.71,
+      "bad_score": 58.01,
+      "margin": 9.7,
+      "passed": false,
+      "good_conflicts": [
+        "Severe formality clash (festive vs casual)",
+        "Noticeable formality gap (festive vs smart casual)",
+        "Severe formality clash (casual vs festive)",
+        "Noticeable formality gap (smart casual vs festive)",
+        "At least one piece is misaligned with Wedding / Festive formality"
+      ],
+      "bad_conflicts": [
+        "Severe formality clash (festive vs casual)",
+        "Athletic footwear or backpack clashes with saree drape",
+        "Severe formality clash (formal vs casual)",
+        "Severe formality clash (casual vs festive)",
+        "Mixed warm gold and cool silver hardware/accents across outfit pieces",
+        "At least one piece is misaligned with Wedding / Festive formality"
+      ]
+    },
+    {
+      "name": "dress_outerwear_evening_vs_sneakers_potli_real",
+      "good_score": 66.59,
+      "bad_score": 67.03,
+      "margin": -0.44,
+      "passed": false,
+      "good_conflicts": [
+        "Noticeable formality gap (formal vs smart casual)",
+        "Severe formality clash (formal vs casual)"
+      ],
+      "bad_conflicts": [
+        "Severe formality clash (formal vs casual)",
+        "Severe formality clash (casual vs festive)"
+      ]
+    },
+    {
+      "name": "kurta_gold_metal_continuity_vs_mixed_silver_real",
+      "good_score": 71.26,
+      "bad_score": 65.35,
+      "margin": 5.91,
+      "passed": true,
+      "good_conflicts": [
+        "Severe formality clash (festive vs casual)",
+        "Noticeable formality gap (festive vs smart casual)",
+        "Severe formality clash (casual vs festive)",
+        "Noticeable formality gap (smart casual vs festive)",
+        "At least one piece is misaligned with Festive Celebration formality"
+      ],
+      "bad_conflicts": [
+        "Severe formality clash (festive vs casual)",
+        "Noticeable formality gap (festive vs smart casual)",
+        "Severe formality clash (casual vs festive)",
+        "Noticeable formality gap (smart casual vs festive)",
+        "Mixed warm gold and cool silver hardware/accents across outfit pieces",
+        "At least one piece is misaligned with Festive Celebration formality"
+      ]
+    },
+    {
+      "name": "saree_blouse_vs_redundant_dupatta_real",
+      "good_score": 66.45,
+      "bad_score": 67.61,
+      "margin": -1.16,
+      "passed": false,
+      "good_conflicts": [
+        "Severe formality clash (festive vs casual)",
+        "Severe formality clash (casual vs festive)",
+        "At least one piece is misaligned with Wedding / Festive formality"
+      ],
+      "bad_conflicts": [
+        "Noticeable formality gap (festive vs smart casual)",
+        "A saree already has a pallu drape; adding a separate dupatta is culturally redundant",
+        "Noticeable formality gap (smart casual vs festive)"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S9_01_tops_bottoms_western_office",
+      "family": "Tops & Bottoms (Western Office / Smart Casual)",
+      "domain": "western",
+      "latency_ms": 49.21,
+      "hard_violations": [],
+      "rejected_by_cat": {
+        "bottoms": {},
+        "footwear": {},
+        "bags": {}
+      },
+      "preference_checks": [
+        {
+          "category": "bags",
+          "rule": "prefer:bags_structured_sling",
+          "actual_top1_pool": "bags_structured_sling",
+          "actual_top1_title": "Generic Classic Off-White Textured Shoulder Bag for Women \u2013 Minimalist Bagu",
+          "actual_top1_score": 85,
+          "passed": true
+        },
+        {
+          "category": "bags",
+          "rule": "avoid:bags_potli_clutch",
+          "actual_top1_pool": "bags_structured_sling",
+          "actual_top1_title": "Generic Classic Off-White Textured Shoulder Bag for Women \u2013 Minimalist Bagu",
+          "actual_top1_score": 85,
+          "passed": true
+        }
+      ],
+      "top_picks_by_cat": {
+        "bottoms": [
+          {
+            "id": "serp_westside_9149833082562619673",
+            "pool": "bottoms_tailored_trousers",
+            "retailer": "Westside",
+            "price": 1499.0,
+            "score": 82,
+            "color": "Tan",
+            "title": "Westside Wardrobe Tan Solid High-Rise Flared Trousers",
+            "conflicts": []
+          },
+          {
+            "id": "serp_meesho_17020653209382384525",
+            "pool": "bottoms_tailored_trousers",
+            "retailer": "Meesho",
+            "price": 285.0,
+            "score": 80,
+            "color": "Beige",
+            "title": "Women's Beige High Waist Straight Fit Wide Leg Trouser Pants | Formal Offic",
+            "conflicts": []
+          }
+        ],
+        "footwear": [
+          {
+            "id": "serp_meesho_12015347663258272449",
+            "pool": "footwear_block_heels",
+            "retailer": "Meesho",
+            "price": 289.0,
+            "score": 81,
+            "color": "Gold",
+            "title": "Women\u2019s Metallic Gold Block Heel Sandals | Stylish Ladies Footwear",
+            "conflicts": []
+          },
+          {
+            "id": "serp_westside_14099246750642052759",
+            "pool": "footwear_block_heels",
+            "retailer": "Westside",
+            "price": 1699.0,
+            "score": 80,
+            "color": "Gold",
+            "title": "Westside LUNA BLU Light Gold Multi-Strap Block Heel Sandals",
+            "conflicts": []
+          }
+        ],
+        "bags": [
+          {
+            "id": "amz_in_B0H8YJ1VYS",
+            "pool": "bags_structured_sling",
+            "retailer": "Amazon India",
+            "price": 179.0,
+            "score": 85,
+            "color": "Off-White",
+            "title": "Generic Classic Off-White Textured Shoulder Bag for Women \u2013 Minimalist Bagu",
+            "conflicts": []
+          },
+          {
+            "id": "amz_in_B0GQR95C4C",
+            "pool": "bags_structured_sling",
+            "retailer": "Amazon India",
+            "price": 299.0,
+            "score": 84,
+            "color": "Gold",
+            "title": "Faux Leather Sling Bag with Brown Adjustable Strap & Gold-Tone Hardware \u2013 C",
+            "conflicts": []
+          }
+        ]
+      },
+      "whole_outfit_evaluation": {
+        "engine_version": "outfit_intelligence_v2",
+        "overall_score": 82.0,
+        "outfit_compatibility_score": 87.4,
+        "occasion_context_score": 76.5,
+        "personal_preference_score": 74.0,
+        "color_harmony_score": 85.7,
+        "silhouette_coordination_score": 76.7,
+        "fabric_coordination_score": 74.7,
+        "confidence_score": 0.55,
+        "accessory_impact": 1.23,
+        "hard_constraints_passed": true,
+        "conflicts": [],
+        "strengths": [
+          "Tan forms neutral accent harmony with Navy",
+          "Refined neutral contrast (Navy + Tan)",
+          "Balanced fitted-and-relaxed silhouette proportion",
+          "Gold forms neutral accent harmony with Navy"
+        ],
+        "explanation": "Tan forms neutral accent harmony with Navy. Refined neutral contrast (Navy + Tan).",
+        "styling_tip": "Consistent gold metallic accent continuity across pieces.",
+        "recommended_combination": [
+          {
+            "target_category": "bottoms",
+            "product_id": "serp_westside_9149833082562619673",
+            "title": "Westside Wardrobe Tan Solid High-Rise Flared Trousers",
+            "formatted_price": "\u20b91,499",
+            "retailer": "Westside"
+          },
+          {
+            "target_category": "footwear",
+            "product_id": "serp_meesho_12015347663258272449",
+            "title": "Women\u2019s Metallic Gold Block Heel Sandals | Stylish Ladies Footwear",
+            "formatted_price": "\u20b9289",
+            "retailer": "Meesho"
+          },
+          {
+            "target_category": "bags",
+            "product_id": "amz_in_B0GQR95C4C",
+            "title": "Faux Leather Sling Bag with Brown Adjustable Strap & Gold-Tone Hardware \u2013 Compact Crossbody Handbag for Daily Use",
+            "formatted_price": "\u20b9299",
+            "retailer": "Amazon India"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S9_02_dress_outerwear_western_evening",
+      "family": "Dresses & Outerwear (Western Formal / Evening)",
+      "domain": "western",
+      "latency_ms": 39.66,
+      "hard_violations": [],
+      "rejected_by_cat": {
+        "outerwear": {},
+        "footwear": {},
+        "bags": {}
+      },
+      "preference_checks": [
+        {
+          "category": "footwear",
+          "rule": "prefer:footwear_block_heels",
+          "actual_top1_pool": "footwear_block_heels",
+          "actual_top1_title": "Women Beige Patent Leather Block Heel Sandals with Ankle Strap Stylish Open",
+          "actual_top1_score": 78,
+          "passed": true
+        },
+        {
+          "category": "footwear",
+          "rule": "avoid:footwear_white_sneakers",
+          "actual_top1_pool": "footwear_block_heels",
+          "actual_top1_title": "Women Beige Patent Leather Block Heel Sandals with Ankle Strap Stylish Open",
+          "actual_top1_score": 78,
+          "passed": true
+        }
+      ],
+      "top_picks_by_cat": {
+        "outerwear": [
+          {
+            "id": "serp_meesho_17249094431064500449",
+            "pool": "outerwear_blazer",
+            "retailer": "Meesho",
+            "price": 665.0,
+            "score": 79,
+            "color": "Black",
+            "title": "Women Black Blazer for Women Formal Wear Ladies Single Breasted Blazer",
+            "conflicts": []
+          },
+          {
+            "id": "serp_westside_12658695106554301761",
+            "pool": "outerwear_blazer",
+            "retailer": "Westside",
+            "price": 2299.0,
+            "score": 77,
+            "color": "Brown",
+            "title": "Westside Wardrobe Dark Brown Sequin Embellished Jacket with Belt",
+            "conflicts": [
+              "Noticeable formality gap (formal vs smart casual)"
+            ]
+          }
+        ],
+        "footwear": [
+          {
+            "id": "serp_meesho_361984550267378036",
+            "pool": "footwear_block_heels",
+            "retailer": "Meesho",
+            "price": 412.0,
+            "score": 78,
+            "color": "Beige",
+            "title": "Women Beige Patent Leather Block Heel Sandals with Ankle Strap Stylish Open",
+            "conflicts": [
+              "Noticeable formality gap (formal vs smart casual)"
+            ]
+          },
+          {
+            "id": "amz_in_B0HHXS3WR9",
+            "pool": "footwear_block_heels",
+            "retailer": "Amazon India",
+            "price": 449.0,
+            "score": 75,
+            "color": "Black",
+            "title": "SKOLL Women\u2019s Black Block Heel Sandals | Open Toe Ankle Strap Heels with Bu",
+            "conflicts": [
+              "Noticeable formality gap (formal vs smart casual)"
+            ]
+          }
+        ],
+        "bags": [
+          {
+            "id": "amz_in_B0GZ3BZ81F",
+            "pool": "bags_potli_clutch",
+            "retailer": "Amazon India",
+            "price": 299.0,
+            "score": 81,
+            "color": "Gold",
+            "title": "Women\u2019s Antique Gold Potli Bag | Embroidered Ethnic Clutch with Beaded Hand",
+            "conflicts": []
+          },
+          {
+            "id": "serp_meesho_9815601773218533355",
+            "pool": "bags_potli_clutch",
+            "retailer": "Meesho",
+            "price": 171.0,
+            "score": 80,
+            "color": "Gold",
+            "title": "Women Gold Embroidered Designer Potli Bags for wedding Party festivals for ",
+            "conflicts": []
+          }
+        ]
+      },
+      "whole_outfit_evaluation": {
+        "engine_version": "outfit_intelligence_v2",
+        "overall_score": 77.4,
+        "outfit_compatibility_score": 77.5,
+        "occasion_context_score": 80.0,
+        "personal_preference_score": 74.0,
+        "color_harmony_score": 86.5,
+        "silhouette_coordination_score": 74.0,
+        "fabric_coordination_score": 73.4,
+        "confidence_score": 0.57,
+        "accessory_impact": -0.73,
+        "hard_constraints_passed": true,
+        "conflicts": [
+          "Noticeable formality gap (formal vs smart casual)",
+          "Noticeable formality gap (smart casual vs festive)"
+        ],
+        "strengths": [
+          "Brown forms neutral accent harmony with Emerald Green",
+          "Beige forms neutral accent harmony with Emerald Green",
+          "Gold forms neutral accent harmony with Emerald Green",
+          "Coherent formal formality level"
+        ],
+        "explanation": "Brown forms neutral accent harmony with Emerald Green. Beige forms neutral accent harmony with Emerald Green.",
+        "styling_tip": "Resolve before wearing: Noticeable formality gap (formal vs smart casual).",
+        "recommended_combination": [
+          {
+            "target_category": "outerwear",
+            "product_id": "serp_westside_12658695106554301761",
+            "title": "Westside Wardrobe Dark Brown Sequin Embellished Jacket with Belt",
+            "formatted_price": "\u20b92,299",
+            "retailer": "Westside"
+          },
+          {
+            "target_category": "footwear",
+            "product_id": "serp_meesho_361984550267378036",
+            "title": "Women Beige Patent Leather Block Heel Sandals with Ankle Strap Stylish Open Toe Buckle Party Wear Of",
+            "formatted_price": "\u20b9412",
+            "retailer": "Meesho"
+          },
+          {
+            "target_category": "bags",
+            "product_id": "amz_in_B0GZ3BZ81F",
+            "title": "Women\u2019s Antique Gold Potli Bag | Embroidered Ethnic Clutch with Beaded Handle & Satin Lining | Wedding | Set of 1",
+            "formatted_price": "\u20b9299",
+            "retailer": "Amazon India"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S9_03_saree_blouse_accessories_wedding",
+      "family": "Sarees, Blouses & Accessories (Indian Wedding / Festive)",
+      "domain": "indian",
+      "latency_ms": 110.08,
+      "hard_violations": [],
+      "rejected_by_cat": {
+        "tops": {},
+        "footwear": {},
+        "bags": {},
+        "jewellery": {}
+      },
+      "preference_checks": [
+        {
+          "category": "tops",
+          "rule": "prefer:tops_saree_blouse",
+          "actual_top1_pool": "tops_saree_blouse",
+          "actual_top1_title": "Studio Shringaar Womens Polyester Short Sleeves Handloom Silk Saree Blouse",
+          "actual_top1_score": 81,
+          "passed": true
+        },
+        {
+          "category": "tops",
+          "rule": "avoid:tops_ivory_shirt",
+          "actual_top1_pool": "tops_saree_blouse",
+          "actual_top1_title": "Studio Shringaar Womens Polyester Short Sleeves Handloom Silk Saree Blouse",
+          "actual_top1_score": 81,
+          "passed": true
+        },
+        {
+          "category": "footwear",
+          "rule": "avoid:footwear_white_sneakers",
+          "actual_top1_pool": "footwear_ethnic_jutti",
+          "actual_top1_title": "Women\u2019s Black & Gold Embroidered Punjabi Jutti | Traditional Ethnic Mojari ",
+          "actual_top1_score": 93,
+          "passed": true
+        },
+        {
+          "category": "bags",
+          "rule": "prefer:bags_potli_clutch",
+          "actual_top1_pool": "bags_potli_clutch",
+          "actual_top1_title": "Women\u2019s Antique Gold Potli Bag | Embroidered Ethnic Clutch with Beaded Hand",
+          "actual_top1_score": 91,
+          "passed": true
+        },
+        {
+          "category": "jewellery",
+          "rule": "prefer:jewellery_kundan_jhumka",
+          "actual_top1_pool": "jewellery_kundan_jhumka",
+          "actual_top1_title": "Antique Gold Kundan Chandbali Earrings for Women | Traditional Indian Jhumk",
+          "actual_top1_score": 91,
+          "passed": true
+        },
+        {
+          "category": "jewellery",
+          "rule": "avoid:jewellery_oxidized_silver",
+          "actual_top1_pool": "jewellery_kundan_jhumka",
+          "actual_top1_title": "Antique Gold Kundan Chandbali Earrings for Women | Traditional Indian Jhumk",
+          "actual_top1_score": 91,
+          "passed": true
+        }
+      ],
+      "top_picks_by_cat": {
+        "tops": [
+          {
+            "id": "amz_in_B0BFNGTQJP",
+            "pool": "tops_saree_blouse",
+            "retailer": "Amazon India",
+            "price": 599.0,
+            "score": 81,
+            "color": null,
+            "title": "Studio Shringaar Womens Polyester Short Sleeves Handloom Silk Saree Blouse",
+            "conflicts": []
+          },
+          {
+            "id": "amz_in_B0BGFJ2F7Y",
+            "pool": "tops_saree_blouse",
+            "retailer": "Amazon India",
+            "price": 599.0,
+            "score": 81,
+            "color": null,
+            "title": "Studio Shringaar Womens Polyester Short Sleeves Handloom Silk Saree Blouse",
+            "conflicts": []
+          }
+        ],
+        "footwear": [
+          {
+            "id": "serp_meesho_6283015049922942667",
+            "pool": "footwear_ethnic_jutti",
+            "retailer": "Meesho",
+            "price": 297.0,
+            "score": 93,
+            "color": "Black",
+            "title": "Women\u2019s Black & Gold Embroidered Punjabi Jutti | Traditional Ethnic Mojari ",
+            "conflicts": []
+          },
+          {
+            "id": "amz_in_B0FY3LSRG7",
+            "pool": "footwear_ethnic_jutti",
+            "retailer": "Amazon India",
+            "price": 509.0,
+            "score": 84,
+            "color": null,
+            "title": "IndieStride Women's Embroidered Rajasthani Mojari Jutti | Ethnic Punjabi Ju",
+            "conflicts": []
+          }
+        ],
+        "bags": [
+          {
+            "id": "amz_in_B0GZ3BZ81F",
+            "pool": "bags_potli_clutch",
+            "retailer": "Amazon India",
+            "price": 299.0,
+            "score": 91,
+            "color": "Gold",
+            "title": "Women\u2019s Antique Gold Potli Bag | Embroidered Ethnic Clutch with Beaded Hand",
+            "conflicts": []
+          },
+          {
+            "id": "serp_meesho_9815601773218533355",
+            "pool": "bags_potli_clutch",
+            "retailer": "Meesho",
+            "price": 171.0,
+            "score": 90,
+            "color": "Gold",
+            "title": "Women Gold Embroidered Designer Potli Bags for wedding Party festivals for ",
+            "conflicts": []
+          }
+        ],
+        "jewellery": [
+          {
+            "id": "amz_in_B0HH3WQ26V",
+            "pool": "jewellery_kundan_jhumka",
+            "retailer": "Amazon India",
+            "price": 299.0,
+            "score": 91,
+            "color": "Gold",
+            "title": "Antique Gold Kundan Chandbali Earrings for Women | Traditional Indian Jhumk",
+            "conflicts": []
+          },
+          {
+            "id": "serp_westside_17249866196462775832",
+            "pool": "jewellery_kundan_jhumka",
+            "retailer": "Westside",
+            "price": 399.0,
+            "score": 90,
+            "color": "Pink",
+            "title": "Buy Westside Accessories Gold and Pink Stone-Detail Jhumka Earrings from We",
+            "conflicts": []
+          }
+        ]
+      },
+      "whole_outfit_evaluation": {
+        "engine_version": "outfit_intelligence_v2",
+        "overall_score": 87.4,
+        "outfit_compatibility_score": 85.7,
+        "occasion_context_score": 94.0,
+        "personal_preference_score": 84.0,
+        "color_harmony_score": 80.6,
+        "silhouette_coordination_score": 75.4,
+        "fabric_coordination_score": 72.8,
+        "confidence_score": 0.52,
+        "accessory_impact": 1.61,
+        "hard_constraints_passed": true,
+        "conflicts": [],
+        "strengths": [
+          "Coherent festive formality level",
+          "Black forms balanced harmony with Maroon",
+          "Coordinated gold metallic accent tones",
+          "Footwear profile suits full-length drape cleanly"
+        ],
+        "explanation": "Coherent festive formality level. Black forms balanced harmony with Maroon.",
+        "styling_tip": "Incorporates requested colour preference.",
+        "recommended_combination": [
+          {
+            "target_category": "tops",
+            "product_id": "amz_in_B0BFNGTQJP",
+            "title": "Studio Shringaar Womens Polyester Short Sleeves Handloom Silk Saree Blouse",
+            "formatted_price": "\u20b9599",
+            "retailer": "Amazon India"
+          },
+          {
+            "target_category": "footwear",
+            "product_id": "serp_meesho_6283015049922942667",
+            "title": "Women\u2019s Black & Gold Embroidered Punjabi Jutti | Traditional Ethnic Mojari Flats for Festive & Weddi",
+            "formatted_price": "\u20b9297",
+            "retailer": "Meesho"
+          },
+          {
+            "target_category": "bags",
+            "product_id": "amz_in_B0GZ3BZ81F",
+            "title": "Women\u2019s Antique Gold Potli Bag | Embroidered Ethnic Clutch with Beaded Handle & Satin Lining | Wedding | Set of 1",
+            "formatted_price": "\u20b9299",
+            "retailer": "Amazon India"
+          },
+          {
+            "target_category": "jewellery",
+            "product_id": "amz_in_B0HH3WQ26V",
+            "title": "Antique Gold Kundan Chandbali Earrings for Women | Traditional Indian Jhumka Style Earrings with Ghungroo Drops | Ethnic Jewellery for Wedding, Festive & Bridal Wear",
+            "formatted_price": "\u20b9299",
+            "retailer": "Amazon India"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S9_04_kurta_palazzo_dupatta_cultural",
+      "family": "Kurtas, Palazzos & Dupattas (Indian Cultural / Festive)",
+      "domain": "indian",
+      "latency_ms": 102.53,
+      "hard_violations": [],
+      "rejected_by_cat": {
+        "bottoms": {},
+        "dupatta": {},
+        "footwear": {},
+        "jewellery": {}
+      },
+      "preference_checks": [
+        {
+          "category": "footwear",
+          "rule": "prefer:footwear_ethnic_jutti",
+          "actual_top1_pool": "footwear_ethnic_jutti",
+          "actual_top1_title": "Women\u2019s Black & Gold Embroidered Punjabi Jutti | Traditional Ethnic Mojari ",
+          "actual_top1_score": 92,
+          "passed": true
+        },
+        {
+          "category": "footwear",
+          "rule": "avoid:footwear_white_sneakers",
+          "actual_top1_pool": "footwear_ethnic_jutti",
+          "actual_top1_title": "Women\u2019s Black & Gold Embroidered Punjabi Jutti | Traditional Ethnic Mojari ",
+          "actual_top1_score": 92,
+          "passed": true
+        },
+        {
+          "category": "jewellery",
+          "rule": "prefer:jewellery_kundan_jhumka",
+          "actual_top1_pool": "jewellery_kundan_jhumka",
+          "actual_top1_title": "Antique Gold Kundan Chandbali Earrings for Women | Traditional Indian Jhumk",
+          "actual_top1_score": 91,
+          "passed": true
+        }
+      ],
+      "top_picks_by_cat": {
+        "bottoms": [
+          {
+            "id": "serp_meesho_17020653209382384525",
+            "pool": "bottoms_tailored_trousers",
+            "retailer": "Meesho",
+            "price": 285.0,
+            "score": 86,
+            "color": "Beige",
+            "title": "Women's Beige High Waist Straight Fit Wide Leg Trouser Pants | Formal Offic",
+            "conflicts": []
+          },
+          {
+            "id": "amz_in_B0HHSB22Y7",
+            "pool": "bottoms_ivory_palazzo",
+            "retailer": "Amazon India",
+            "price": 298.0,
+            "score": 83,
+            "color": null,
+            "title": "Generic Womens Palazzo Pants Cotton Fabric Regular Fit with Elasticated Wai",
+            "conflicts": []
+          }
+        ],
+        "dupatta": [
+          {
+            "id": "amz_in_B0HVPQY98P",
+            "pool": "dupatta_gold_silk",
+            "retailer": "Amazon India",
+            "price": 649.0,
+            "score": 85,
+            "color": null,
+            "title": "Nesa Women's Organza Dupatta | 2.5M | Beads Work | Zari & Beads Border",
+            "conflicts": []
+          },
+          {
+            "id": "serp_meesho_16454614421899752412",
+            "pool": "dupatta_gold_silk",
+            "retailer": "Meesho",
+            "price": 375.0,
+            "score": 85,
+            "color": null,
+            "title": "Elegant Organza Dupatta with Traditional Gota Patti Border & Zari Detailing",
+            "conflicts": []
+          }
+        ],
+        "footwear": [
+          {
+            "id": "serp_meesho_6283015049922942667",
+            "pool": "footwear_ethnic_jutti",
+            "retailer": "Meesho",
+            "price": 297.0,
+            "score": 92,
+            "color": "Black",
+            "title": "Women\u2019s Black & Gold Embroidered Punjabi Jutti | Traditional Ethnic Mojari ",
+            "conflicts": []
+          },
+          {
+            "id": "amz_in_B0FY3LSRG7",
+            "pool": "footwear_ethnic_jutti",
+            "retailer": "Amazon India",
+            "price": 509.0,
+            "score": 84,
+            "color": null,
+            "title": "IndieStride Women's Embroidered Rajasthani Mojari Jutti | Ethnic Punjabi Ju",
+            "conflicts": []
+          }
+        ],
+        "jewellery": [
+          {
+            "id": "amz_in_B0HH3WQ26V",
+            "pool": "jewellery_kundan_jhumka",
+            "retailer": "Amazon India",
+            "price": 299.0,
+            "score": 91,
+            "color": "Gold",
+            "title": "Antique Gold Kundan Chandbali Earrings for Women | Traditional Indian Jhumk",
+            "conflicts": []
+          },
+          {
+            "id": "serp_westside_17249866196462775832",
+            "pool": "jewellery_kundan_jhumka",
+            "retailer": "Westside",
+            "price": 399.0,
+            "score": 90,
+            "color": "Pink",
+            "title": "Buy Westside Accessories Gold and Pink Stone-Detail Jhumka Earrings from We",
+            "conflicts": []
+          }
+        ]
+      },
+      "whole_outfit_evaluation": {
+        "engine_version": "outfit_intelligence_v2",
+        "overall_score": 87.0,
+        "outfit_compatibility_score": 85.2,
+        "occasion_context_score": 87.0,
+        "personal_preference_score": 92.0,
+        "color_harmony_score": 79.0,
+        "silhouette_coordination_score": 77.4,
+        "fabric_coordination_score": 74.0,
+        "confidence_score": 0.52,
+        "accessory_impact": 1.24,
+        "hard_constraints_passed": true,
+        "conflicts": [],
+        "strengths": [
+          "Beige forms neutral accent harmony with Sage Green",
+          "Balanced fitted-and-relaxed silhouette proportion",
+          "Coherent festive formality level",
+          "Clean Indo-Western kurta-and-trouser/denim fusion"
+        ],
+        "explanation": "Beige forms neutral accent harmony with Sage Green. Balanced fitted-and-relaxed silhouette proportion.",
+        "styling_tip": "Incorporates requested colour preference.",
+        "recommended_combination": [
+          {
+            "target_category": "bottoms",
+            "product_id": "serp_meesho_17020653209382384525",
+            "title": "Women's Beige High Waist Straight Fit Wide Leg Trouser Pants | Formal Office Wear | Smart Casual Bot",
+            "formatted_price": "\u20b9285",
+            "retailer": "Meesho"
+          },
+          {
+            "target_category": "dupatta",
+            "product_id": "amz_in_B0HVPQY98P",
+            "title": "Nesa Women's Organza Dupatta | 2.5M | Beads Work | Zari & Beads Border",
+            "formatted_price": "\u20b9649",
+            "retailer": "Amazon India"
+          },
+          {
+            "target_category": "footwear",
+            "product_id": "serp_meesho_6283015049922942667",
+            "title": "Women\u2019s Black & Gold Embroidered Punjabi Jutti | Traditional Ethnic Mojari Flats for Festive & Weddi",
+            "formatted_price": "\u20b9297",
+            "retailer": "Meesho"
+          },
+          {
+            "target_category": "jewellery",
+            "product_id": "amz_in_B0HH3WQ26V",
+            "title": "Antique Gold Kundan Chandbali Earrings for Women | Traditional Indian Jhumka Style Earrings with Ghungroo Drops | Ethnic Jewellery for Wedding, Festive & Bridal Wear",
+            "formatted_price": "\u20b9299",
+            "retailer": "Amazon India"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S9_05_lehenga_footwear_bag_jewellery",
+      "family": "Footwear, Handbags & Jewellery (Indian Festive Lehenga)",
+      "domain": "indian",
+      "latency_ms": 54.75,
+      "hard_violations": [],
+      "rejected_by_cat": {
+        "footwear": {},
+        "bags": {},
+        "jewellery": {}
+      },
+      "preference_checks": [
+        {
+          "category": "footwear",
+          "rule": "avoid:footwear_white_sneakers",
+          "actual_top1_pool": "footwear_ethnic_jutti",
+          "actual_top1_title": "Women\u2019s Black & Gold Embroidered Punjabi Jutti | Traditional Ethnic Mojari ",
+          "actual_top1_score": 93,
+          "passed": true
+        },
+        {
+          "category": "bags",
+          "rule": "prefer:bags_potli_clutch",
+          "actual_top1_pool": "bags_potli_clutch",
+          "actual_top1_title": "Women\u2019s Antique Gold Potli Bag | Embroidered Ethnic Clutch with Beaded Hand",
+          "actual_top1_score": 92,
+          "passed": true
+        },
+        {
+          "category": "jewellery",
+          "rule": "prefer:jewellery_kundan_jhumka",
+          "actual_top1_pool": "jewellery_kundan_jhumka",
+          "actual_top1_title": "Antique Gold Kundan Chandbali Earrings for Women | Traditional Indian Jhumk",
+          "actual_top1_score": 93,
+          "passed": true
+        }
+      ],
+      "top_picks_by_cat": {
+        "footwear": [
+          {
+            "id": "serp_meesho_6283015049922942667",
+            "pool": "footwear_ethnic_jutti",
+            "retailer": "Meesho",
+            "price": 297.0,
+            "score": 93,
+            "color": "Black",
+            "title": "Women\u2019s Black & Gold Embroidered Punjabi Jutti | Traditional Ethnic Mojari ",
+            "conflicts": []
+          },
+          {
+            "id": "amz_in_B0FY3LSRG7",
+            "pool": "footwear_ethnic_jutti",
+            "retailer": "Amazon India",
+            "price": 509.0,
+            "score": 86,
+            "color": null,
+            "title": "IndieStride Women's Embroidered Rajasthani Mojari Jutti | Ethnic Punjabi Ju",
+            "conflicts": []
+          }
+        ],
+        "bags": [
+          {
+            "id": "amz_in_B0GZ3BZ81F",
+            "pool": "bags_potli_clutch",
+            "retailer": "Amazon India",
+            "price": 299.0,
+            "score": 92,
+            "color": "Gold",
+            "title": "Women\u2019s Antique Gold Potli Bag | Embroidered Ethnic Clutch with Beaded Hand",
+            "conflicts": []
+          },
+          {
+            "id": "serp_meesho_9815601773218533355",
+            "pool": "bags_potli_clutch",
+            "retailer": "Meesho",
+            "price": 171.0,
+            "score": 92,
+            "color": "Gold",
+            "title": "Women Gold Embroidered Designer Potli Bags for wedding Party festivals for ",
+            "conflicts": []
+          }
+        ],
+        "jewellery": [
+          {
+            "id": "amz_in_B0HH3WQ26V",
+            "pool": "jewellery_kundan_jhumka",
+            "retailer": "Amazon India",
+            "price": 299.0,
+            "score": 93,
+            "color": "Gold",
+            "title": "Antique Gold Kundan Chandbali Earrings for Women | Traditional Indian Jhumk",
+            "conflicts": []
+          },
+          {
+            "id": "serp_westside_17249866196462775832",
+            "pool": "jewellery_kundan_jhumka",
+            "retailer": "Westside",
+            "price": 399.0,
+            "score": 92,
+            "color": "Pink",
+            "title": "Buy Westside Accessories Gold and Pink Stone-Detail Jhumka Earrings from We",
+            "conflicts": []
+          }
+        ]
+      },
+      "whole_outfit_evaluation": {
+        "engine_version": "outfit_intelligence_v2",
+        "overall_score": 90.1,
+        "outfit_compatibility_score": 90.6,
+        "occasion_context_score": 94.0,
+        "personal_preference_score": 84.0,
+        "color_harmony_score": 90.3,
+        "silhouette_coordination_score": 79.3,
+        "fabric_coordination_score": 72.5,
+        "confidence_score": 0.59,
+        "accessory_impact": -3.08,
+        "hard_constraints_passed": true,
+        "conflicts": [],
+        "strengths": [
+          "Coordinated gold metallic accent tones",
+          "Footwear profile suits full-length drape cleanly",
+          "Coherent festive formality level",
+          "Festive lehenga coordination"
+        ],
+        "explanation": "Coordinated gold metallic accent tones. Footwear profile suits full-length drape cleanly.",
+        "styling_tip": "Incorporates requested colour preference.",
+        "recommended_combination": [
+          {
+            "target_category": "footwear",
+            "product_id": "serp_meesho_6283015049922942667",
+            "title": "Women\u2019s Black & Gold Embroidered Punjabi Jutti | Traditional Ethnic Mojari Flats for Festive & Weddi",
+            "formatted_price": "\u20b9297",
+            "retailer": "Meesho"
+          },
+          {
+            "target_category": "bags",
+            "product_id": "amz_in_B0GZ3BZ81F",
+            "title": "Women\u2019s Antique Gold Potli Bag | Embroidered Ethnic Clutch with Beaded Handle & Satin Lining | Wedding | Set of 1",
+            "formatted_price": "\u20b9299",
+            "retailer": "Amazon India"
+          },
+          {
+            "target_category": "jewellery",
+            "product_id": "amz_in_B0HH3WQ26V",
+            "title": "Antique Gold Kundan Chandbali Earrings for Women | Traditional Indian Jhumka Style Earrings with Ghungroo Drops | Ethnic Jewellery for Wedding, Festive & Bridal Wear",
+            "formatted_price": "\u20b9299",
+            "retailer": "Amazon India"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S9_06_indo_western_kurta_trouser_blazer",
+      "family": "Indo-Western Fusion (Kurta + Tailored Trousers + Blazer + Oxidized Jewellery)",
+      "domain": "fusion",
+      "latency_ms": 90.51,
+      "hard_violations": [],
+      "rejected_by_cat": {
+        "bottoms": {},
+        "outerwear": {},
+        "jewellery": {},
+        "footwear": {}
+      },
+      "preference_checks": [
+        {
+          "category": "jewellery",
+          "rule": "prefer:jewellery_oxidized_silver",
+          "actual_top1_pool": "jewellery_oxidized_silver",
+          "actual_top1_title": "Black Stone Oxidised Silver Fan Jhumka Earrings",
+          "actual_top1_score": 82,
+          "passed": true
+        }
+      ],
+      "top_picks_by_cat": {
+        "bottoms": [
+          {
+            "id": "amz_in_B0HK12WBTG",
+            "pool": "bottoms_ivory_palazzo",
+            "retailer": "Amazon India",
+            "price": 449.0,
+            "score": 88,
+            "color": "Cream",
+            "title": "Women's Cream Wide Leg Palazzo Pants with Lace Hem|Women Cotton Flex Palazz",
+            "conflicts": []
+          },
+          {
+            "id": "serp_westside_9149833082562619673",
+            "pool": "bottoms_tailored_trousers",
+            "retailer": "Westside",
+            "price": 1499.0,
+            "score": 88,
+            "color": "Tan",
+            "title": "Westside Wardrobe Tan Solid High-Rise Flared Trousers",
+            "conflicts": []
+          }
+        ],
+        "outerwear": [
+          {
+            "id": "serp_westside_5970591183256865913",
+            "pool": "outerwear_blazer",
+            "retailer": "Westside",
+            "price": 1699.0,
+            "score": 86,
+            "color": "Beige",
+            "title": "Westside LOV Light Beige Wrap-Style Double-Breasted Blazer",
+            "conflicts": []
+          },
+          {
+            "id": "amz_in_B0HNWDWXKG",
+            "pool": "outerwear_blazer",
+            "retailer": "Amazon India",
+            "price": 699.0,
+            "score": 83,
+            "color": "Black",
+            "title": "Women's Black Two-Button Blazer Jacket",
+            "conflicts": []
+          }
+        ],
+        "jewellery": [
+          {
+            "id": "serp_meesho_13484560730785143353",
+            "pool": "jewellery_oxidized_silver",
+            "retailer": "Meesho",
+            "price": 187.0,
+            "score": 82,
+            "color": "Black",
+            "title": "Black Stone Oxidised Silver Fan Jhumka Earrings",
+            "conflicts": [
+              "Noticeable formality gap (smart casual vs festive)"
+            ]
+          },
+          {
+            "id": "amz_in_B0H249424W",
+            "pool": "jewellery_oxidized_silver",
+            "retailer": "Amazon India",
+            "price": 199.0,
+            "score": 81,
+            "color": null,
+            "title": "Oxidized Silver Jhumka Earrings Combo for Women & Girls | Traditional Boho ",
+            "conflicts": [
+              "Noticeable formality gap (smart casual vs festive)"
+            ]
+          }
+        ],
+        "footwear": [
+          {
+            "id": "serp_meesho_10252645169857188754",
+            "pool": "footwear_white_sneakers",
+            "retailer": "Meesho",
+            "price": 415.0,
+            "score": 88,
+            "color": "Beige",
+            "title": "Women White Grey & Beige Color Stylish Lace-Up Casual Sneakers Shoes",
+            "conflicts": []
+          },
+          {
+            "id": "amz_in_B0BY4GWYR8",
+            "pool": "footwear_white_sneakers",
+            "retailer": "Amazon India",
+            "price": 379.0,
+            "score": 87,
+            "color": "White",
+            "title": "ASIAN Women's JASMINE-01 Casual White Sneaker Shoes with Full Synthetic Upp",
+            "conflicts": []
+          }
+        ]
+      },
+      "whole_outfit_evaluation": {
+        "engine_version": "outfit_intelligence_v2",
+        "overall_score": 81.0,
+        "outfit_compatibility_score": 79.6,
+        "occasion_context_score": 81.6,
+        "personal_preference_score": 84.0,
+        "color_harmony_score": 85.7,
+        "silhouette_coordination_score": 75.6,
+        "fabric_coordination_score": 75.8,
+        "confidence_score": 0.56,
+        "accessory_impact": -15.41,
+        "hard_constraints_passed": true,
+        "conflicts": [
+          "Noticeable formality gap (smart casual vs festive)",
+          "Severe formality clash (festive vs casual)",
+          "Selected accessory weakens overall outfit coherence"
+        ],
+        "strengths": [
+          "Cream forms balanced harmony with Indigo Blue",
+          "Balanced fitted-and-relaxed silhouette proportion",
+          "Airy sheer texture elevates matte cotton/chanderi base cleanly",
+          "Coherent smart casual formality level"
+        ],
+        "explanation": "Cream forms balanced harmony with Indigo Blue. Balanced fitted-and-relaxed silhouette proportion.",
+        "styling_tip": "Resolve before wearing: Noticeable formality gap (smart casual vs festive).",
+        "recommended_combination": [
+          {
+            "target_category": "bottoms",
+            "product_id": "amz_in_B0HK12WBTG",
+            "title": "Women's Cream Wide Leg Palazzo Pants with Lace Hem|Women Cotton Flex Palazzo Pants with Lace Detail | Natural Slub Khadi Wide Leg Trousers for Women",
+            "formatted_price": "\u20b9449",
+            "retailer": "Amazon India"
+          },
+          {
+            "target_category": "outerwear",
+            "product_id": "amz_in_B0HNWDWXKG",
+            "title": "Women's Black Two-Button Blazer Jacket",
+            "formatted_price": "\u20b9699",
+            "retailer": "Amazon India"
+          },
+          {
+            "target_category": "jewellery",
+            "product_id": "serp_meesho_13484560730785143353",
+            "title": "Black Stone Oxidised Silver Fan Jhumka Earrings",
+            "formatted_price": "\u20b9187",
+            "retailer": "Meesho"
+          },
+          {
+            "target_category": "footwear",
+            "product_id": "amz_in_B0BY4GWYR8",
+            "title": "ASIAN Women's JASMINE-01 Casual White Sneaker Shoes with Full Synthetic Upper Lightweight Lace-Up Shoes for Women's & Girl's",
+            "formatted_price": "\u20b9379",
+            "retailer": "Amazon India"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S9_07_indo_western_ethnic_skirt_shirt",
+      "family": "Indo-Western Fusion (Brocade Ethnic Skirt + Crisp Ivory Shirt)",
+      "domain": "fusion",
+      "latency_ms": 53.93,
+      "hard_violations": [],
+      "rejected_by_cat": {
+        "tops": {},
+        "footwear": {},
+        "jewellery": {}
+      },
+      "preference_checks": [
+        {
+          "category": "footwear",
+          "rule": "prefer:footwear_ethnic_jutti",
+          "actual_top1_pool": "footwear_ethnic_jutti",
+          "actual_top1_title": "Women\u2019s Black & Gold Embroidered Punjabi Jutti | Traditional Ethnic Mojari ",
+          "actual_top1_score": 92,
+          "passed": true
+        },
+        {
+          "category": "footwear",
+          "rule": "avoid:footwear_white_sneakers",
+          "actual_top1_pool": "footwear_ethnic_jutti",
+          "actual_top1_title": "Women\u2019s Black & Gold Embroidered Punjabi Jutti | Traditional Ethnic Mojari ",
+          "actual_top1_score": 92,
+          "passed": true
+        },
+        {
+          "category": "jewellery",
+          "rule": "prefer:jewellery_kundan_jhumka",
+          "actual_top1_pool": "jewellery_kundan_jhumka",
+          "actual_top1_title": "Antique Gold Kundan Chandbali Earrings for Women | Traditional Indian Jhumk",
+          "actual_top1_score": 90,
+          "passed": true
+        }
+      ],
+      "top_picks_by_cat": {
+        "tops": [
+          {
+            "id": "amz_in_B0BFNGTQJP",
+            "pool": "tops_saree_blouse",
+            "retailer": "Amazon India",
+            "price": 599.0,
+            "score": 81,
+            "color": null,
+            "title": "Studio Shringaar Womens Polyester Short Sleeves Handloom Silk Saree Blouse",
+            "conflicts": []
+          },
+          {
+            "id": "amz_in_B0F22G8R4L",
+            "pool": "tops_ivory_shirt",
+            "retailer": "Amazon India",
+            "price": 799.0,
+            "score": 80,
+            "color": null,
+            "title": "Women's Regular Fit Solid Pleated Cotton Blend Formal Shirts",
+            "conflicts": []
+          }
+        ],
+        "footwear": [
+          {
+            "id": "serp_meesho_6283015049922942667",
+            "pool": "footwear_ethnic_jutti",
+            "retailer": "Meesho",
+            "price": 297.0,
+            "score": 92,
+            "color": "Black",
+            "title": "Women\u2019s Black & Gold Embroidered Punjabi Jutti | Traditional Ethnic Mojari ",
+            "conflicts": []
+          },
+          {
+            "id": "amz_in_B0FY3LSRG7",
+            "pool": "footwear_ethnic_jutti",
+            "retailer": "Amazon India",
+            "price": 509.0,
+            "score": 83,
+            "color": null,
+            "title": "IndieStride Women's Embroidered Rajasthani Mojari Jutti | Ethnic Punjabi Ju",
+            "conflicts": []
+          }
+        ],
+        "jewellery": [
+          {
+            "id": "amz_in_B0HH3WQ26V",
+            "pool": "jewellery_kundan_jhumka",
+            "retailer": "Amazon India",
+            "price": 299.0,
+            "score": 90,
+            "color": "Gold",
+            "title": "Antique Gold Kundan Chandbali Earrings for Women | Traditional Indian Jhumk",
+            "conflicts": []
+          },
+          {
+            "id": "serp_westside_17249866196462775832",
+            "pool": "jewellery_kundan_jhumka",
+            "retailer": "Westside",
+            "price": 399.0,
+            "score": 89,
+            "color": "Pink",
+            "title": "Buy Westside Accessories Gold and Pink Stone-Detail Jhumka Earrings from We",
+            "conflicts": []
+          }
+        ]
+      },
+      "whole_outfit_evaluation": {
+        "engine_version": "outfit_intelligence_v2",
+        "overall_score": 87.0,
+        "outfit_compatibility_score": 88.0,
+        "occasion_context_score": 87.0,
+        "personal_preference_score": 84.0,
+        "color_harmony_score": 78.2,
+        "silhouette_coordination_score": 76.3,
+        "fabric_coordination_score": 72.5,
+        "confidence_score": 0.53,
+        "accessory_impact": 1.43,
+        "hard_constraints_passed": true,
+        "conflicts": [],
+        "strengths": [
+          "Coherent festive formality level",
+          "Black forms balanced harmony with Maroon",
+          "Coordinated gold metallic accent tones",
+          "Footwear profile suits full-length drape cleanly"
+        ],
+        "explanation": "Coherent festive formality level. Black forms balanced harmony with Maroon.",
+        "styling_tip": "Incorporates requested colour preference.",
+        "recommended_combination": [
+          {
+            "target_category": "tops",
+            "product_id": "amz_in_B0BFNGTQJP",
+            "title": "Studio Shringaar Womens Polyester Short Sleeves Handloom Silk Saree Blouse",
+            "formatted_price": "\u20b9599",
+            "retailer": "Amazon India"
+          },
+          {
+            "target_category": "footwear",
+            "product_id": "serp_meesho_6283015049922942667",
+            "title": "Women\u2019s Black & Gold Embroidered Punjabi Jutti | Traditional Ethnic Mojari Flats for Festive & Weddi",
+            "formatted_price": "\u20b9297",
+            "retailer": "Meesho"
+          },
+          {
+            "target_category": "jewellery",
+            "product_id": "amz_in_B0HH3WQ26V",
+            "title": "Antique Gold Kundan Chandbali Earrings for Women | Traditional Indian Jhumka Style Earrings with Ghungroo Drops | Ethnic Jewellery for Wedding, Festive & Bridal Wear",
+            "formatted_price": "\u20b9299",
+            "retailer": "Amazon India"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S9_08_hard_constraints_real_products",
+      "family": "Hard-Constraint Stress Test (Budget + Comfort + Excluded Color + Wrong Category)",
+      "domain": "indian",
+      "latency_ms": 21.43,
+      "hard_violations": [],
+      "rejected_by_cat": {
+        "footwear": {
+          "excluded_color:black": 2,
+          "exceeds_budget": 3,
+          "category_mismatch:footwear": 5
+        },
+        "dupatta": {
+          "category_mismatch:dupatta": 3,
+          "exceeds_budget": 1
+        }
+      },
+      "preference_checks": [],
+      "top_picks_by_cat": {
+        "footwear": [
+          {
+            "id": "amz_in_B0FY3LSRG7",
+            "pool": "footwear_ethnic_jutti",
+            "retailer": "Amazon India",
+            "price": 509.0,
+            "score": 85,
+            "color": null,
+            "title": "IndieStride Women's Embroidered Rajasthani Mojari Jutti | Ethnic Punjabi Ju",
+            "conflicts": []
+          },
+          {
+            "id": "amz_in_B0FY3J4SPC",
+            "pool": "footwear_ethnic_jutti",
+            "retailer": "Amazon India",
+            "price": 499.0,
+            "score": 85,
+            "color": null,
+            "title": "IndieStride Women's Embroidered Rajasthani Mojari Jutti | Ethnic Punjabi Ju",
+            "conflicts": []
+          }
+        ],
+        "dupatta": [
+          {
+            "id": "serp_meesho_16454614421899752412",
+            "pool": "dupatta_gold_silk",
+            "retailer": "Meesho",
+            "price": 375.0,
+            "score": 85,
+            "color": null,
+            "title": "Elegant Organza Dupatta with Traditional Gota Patti Border & Zari Detailing",
+            "conflicts": []
+          },
+          {
+            "id": "amz_in_B0HVPQY98P",
+            "pool": "dupatta_gold_silk",
+            "retailer": "Amazon India",
+            "price": 649.0,
+            "score": 84,
+            "color": null,
+            "title": "Nesa Women's Organza Dupatta | 2.5M | Beads Work | Zari & Beads Border",
+            "conflicts": []
+          }
+        ]
+      },
+      "whole_outfit_evaluation": {
+        "engine_version": "outfit_intelligence_v2",
+        "overall_score": 83.4,
+        "outfit_compatibility_score": 82.3,
+        "occasion_context_score": 87.0,
+        "personal_preference_score": 82.0,
+        "color_harmony_score": 66.0,
+        "silhouette_coordination_score": 74.0,
+        "fabric_coordination_score": 78.0,
+        "confidence_score": 0.48,
+        "accessory_impact": null,
+        "hard_constraints_passed": true,
+        "conflicts": [],
+        "strengths": [
+          "Coherent festive formality level",
+          "Cohesive Indian ethnic kurta ensemble",
+          "Airy sheer texture elevates matte cotton/chanderi base cleanly",
+          "Balanced dominant-and-accent colour palette (grounded by neutral anchor)"
+        ],
+        "explanation": "Coherent festive formality level. Cohesive Indian ethnic kurta ensemble.",
+        "styling_tip": "Well-calibrated formality across pieces for Festive Celebration.",
+        "recommended_combination": [
+          {
+            "target_category": "footwear",
+            "product_id": "amz_in_B0FY3LSRG7",
+            "title": "IndieStride Women's Embroidered Rajasthani Mojari Jutti | Ethnic Punjabi Juttis for Women & Girls | Flat Slip-On Footwear for Wedding, Festive & Casual Wear",
+            "formatted_price": "\u20b9509",
+            "retailer": "Amazon India"
+          },
+          {
+            "target_category": "dupatta",
+            "product_id": "serp_meesho_16454614421899752412",
+            "title": "Elegant Organza Dupatta with Traditional Gota Patti Border & Zari Detailing",
+            "formatted_price": "\u20b9375",
+            "retailer": "Meesho"
+          }
+        ]
+      }
+    }
+  ]
+}

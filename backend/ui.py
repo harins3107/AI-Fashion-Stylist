@@ -29,8 +29,15 @@ import cv2
 import numpy as np
 
 BACKEND_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = BACKEND_ROOT.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 if str(BACKEND_ROOT) not in sys.path:
     sys.path.insert(0, str(BACKEND_ROOT))
+
+from backend.shopping.env import load_project_env
+
+load_project_env()
 
 from analysis.body import analyze_body
 from analysis.face import analyze_face
@@ -881,8 +888,10 @@ class PersonalAnalysisHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/ai/status":
-            status_info = check_ollama_status()
-            self._send_json({"ok": True, **status_info})
+            from backend.ai.model_manager import get_ai_manager
+
+            status_info = get_ai_manager().get_status()
+            self._send_json(status_info)
             return
 
         if path == "/api/shopping/config":
@@ -1229,17 +1238,21 @@ class PersonalAnalysisHandler(BaseHTTPRequestHandler):
                 )
                 return
 
-            res = generate_stylist_chat(
+            from backend.ai.features import run_stylist_chat
+
+            res = run_stylist_chat(
                 messages=messages,
                 user_context=user_context,
                 model_override=model_override,
             )
             if not res.get("ok"):
-                status_code = (
-                    HTTPStatus.SERVICE_UNAVAILABLE
-                    if res.get("error_code") == "OLLAMA_UNREACHABLE"
-                    else HTTPStatus.BAD_REQUEST
-                )
+                err_code = res.get("error_code", "")
+                if res.get("error_category") == "auth_error" or err_code in ("AI_AUTH_ERROR", "GEMINI_AUTH_ERROR"):
+                    status_code = HTTPStatus.BAD_GATEWAY
+                elif err_code in ("OLLAMA_UNREACHABLE", "AI_ALL_PROVIDERS_FAILED", "PROVIDER_UNCONFIGURED"):
+                    status_code = HTTPStatus.SERVICE_UNAVAILABLE
+                else:
+                    status_code = HTTPStatus.BAD_REQUEST
                 self._send_json(res, status=status_code)
                 return
 
@@ -1270,8 +1283,15 @@ class PersonalAnalysisHandler(BaseHTTPRequestHandler):
                 )
                 return
 
+            from backend.ai.features import run_garment_analysis
+
+            mime_type = "image/jpeg"
             if "," in img_data_url:
-                _, b64_part = img_data_url.split(",", 1)
+                header, b64_part = img_data_url.split(",", 1)
+                if header.startswith("data:") and ";" in header:
+                    extracted = header[5:].split(";", 1)[0].strip()
+                    if extracted:
+                        mime_type = extracted
             else:
                 b64_part = img_data_url
 
@@ -1284,13 +1304,19 @@ class PersonalAnalysisHandler(BaseHTTPRequestHandler):
                 )
                 return
 
-            res = analyze_garment_image(raw_bytes, filename=filename)
+            res = run_garment_analysis(
+                image_bytes=raw_bytes,
+                filename=filename,
+                image_mime_type=mime_type,
+            )
             if not res.get("ok"):
-                status_code = (
-                    HTTPStatus.SERVICE_UNAVAILABLE
-                    if res.get("error_code") == "OLLAMA_UNREACHABLE"
-                    else HTTPStatus.BAD_REQUEST
-                )
+                err_code = res.get("error_code", "")
+                if res.get("error_category") == "auth_error" or err_code in ("AI_AUTH_ERROR", "GEMINI_AUTH_ERROR"):
+                    status_code = HTTPStatus.BAD_GATEWAY
+                elif err_code in ("OLLAMA_UNREACHABLE", "AI_ALL_PROVIDERS_FAILED", "PROVIDER_UNCONFIGURED"):
+                    status_code = HTTPStatus.SERVICE_UNAVAILABLE
+                else:
+                    status_code = HTTPStatus.BAD_REQUEST
                 self._send_json(res, status=status_code)
                 return
 
@@ -1349,14 +1375,42 @@ class PersonalAnalysisHandler(BaseHTTPRequestHandler):
             from backend.shopping.models import ShoppingFilter, UserProfileContext
             from backend.shopping.service import search_and_rank_products, fetch_user_profile_context_from_supabase
 
+            try:
+                min_price = (
+                    float(body["min_price"])
+                    if body.get("min_price") not in (None, "")
+                    else None
+                )
+                max_price = (
+                    float(body["max_price"])
+                    if body.get("max_price") not in (None, "")
+                    else None
+                )
+                limit = int(body.get("limit", 24))
+            except (TypeError, ValueError):
+                self._send_json(
+                    {"ok": False, "error": "Invalid numeric value for min_price, max_price, or limit."},
+                    status=HTTPStatus.BAD_REQUEST,
+                )
+                return
+
+            raw_retailers = body.get("retailers")
+            if raw_retailers is not None and not isinstance(raw_retailers, list):
+                self._send_json(
+                    {"ok": False, "error": "Field 'retailers' must be an array of retailer IDs."},
+                    status=HTTPStatus.BAD_REQUEST,
+                )
+                return
+
             filter_params = ShoppingFilter(
                 query=body.get("query"),
-                category=body.get("category", "all"),
-                retailer_id=body.get("retailer_id", "all"),
+                category=body.get("category") or "all",
+                retailer_id=body.get("retailer_id") or "all",
+                retailers=[str(r) for r in raw_retailers] if raw_retailers else None,
                 color=body.get("color"),
-                min_price=float(body["min_price"]) if body.get("min_price") is not None else None,
-                max_price=float(body["max_price"]) if body.get("max_price") is not None else None,
-                limit=int(body.get("limit", 24)),
+                min_price=min_price,
+                max_price=max_price,
+                limit=max(1, min(limit, 60)),
             )
 
             auth_header = self.headers.get("Authorization")
@@ -1389,7 +1443,8 @@ class PersonalAnalysisHandler(BaseHTTPRequestHandler):
 
             try:
                 res = search_and_rank_products(filter_params, user_context)
-                self._send_json(res)
+                status = HTTPStatus.OK if res.get("ok") else HTTPStatus.SERVICE_UNAVAILABLE
+                self._send_json(res, status=status)
             except Exception as e:
                 self._send_json({"ok": False, "error": f"Shopping search failed: {e}"}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
             return

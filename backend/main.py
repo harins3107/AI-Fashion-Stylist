@@ -28,20 +28,14 @@ from datetime import datetime
 from pathlib import Path
 
 BACKEND_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = BACKEND_ROOT.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 if str(BACKEND_ROOT) not in sys.path:
     sys.path.insert(0, str(BACKEND_ROOT))
 
-from analysis.body import analyze_body
-from analysis.face import analyze_face
-from analysis.profile import (
-    analyze_person,
-    build_person_profile,
-    format_person_profile,
-    print_person_profile,
-)
-from capture.body_scan import scan_body_from_camera
-from capture.face_scan import scan_face_from_camera
-from capture.upload import upload_photo
+# FastAPI ASGI application entry point (`uvicorn backend.main:app --host 127.0.0.1 --port 5000`)
+from backend.app import app, create_app  # noqa: E402, F401
 
 
 def _first_image(folder: Path) -> Path:
@@ -63,6 +57,8 @@ def _print_json(data: dict) -> None:
 
 
 def run_body(image_path: Path) -> dict:
+    from analysis.body import analyze_body
+
     output_dir = BACKEND_ROOT / "output" / "body"
     print("Stage 2 — Body analysis")
     print(f"  Input : {image_path}")
@@ -86,6 +82,8 @@ def run_body(image_path: Path) -> dict:
 
 
 def run_face(image_path: Path) -> dict:
+    from analysis.face import analyze_face
+
     output_dir = BACKEND_ROOT / "output" / "face"
     print("Stage 3 — Face analysis")
     print(f"  Input : {image_path}")
@@ -109,6 +107,9 @@ def run_face(image_path: Path) -> dict:
 
 def run_scan_face(camera_index: int = 0) -> dict | None:
     """Stage 4: camera capture → analyze_face()."""
+    from analysis.face import analyze_face
+    from capture.face_scan import scan_face_from_camera
+
     print("Stage 4 — Scan Face (camera)")
     print("  Tips: face the camera, keep straight, good lighting, no heavy filters.")
     print("  Controls: SPACE=capture when READY | C=force | ESC=cancel")
@@ -161,6 +162,9 @@ def run_scan_face(camera_index: int = 0) -> dict | None:
 
 def run_scan_body(camera_index: int = 0) -> dict | None:
     """Stage 5: camera capture → analyze_body()."""
+    from analysis.body import analyze_body
+    from capture.body_scan import scan_body_from_camera
+
     print("Stage 5 — Scan Body (camera)")
     print("  Tips: stand straight, full body in frame, arms slightly out, good lighting.")
     print("  Controls: SPACE=capture when READY | C=force | ESC=cancel")
@@ -216,6 +220,9 @@ def run_upload_face(image_path: Path | None = None) -> dict | None:
     """
     Stage 6: upload face photo → SAME analyze_face() as camera.
     """
+    from analysis.face import analyze_face
+    from capture.upload import upload_photo
+
     print("Stage 6 — Upload Face Photo")
     print("  Accepted: JPG, JPEG, PNG, WEBP")
     print()
@@ -265,6 +272,9 @@ def run_upload_body(image_path: Path | None = None) -> dict | None:
     """
     Stage 6: upload full-body photo → SAME analyze_body() as camera.
     """
+    from analysis.body import analyze_body
+    from capture.upload import upload_photo
+
     print("Stage 6 — Upload Full Body Photo")
     print("  Accepted: JPG, JPEG, PNG, WEBP")
     print()
@@ -316,6 +326,8 @@ def run_personal(
     body_image: Path | None = None,
 ) -> dict:
     """Stage 7: Personal Analysis (Face + Body)."""
+    from analysis.profile import analyze_person, print_person_profile
+
     output_dir = BACKEND_ROOT / "output" / "personal"
     print("Stage 7 — Personal Analysis (Face + Body)")
 
@@ -346,6 +358,10 @@ def run_personal(
 
 def run_scan_personal(camera_index: int = 0) -> dict | None:
     """Stage 7: Camera capture face + body → Personal Analysis."""
+    from analysis.profile import analyze_person, print_person_profile
+    from capture.body_scan import scan_body_from_camera
+    from capture.face_scan import scan_face_from_camera
+
     print("Stage 7 — Personal Analysis: Camera Scan (Face + Body)")
     print("=" * 60)
     print("Step 1 of 2: Face Scan")
@@ -412,6 +428,9 @@ def run_upload_personal(
     body_path: Path | None = None,
 ) -> dict | None:
     """Stage 7: Upload face + body photos → Personal Analysis."""
+    from analysis.profile import analyze_person, print_person_profile
+    from capture.upload import upload_photo
+
     print("Stage 7 — Personal Analysis: Upload Photos (Face + Body)")
     print("=" * 60)
     print("Step 1 of 2: Upload Face Photo")
@@ -555,6 +574,7 @@ def main() -> None:
             "upload-body",
             "upload-personal",
             "upload-person",
+            "api",
             "ui",
             "menu",
         ),
@@ -602,6 +622,17 @@ def main() -> None:
 
     if mode == "menu":
         run_menu(camera_index=args.camera)
+    elif mode == "api":
+        import uvicorn
+        from backend.core.config import get_settings
+
+        settings = get_settings()
+        uvicorn.run(
+            "backend.main:app",
+            host=settings.backend_host,
+            port=settings.backend_port,
+            reload=False,
+        )
     elif mode == "ui":
         from ui import run_ui
         run_ui()

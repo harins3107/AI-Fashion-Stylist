@@ -1,0 +1,284 @@
+{
+  "benchmark_stage": "stage_3_model_1_garment_detector",
+  "timestamp_utc": "2026-12-23T04:36:41.987551+00:00",
+  "model_key": "yainage90_fashion_det",
+  "repo_id": "yainage90/fashion-object-detection",
+  "commit_sha": "fb0a4ff27adf",
+  "display_name": "Conditional-DETR Fashion Detector (7-class)",
+  "license": "MIT (weights & repo); base Microsoft Conditional-DETR-ResNet-50 (Apache-2.0)",
+  "training_datasets": [
+    "Fashionpedia (CC BY 4.0 annotations)",
+    "ModaNet / PaperDoll (research-oriented image provenance caveat)"
+  ],
+  "architecture": "conditional_detr",
+  "num_model_classes": 7,
+  "weight_size_mib": 166.02,
+  "parameter_count": 43396813,
+  "load_time_seconds": 1.48,
+  "device": "cpu",
+  "seed": 42,
+  "dataset": {
+    "repo_id": "detection-datasets/fashionpedia",
+    "split": "val",
+    "license": "CC BY 4.0 (annotations/ontology; third-party stock image terms)",
+    "total_val_split_images": 1158,
+    "evaluated_images": 300,
+    "total_gt_boxes_46": 2310,
+    "total_gt_boxes_canonical_7": 1016,
+    "gt_counts_canonical_7": {
+      "top": 150,
+      "bottom": 145,
+      "dress": 150,
+      "outer": 83,
+      "shoes": 415,
+      "bag": 54,
+      "hat": 19
+    }
+  },
+  "latency_ms": {
+    "warmup_images": 5,
+    "timed_images": 300,
+    "total_eval_seconds": 278.27,
+    "mean": 923.2,
+    "median_p50": 928.05,
+    "p95": 1060.63,
+    "p99": 1135.98,
+    "min": 591.59,
+    "max": 1335.46,
+    "throughput_fps": 1.08
+  },
+  "memory_and_disk": {
+    "rss_before_load_mb": 428.3,
+    "rss_after_data_mb": 599.6,
+    "rss_after_model_load_mb": 803.7,
+    "peak_rss_mb": 1009.7,
+    "model_ram_delta_mb": 410.1,
+    "disk_free_before_gb": 123.08,
+    "disk_free_after_gb": 123.09,
+    "ram_available_after_gb": 7.0
+  },
+  "canonical_7_evaluation": {
+    "operating_score_threshold": 0.5,
+    "operating_iou_threshold": 0.5,
+    "num_classes_with_gt": 7,
+    "map_50": 0.8748,
+    "map_75": 0.8078,
+    "map_50_95": 0.7327,
+    "micro_precision": 0.8958,
+    "micro_recall": 0.7953,
+    "micro_f1": 0.8425,
+    "macro_precision": 0.8989,
+    "macro_recall": 0.7629,
+    "macro_f1": 0.8222,
+    "total_tp": 808,
+    "total_fp": 94,
+    "total_fn": 208,
+    "per_category": {
+      "top": {
+        "gt_count": 150,
+        "pred_count_at_op_thresh": 105,
+        "tp": 95,
+        "fp": 10,
+        "fn": 55,
+        "precision": 0.9048,
+        "recall": 0.6333,
+        "f1": 0.7451,
+        "ap_50": 0.8416,
+        "ap_75": 0.7746,
+        "ap_50_95": 0.7117
+      },
+      "bottom": {
+        "gt_count": 145,
+        "pred_count_at_op_thresh": 157,
+        "tp": 114,
+        "fp": 43,
+        "fn": 31,
+        "precision": 0.7261,
+        "recall": 0.7862,
+        "f1": 0.755,
+        "ap_50": 0.8581,
+        "ap_75": 0.8168,
+        "ap_50_95": 0.7559
+      },
+      "dress": {
+        "gt_count": 150,
+        "pred_count_at_op_thresh": 128,
+        "tp": 122,
+        "fp": 6,
+        "fn": 28,
+        "precision": 0.9531,
+        "recall": 0.8133,
+        "f1": 0.8777,
+        "ap_50": 0.9372,
+        "ap_75": 0.9027,
+        "ap_50_95": 0.8501
+      },
+      "outer": {
+        "gt_count": 83,
+        "pred_count_at_op_thresh": 68,
+        "tp": 65,
+        "fp": 3,
+        "fn": 18,
+        "precision": 0.9559,
+        "recall": 0.7831,
+        "f1": 0.8609,
+        "ap_50": 0.945,
+        "ap_75": 0.9434,
+        "ap_50_95": 0.874
+      },
+      "shoes": {
+        "gt_count": 415,
+        "pred_count_at_op_thresh": 385,
+        "tp": 359,
+        "fp": 26,
+        "fn": 56,
+        "precision": 0.9325,
+        "recall": 0.8651,
+        "f1": 0.8975,
+        "ap_50": 0.9022,
+        "ap_75": 0.7304,
+        "ap_50_95": 0.6435
+      },
+      "bag": {
+        "gt_count": 54,
+        "pred_count_at_op_thresh": 44,
+        "tp": 39,
+        "fp": 5,
+        "fn": 15,
+        "precision": 0.8864,
+        "recall": 0.7222,
+        "f1": 0.7959,
+        "ap_50": 0.8219,
+        "ap_75": 0.6795,
+        "ap_50_95": 0.584
+      },
+      "hat": {
+        "gt_count": 19,
+        "pred_count_at_op_thresh": 15,
+        "tp": 14,
+        "fp": 1,
+        "fn": 5,
+        "precision": 0.9333,
+        "recall": 0.7368,
+        "f1": 0.8235,
+        "ap_50": 0.8174,
+        "ap_75": 0.807,
+        "ap_50_95": 0.7098
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "top",
+        "bottom",
+        "dress",
+        "outer",
+        "shoes",
+        "bag",
+        "hat",
+        "background"
+      ],
+      "rows_are": "ground_truth",
+      "cols_are": "predicted",
+      "matrix": [
+        [
+          94,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          53
+        ],
+        [
+          0,
+          114,
+          4,
+          0,
+          0,
+          0,
+          0,
+          27
+        ],
+        [
+          1,
+          6,
+          122,
+          1,
+          0,
+          0,
+          0,
+          20
+        ],
+        [
+          4,
+          0,
+          0,
+          63,
+          0,
+          0,
+          0,
+          16
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          359,
+          1,
+          0,
+          55
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          39,
+          0,
+          15
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          14,
+          5
+        ],
+        [
+          6,
+          37,
+          2,
+          1,
+          26,
+          4,
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "canonical_7_threshold_sweep": {
+    "0.30": {
+      "micro_precision": 0.8087,
+      "micro_recall": 0.874,
+      "micro_f1": 0.8401
+    },
+    "0.50": {
+      "micro_precision": 0.8958,
+      "micro_recall": 0.7953,
+      "micro_f1": 0.8425
+    },
+    "0.70": {
+      "micro_precision": 0.941,
+      "micro_recall": 0.6752,
+      "micro_f1": 0.7862
+    }
+  },
+  "native_46_evaluation": null
+}

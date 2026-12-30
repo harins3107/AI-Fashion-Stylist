@@ -1,0 +1,222 @@
+{
+  "stage": "stage_8_outfit_intelligence_v2_activation",
+  "timestamp_utc": "2026-12-23T06:52:12.588567+00:00",
+  "disclosure": "Scenario metrics use curated validation fixtures (0 genuine user feedback events); never reported as real-world user click accuracy.",
+  "flag_audit": {
+    "outfit_intelligence_v2_enabled": true,
+    "model1_detector_enabled": false,
+    "model2_visual_matcher_enabled": false,
+    "model2_projection_head_enabled": false,
+    "model3_ranker_enabled": false,
+    "active_engine_reported": "outfit_intelligence_v2",
+    "fallback_available": true,
+    "model1_loaded": false,
+    "model2_loaded": false,
+    "model3_promotion_status": "PROMOTION_BLOCKED"
+  },
+  "summary": {
+    "scenarios_tested": 6,
+    "top_category_hits": "13/13",
+    "top_category_accuracy": 1.0,
+    "hard_constraint_violations": 0,
+    "dimensional_conflict_checks_passed": "3/3",
+    "all_fallback_checks_passed": true
+  },
+  "latency_and_resources": {
+    "avg_latency_ms": 67.9,
+    "p50_latency_ms": 55.86,
+    "p95_latency_ms": 131.78,
+    "min_latency_ms": 49.79,
+    "max_latency_ms": 131.78,
+    "warm_repeat_avg_ms": 53.87,
+    "cpu_time_used_s": 0.625,
+    "wall_time_s": 0.57,
+    "rss_before_mb": 227.9,
+    "rss_after_mb": 235.3,
+    "rss_delta_mb": 7.4,
+    "ram_available_gb": 4.02,
+    "ram_total_gb": 23.5,
+    "disk_free_gb": 121.71
+  },
+  "scenarios": [
+    {
+      "scenario_id": "S8_01_indian_kurta_festive",
+      "domain": "indian_ethnic",
+      "engine_version": "outfit_intelligence_v2",
+      "top_matches": "2/2",
+      "constraint_violations": 0,
+      "whole_outfit_score": 87.3,
+      "outfit_compatibility_score": 90.8,
+      "mean_color_score": null,
+      "mean_silhouette_score": null,
+      "mean_fabric_score": null,
+      "occasion_score": 76.0,
+      "personal_preference_score": 92.0,
+      "accessory_impact": null,
+      "confidence": 0.82,
+      "model1_used": false,
+      "model2_used": false,
+      "model3_enabled": false,
+      "latency_ms": 131.78
+    },
+    {
+      "scenario_id": "S8_02_indian_saree_wedding",
+      "domain": "indian_ethnic",
+      "engine_version": "outfit_intelligence_v2",
+      "top_matches": "2/2",
+      "constraint_violations": 0,
+      "whole_outfit_score": 90.3,
+      "outfit_compatibility_score": 91.0,
+      "mean_color_score": null,
+      "mean_silhouette_score": null,
+      "mean_fabric_score": null,
+      "occasion_score": 94.0,
+      "personal_preference_score": 84.0,
+      "accessory_impact": 3.82,
+      "confidence": 0.87,
+      "model1_used": false,
+      "model2_used": false,
+      "model3_enabled": false,
+      "latency_ms": 52.43
+    },
+    {
+      "scenario_id": "S8_03_indian_lehenga_sangeet",
+      "domain": "indian_ethnic",
+      "engine_version": "outfit_intelligence_v2",
+      "top_matches": "2/2",
+      "constraint_violations": 0,
+      "whole_outfit_score": 89.6,
+      "outfit_compatibility_score": 91.8,
+      "mean_color_score": null,
+      "mean_silhouette_score": null,
+      "mean_fabric_score": null,
+      "occasion_score": 89.3,
+      "personal_preference_score": 84.0,
+      "accessory_impact": 0.61,
+      "confidence": 0.76,
+      "model1_used": false,
+      "model2_used": false,
+      "model3_enabled": false,
+      "latency_ms": 61.7
+    },
+    {
+      "scenario_id": "S8_04_western_office_formal",
+      "domain": "western_formal",
+      "engine_version": "outfit_intelligence_v2",
+      "top_matches": "2/2",
+      "constraint_violations": 0,
+      "whole_outfit_score": 74.7,
+      "outfit_compatibility_score": 69.9,
+      "mean_color_score": null,
+      "mean_silhouette_score": null,
+      "mean_fabric_score": null,
+      "occasion_score": 77.7,
+      "personal_preference_score": 84.0,
+      "accessory_impact": null,
+      "confidence": 0.68,
+      "model1_used": false,
+      "model2_used": false,
+      "model3_enabled": false,
+      "latency_ms": 49.79
+    },
+    {
+      "scenario_id": "S8_05_western_casual_weekend",
+      "domain": "western_casual",
+      "engine_version": "outfit_intelligence_v2",
+      "top_matches": "2/2",
+      "constraint_violations": 0,
+      "whole_outfit_score": 87.0,
+      "outfit_compatibility_score": 84.9,
+      "mean_color_score": null,
+      "mean_silhouette_score": null,
+      "mean_fabric_score": null,
+      "occasion_score": 94.0,
+      "personal_preference_score": 84.0,
+      "accessory_impact": null,
+      "confidence": 0.8,
+      "model1_used": false,
+      "model2_used": false,
+      "model3_enabled": false,
+      "latency_ms": 58.46
+    },
+    {
+      "scenario_id": "S8_06_indo_western_fusion",
+      "domain": "fusion",
+      "engine_version": "outfit_intelligence_v2",
+      "top_matches": "3/3",
+      "constraint_violations": 0,
+      "whole_outfit_score": 88.0,
+      "outfit_compatibility_score": 88.3,
+      "mean_color_score": null,
+      "mean_silhouette_score": null,
+      "mean_fabric_score": null,
+      "occasion_score": 90.5,
+      "personal_preference_score": 84.0,
+      "accessory_impact": -1.19,
+      "confidence": 0.76,
+      "model1_used": false,
+      "model2_used": false,
+      "model3_enabled": false,
+      "latency_ms": 53.26
+    }
+  ],
+  "dimensional_checks": {
+    "all_passed": true,
+    "passed_count": 3,
+    "total_checks": 3,
+    "checks": [
+      {
+        "check": "silhouette_proportion_balance",
+        "good_score": 81.38,
+        "bad_score": 76.85,
+        "margin": 4.53,
+        "bad_conflicts": [
+          "Double-voluminous top and bottom creates heavy, unbalanced silhouette"
+        ],
+        "passed": true
+      },
+      {
+        "check": "fabric_and_season_compatibility",
+        "good_score": 85.34,
+        "bad_score": 74.5,
+        "margin": 10.84,
+        "bad_conflicts": [
+          "Harsh warm-vs-cool neon temperature clash",
+          "Athletic/technical mesh conflicts with dressy or tailored fabrics"
+        ],
+        "passed": true
+      },
+      {
+        "check": "colour_footwear_accessory_and_pattern_clash",
+        "good_score": 81.71,
+        "bad_score": 42.05,
+        "margin": 39.66,
+        "good_accessory_impact": 0.88,
+        "bad_conflicts": [
+          "Harsh warm-vs-cool neon temperature clash",
+          "Athletic/technical mesh conflicts with dressy or tailored fabrics",
+          "Severe formality clash (festive vs athletic)",
+          "Noticeable formality gap (festive vs smart casual)",
+          "Noticeable formality gap (athletic vs smart casual)",
+          "Pattern overload: 3 competing busy prints/embellishments across outfit"
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "fallback_checks": {
+    "runtime_exception_fallback": {
+      "ok": true,
+      "fallback_engine": "baseline_7dim_v1",
+      "recommendations_returned": 4,
+      "passed": true
+    },
+    "env_flag_instant_rollback": {
+      "ok": true,
+      "active_engine": "baseline_7dim_v1",
+      "response_engine": "baseline_7dim_v1",
+      "whole_outfit_evaluation_is_none": true,
+      "passed": true
+    }
+  }
+}
